@@ -2,7 +2,6 @@ import reframe as rfm
 import reframe.utility.sanity as sn
 
 
-@rfm.simple_test
 class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
     descr = 'Compile OSU Micro-Benchmarks 7.5 from source (foss/2025a)'
     valid_systems = ['aion:batch', 'iris:batch']
@@ -11,6 +10,7 @@ class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
     build_locally = False
     sourcesdir = None
     time_limit = '10m'
+    num_cpus_per_task = 8
 
     prebuild_cmds = [
         'curl -sSL https://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-7.5.tar.gz -o omb-7.5.tar.gz',
@@ -36,7 +36,6 @@ class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
         )
 
 
-@rfm.simple_test
 class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
     descr = 'Compile OSU Micro-Benchmarks 7.5 via EasyBuild (2025a)'
     valid_systems = ['aion:batch', 'iris:batch']
@@ -46,6 +45,7 @@ class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
     build_locally = False
     sourcesdir = None
     time_limit = '10m'
+    num_cpus_per_task = 8
 
     @run_before('compile')
     def set_eb_opts(self):

@@ -3,7 +3,7 @@ site_configuration = {
         {
             'name': 'aion',
             'descr': 'ULHPC Aion Cluster',
-            'hostnames': ['aion-.*', 'access.*'],
+            'hostnames': ['aion-.*'],
             'modules_system': 'lmod',
             'partitions': [
                 {

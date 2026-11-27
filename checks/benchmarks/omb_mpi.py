@@ -3,7 +3,6 @@ import sys
 import reframe as rfm
 import reframe.utility.sanity as sn
 
-# Ensure repo root is on sys.path so fixture imports work from any directory
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
@@ -11,12 +10,12 @@ if REPO_ROOT not in sys.path:
 from checks.fixtures.omb_build import OsuBuildGeneric, OsuBuildEasyBuild
 
 
-# Core pairs mapped from lscpu/hwloc for each cluster
 TOPOLOGY_MAP = {
     'aion': {
         'same_numa': '0,1',
         'diff_numa': '0,16',
         'diff_socket': '0,64',
+        'inter_node': '0',
     },
 }
 
@@ -27,6 +26,7 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
     benchmark = parameter(['osu_latency', 'osu_bw'])
     time_limit = '5m'
     num_tasks = 2
+    exclusive_access = True
 
     @run_before('run')
     def configure_benchmark(self):
@@ -38,32 +38,35 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
     @run_before('run')
     def configure_placement(self):
         sys_name = self.current_system.name
+        cpu_bind = TOPOLOGY_MAP[sys_name][self.placement]
         if self.placement == 'inter_node':
             self.num_tasks_per_node = 1
-            self.exclusive_access = False
         else:
             self.num_tasks_per_node = 2
-            self.exclusive_access = True
-            cpu_pair = TOPOLOGY_MAP[sys_name][self.placement]
-            self.job.launcher.options += [f'--cpu-bind=map_cpu:{cpu_pair}']
+        self.job.launcher.options += [f'--cpu-bind=map_cpu:{cpu_bind}']
+
+    @run_before('performance')
+    def set_perf_patterns(self):
+        if self.benchmark == 'osu_latency':
+            self.perf_patterns = {
+                'latency': sn.extractsingle(r'^8192\s+(\S+)', self.stdout, 1, float)
+            }
+            self.reference = {
+                '*': {'latency': (0, None, None, 'us')}
+            }
+        else:
+            self.perf_patterns = {
+                'bandwidth': sn.extractsingle(r'^1048576\s+(\S+)', self.stdout, 1, float)
+            }
+            self.reference = {
+                '*': {'bandwidth': (0, None, None, 'MB/s')}
+            }
 
     @sanity_function
     def assert_completed(self):
         if self.benchmark == 'osu_latency':
             return sn.assert_found(r'^8192\s+\d+\.\d+', self.stdout)
         return sn.assert_found(r'^1048576\s+\d+\.\d+', self.stdout)
-
-    @performance_function('us')
-    def latency(self):
-        if self.benchmark != 'osu_latency':
-            return 0.0
-        return sn.extractsingle(r'^8192\s+(\S+)', self.stdout, 1, float)
-
-    @performance_function('MB/s')
-    def bandwidth(self):
-        if self.benchmark != 'osu_bw':
-            return 0.0
-        return sn.extractsingle(r'^1048576\s+(\S+)', self.stdout, 1, float)
 
 
 @rfm.simple_test
@@ -108,4 +111,12 @@ class OsuEasyBuildTest(OsuBenchmarkBase):
             if m.get('path'):
                 self.prerun_cmds.append(f"module use {m['path']}")
             self.prerun_cmds.append(f"module load {m['name']}")
+        self.prerun_cmds.append(f'which {self.benchmark}')
         self.executable = self.benchmark
+
+    @sanity_function
+    def assert_completed(self):
+        return sn.all([
+            super().assert_completed(),
+            sn.assert_found(r'OsuBuildEasyBuild.*' + self.benchmark, self.stdout),
+        ])
