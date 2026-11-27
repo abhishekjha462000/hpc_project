@@ -3,6 +3,8 @@ import reframe.utility.sanity as sn
 
 
 class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
+    """Compile OSU Micro-Benchmarks 7.5 from upstream source using Autotools and foss/2025a."""
+
     descr = 'Compile OSU Micro-Benchmarks 7.5 from source (foss/2025a)'
     valid_systems = ['aion:batch', 'iris:batch']
     valid_prog_environs = ['foss-2025a']
@@ -10,7 +12,6 @@ class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
     build_locally = False
     sourcesdir = None
     time_limit = '10m'
-    num_cpus_per_task = 8
 
     prebuild_cmds = [
         'curl -sSL https://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-7.5.tar.gz -o omb-7.5.tar.gz',
@@ -19,6 +20,7 @@ class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
 
     @run_before('compile')
     def set_build_opts(self):
+        self.build_job.num_cpus_per_task = 8
         self.build_system.config_opts = [
             'CC=mpicc',
             'CXX=mpicxx',
@@ -37,6 +39,8 @@ class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
 
 
 class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
+    """Compile OSU Micro-Benchmarks 7.5 via EasyBuild (gompi-2025a) into a staged prefix."""
+
     descr = 'Compile OSU Micro-Benchmarks 7.5 via EasyBuild (2025a)'
     valid_systems = ['aion:batch', 'iris:batch']
     valid_prog_environs = ['builtin']
@@ -45,10 +49,10 @@ class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
     build_locally = False
     sourcesdir = None
     time_limit = '10m'
-    num_cpus_per_task = 8
 
     @run_before('compile')
     def set_eb_opts(self):
+        self.build_job.num_cpus_per_task = 8
         self.build_system.easyconfigs = ['OSU-Micro-Benchmarks-7.5-gompi-2025a.eb']
         self.build_system.options = [
             '--force',
