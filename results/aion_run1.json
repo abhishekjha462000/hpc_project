@@ -1,0 +1,3026 @@
+{
+  "session_info": {
+    "data_version": "4.1",
+    "hostname": "aion-0003",
+    "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+    "time_start": "20261127T222453+0100",
+    "time_start_unix": 1795814693.3131857,
+    "time_end": "20261127T223028+0100",
+    "time_end_unix": 1795815028.248139,
+    "time_elapsed": 334.93495321273804,
+    "cmdline": "/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/benchmarks/omb_mpi.py -r --performance-report --report-file=results/aion_run1.json",
+    "config_files": [
+      "<builtin>",
+      "config/ulhpc_settings.py"
+    ],
+    "log_files": [],
+    "prefix_output": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output",
+    "prefix_stage": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage",
+    "user": "ajha",
+    "version": "4.8.4",
+    "workdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe",
+    "num_cases": 26,
+    "num_failures": 8,
+    "num_aborted": 0,
+    "num_skipped": 0
+  },
+  "runs": [
+    {
+      "num_cases": 26,
+      "num_failures": 8,
+      "num_aborted": 0,
+      "num_skipped": 0,
+      "run_index": 0,
+      "testcases": [
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:24:56+01:00",
+          "job_completion_time_unix": 1795814696.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.0219876766204834,
+          "time_performance": 0.012858867645263672,
+          "time_run": 6.928697824478149,
+          "time_sanity": 0.016551971435546875,
+          "time_setup": 0.025779008865356445,
+          "time_total": 7.411186695098877,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:0",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_d3dbfd8d",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814694.3487573,
+          "jobid": "16349727",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "d3dbfd8d",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.58,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              0.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "same_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_d3dbfd8d",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuPrebuiltTest_d3dbfd8d",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_0",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:24:58+01:00",
+          "job_completion_time_unix": 1795814698.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.0225527286529541,
+          "time_performance": 0.0126495361328125,
+          "time_run": 6.685036897659302,
+          "time_sanity": 0.01599287986755371,
+          "time_setup": 0.02396106719970703,
+          "time_total": 7.668582916259766,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:1",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_dfca33df",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814696.6357765,
+          "jobid": "16349728",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "dfca33df",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.0,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              15624.67,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "same_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_dfca33df",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuPrebuiltTest_dfca33df",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_1",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:24:59+01:00",
+          "job_completion_time_unix": 1795814699.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022848844528198242,
+          "time_performance": 0.012511730194091797,
+          "time_run": 4.437374591827393,
+          "time_sanity": 0.01632976531982422,
+          "time_setup": 0.024011850357055664,
+          "time_total": 7.654630899429321,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:2",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_6eefe3bc",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814697.036657,
+          "jobid": "16349729",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "6eefe3bc",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              2.33,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              0.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_6eefe3bc",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuPrebuiltTest_6eefe3bc",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_2",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:25:00+01:00",
+          "job_completion_time_unix": 1795814700.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.02262091636657715,
+          "time_performance": 0.012410879135131836,
+          "time_run": 4.429464340209961,
+          "time_sanity": 0.01668572425842285,
+          "time_setup": 0.023856401443481445,
+          "time_total": 8.057656288146973,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:3",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_35c63554",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814697.8966203,
+          "jobid": "16349730",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "35c63554",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.0,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              12028.44,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_35c63554",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuPrebuiltTest_35c63554",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_3",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:25:02+01:00",
+          "job_completion_time_unix": 1795814702.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.02250814437866211,
+          "time_performance": 0.013368368148803711,
+          "time_run": 4.933159589767456,
+          "time_sanity": 0.017621994018554688,
+          "time_setup": 0.024303913116455078,
+          "time_total": 9.304876327514648,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:4",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_43f7d984",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814698.2990901,
+          "jobid": "16349731",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "43f7d984",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              3.78,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              0.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_socket",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_43f7d984",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuPrebuiltTest_43f7d984",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_4",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:25:03+01:00",
+          "job_completion_time_unix": 1795814703.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.02267146110534668,
+          "time_performance": 0.0125732421875,
+          "time_run": 6.10290265083313,
+          "time_sanity": 0.017014026641845703,
+          "time_setup": 0.024047136306762695,
+          "time_total": 10.823317050933838,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:5",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_f63b131f",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814698.701768,
+          "jobid": "16349732",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "f63b131f",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.0,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              9389.42,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_socket",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_f63b131f",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuPrebuiltTest_f63b131f",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_5",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:25:03+01:00",
+          "job_completion_time_unix": 1795814703.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.02264118194580078,
+          "time_performance": 0.012595653533935547,
+          "time_run": 5.7343103885650635,
+          "time_sanity": 0.012353658676147461,
+          "time_setup": 0.024519681930541992,
+          "time_total": 10.80396294593811,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:6",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_2eff7a04",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0003",
+            "aion-0006"
+          ],
+          "job_submit_time": 1795814699.100643,
+          "jobid": "16349733",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "2eff7a04",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 1,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              7.78,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              0.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "inter_node",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_2eff7a04",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuPrebuiltTest_2eff7a04",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_6",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:25:03+01:00",
+          "job_completion_time_unix": 1795814703.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022020339965820312,
+          "time_performance": 0.012547492980957031,
+          "time_run": 5.36915135383606,
+          "time_sanity": 0.012468338012695312,
+          "time_setup": 0.02368950843811035,
+          "time_total": 10.783760786056519,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:7",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_2bccbc7c",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0003",
+            "aion-0006"
+          ],
+          "job_submit_time": 1795814699.5005507,
+          "jobid": "16349734",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "2bccbc7c",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 1,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.0,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              11912.28,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "inter_node",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_2bccbc7c",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuPrebuiltTest_2bccbc7c",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_7",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": "rfm_build.err",
+          "build_stdout": "rfm_build.out",
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/fixtures/omb_build.py",
+          "fixture": true,
+          "job_completion_time": null,
+          "job_completion_time_unix": null,
+          "job_stderr": null,
+          "job_stdout": null,
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 65.24760937690735,
+          "time_performance": 0.005122184753417969,
+          "time_run": 11.593367576599121,
+          "time_sanity": 0.019753456115722656,
+          "time_setup": 0.023503780364990234,
+          "time_total": 82.60605025291443,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:8",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a",
+          "job_exitcode": null,
+          "job_nodelist": [],
+          "job_submit_time": null,
+          "jobid": null,
+          "system": "aion",
+          "build_locally": false,
+          "build_time_limit": null,
+          "descr": "Compile OSU Micro-Benchmarks 7.5 from source (foss/2025a)",
+          "display_name": "OsuBuildGeneric ~aion:batch+foss-2025a",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "./OsuBuildGeneric_579a3add",
+          "executable_opts": [],
+          "extra_resources": {},
+          "hashcode": "bbcd9d5a",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuBuildGeneric ~aion:batch+foss-2025a",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 1,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": null,
+          "num_tasks_per_socket": null,
+          "perfvalues": {},
+          "postbuild_cmds": [
+            "make install"
+          ],
+          "postrun_cmds": [],
+          "prebuild_cmds": [
+            "curl -sSL https://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-7.5.tar.gz -o omb-7.5.tar.gz",
+            "tar -xzf omb-7.5.tar.gz --strip-components=1"
+          ],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/fixtures",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuBuildGeneric_bbcd9d5a",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a",
+          "strict_check": true,
+          "tags": [],
+          "time_limit": 600.0,
+          "unique_name": "OsuBuildGeneric_579a3add",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_579a3add",
+              "aion:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_579a3add"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:26:07+01:00",
+          "job_completion_time_unix": 1795814767.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022505998611450195,
+          "time_performance": 0.01237940788269043,
+          "time_run": 4.220213890075684,
+          "time_sanity": 0.016716718673706055,
+          "time_setup": 0.025096893310546875,
+          "time_total": 4.759566783905029,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:9",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_4d81a2a1",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814765.9259613,
+          "jobid": "16349737",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=same_numa %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "4d81a2a1",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=same_numa %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.57,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              0.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "same_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_4d81a2a1",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuGenericBuildTest_4d81a2a1",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_0",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_579a3add",
+              "aion:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_579a3add"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:26:08+01:00",
+          "job_completion_time_unix": 1795814768.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022305727005004883,
+          "time_performance": 0.012433528900146484,
+          "time_run": 3.7980260848999023,
+          "time_sanity": 0.015567302703857422,
+          "time_setup": 0.023988723754882812,
+          "time_total": 4.743409156799316,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:10",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_22b6dfab",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814766.385384,
+          "jobid": "16349738",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=same_numa %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "22b6dfab",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=same_numa %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.0,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              15650.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "same_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_22b6dfab",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuGenericBuildTest_22b6dfab",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_1",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_579a3add",
+              "aion:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_579a3add"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:26:10+01:00",
+          "job_completion_time_unix": 1795814770.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.021787166595458984,
+          "time_performance": 0.01225137710571289,
+          "time_run": 4.182762145996094,
+          "time_sanity": 0.016895532608032227,
+          "time_setup": 0.024745941162109375,
+          "time_total": 5.534501314163208,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:11",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_92d98802",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814766.843003,
+          "jobid": "16349739",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=diff_numa %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "92d98802",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=diff_numa %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              2.32,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              0.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_92d98802",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuGenericBuildTest_92d98802",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_2",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_579a3add",
+              "aion:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_579a3add"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:26:11+01:00",
+          "job_completion_time_unix": 1795814771.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022449254989624023,
+          "time_performance": 0.012581825256347656,
+          "time_run": 5.226698160171509,
+          "time_sanity": 0.015759706497192383,
+          "time_setup": 0.024291276931762695,
+          "time_total": 6.983021259307861,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:12",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_077c55fa",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814767.3009858,
+          "jobid": "16349740",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=diff_numa %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "077c55fa",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=diff_numa %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.0,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              12027.53,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_077c55fa",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuGenericBuildTest_077c55fa",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_3",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_579a3add",
+              "aion:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_579a3add"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:26:13+01:00",
+          "job_completion_time_unix": 1795814773.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022353172302246094,
+          "time_performance": 0.01323080062866211,
+          "time_run": 6.2175843715667725,
+          "time_sanity": 0.01741170883178711,
+          "time_setup": 0.02349996566772461,
+          "time_total": 8.37846326828003,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:13",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_e87df217",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814767.7600825,
+          "jobid": "16349741",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=diff_socket %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "e87df217",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=diff_socket %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              3.77,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              0.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_socket",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_e87df217",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuGenericBuildTest_e87df217",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_4",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_579a3add",
+              "aion:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_579a3add"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:26:14+01:00",
+          "job_completion_time_unix": 1795814774.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022325754165649414,
+          "time_performance": 0.012585163116455078,
+          "time_run": 8.622035026550293,
+          "time_sanity": 0.01629638671875,
+          "time_setup": 0.023679018020629883,
+          "time_total": 11.189260244369507,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:14",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_442a73bb",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795814768.2142282,
+          "jobid": "16349742",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "442a73bb",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.0,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              9573.7,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_socket",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_442a73bb",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuGenericBuildTest_442a73bb",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_5",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_579a3add",
+              "aion:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_579a3add"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:26:14+01:00",
+          "job_completion_time_unix": 1795814774.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.021825551986694336,
+          "time_performance": 0.012701988220214844,
+          "time_run": 8.201195240020752,
+          "time_sanity": 0.013061285018920898,
+          "time_setup": 0.023653745651245117,
+          "time_total": 11.169807195663452,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:15",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_c25af179",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0003",
+            "aion-0006"
+          ],
+          "job_submit_time": 1795814768.6705868,
+          "jobid": "16349743",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=inter_node %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "c25af179",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=inter_node %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 1,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              7.56,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              0.0,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "inter_node",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_c25af179",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuGenericBuildTest_c25af179",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_6",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_579a3add",
+              "aion:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_579a3add"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:26:14+01:00",
+          "job_completion_time_unix": 1795814774.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.021863937377929688,
+          "time_performance": 0.01295924186706543,
+          "time_run": 7.5411903858184814,
+          "time_sanity": 0.01279449462890625,
+          "time_setup": 0.023537635803222656,
+          "time_total": 11.15175724029541,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:16",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_159bd919",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "aion-0003",
+            "aion-0006"
+          ],
+          "job_submit_time": 1795814769.367018,
+          "jobid": "16349744",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=inter_node %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "159bd919",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=inter_node %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 1,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "aion:batch:latency": [
+              0.0,
+              0,
+              null,
+              null,
+              "us",
+              "pass"
+            ],
+            "aion:batch:bandwidth": [
+              11899.6,
+              0,
+              null,
+              null,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "inter_node",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_159bd919",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/foss-2025a/OsuGenericBuildTest_159bd919",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_7",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": "rfm_build.err",
+          "build_stdout": "rfm_build.out",
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "builtin",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/fixtures/omb_build.py",
+          "fixture": true,
+          "job_completion_time": null,
+          "job_completion_time_unix": null,
+          "job_stderr": null,
+          "job_stdout": null,
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 302.79516649246216,
+          "time_performance": 0.005306720733642578,
+          "time_run": 0.13964104652404785,
+          "time_sanity": 0.005501747131347656,
+          "time_setup": 0.024018526077270508,
+          "time_total": 309.5159749984741,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:17",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896",
+          "job_exitcode": null,
+          "job_nodelist": [],
+          "job_submit_time": null,
+          "jobid": null,
+          "system": "aion",
+          "build_locally": false,
+          "build_time_limit": null,
+          "descr": "Compile OSU Micro-Benchmarks 7.5 via EasyBuild (2025a)",
+          "display_name": "OsuBuildEasyBuild ~aion:batch+builtin",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "./OsuBuildEasyBuild_27308da9",
+          "executable_opts": [],
+          "extra_resources": {},
+          "hashcode": "8e9fe896",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "tools/EasyBuild/5.4.1"
+          ],
+          "name": "OsuBuildEasyBuild ~aion:batch+builtin",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 1,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": null,
+          "num_tasks_per_socket": null,
+          "perfvalues": {},
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/fixtures",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuBuildEasyBuild_8e9fe896",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896",
+          "strict_check": true,
+          "tags": [],
+          "time_limit": 600.0,
+          "unique_name": "OsuBuildEasyBuild_27308da9",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildEasyBuild_27308da9",
+              "aion:batch",
+              "builtin"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildEasyBuild_27308da9"
+          ],
+          "environ": "builtin",
+          "fail_phase": "sanity",
+          "fail_reason": "sanity error: pattern '^8192\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:30:15+01:00",
+          "job_completion_time_unix": 1795815015.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "fail",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022391319274902344,
+          "time_performance": null,
+          "time_run": 12.094756364822388,
+          "time_sanity": 0.017815351486206055,
+          "time_setup": 0.02509284019470215,
+          "time_total": 12.51349949836731,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:18",
+          "fail_info": {
+            "exc_type": "SanityError",
+            "exc_value": "pattern '^8192\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+            "traceback": [
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/executors/__init__.py\", line 387, in _safe_call\n    return fn(*args, **kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/hooks.py\", line 109, in _fn\n    func(obj, *args, **kwargs)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2217, in sanity\n    self.check_sanity()\n    ~~~~~~~~~~~~~~~~~^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2279, in check_sanity\n    success = sn.evaluate(self.sanity_patterns)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 953, in evaluate\n    return expr.evaluate(cache=cache)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 73, in evaluate\n    ret = self._fn(*fn_args, **fn_kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 466, in assert_found_s\n    raise SanityError(_format(error_msg, patt, string))\n"
+            ]
+          },
+          "fail_severe": false,
+          "job_exitcode": 2,
+          "job_nodelist": [
+            "aion-0092"
+          ],
+          "job_submit_time": 1795815003.848955,
+          "jobid": "16349751",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - EasyBuild Compile",
+          "display_name": "OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "dcffa304",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_dcffa304",
+          "perfvalues": {
+            "aion:batch:latency": [
+              null,
+              0,
+              null,
+              null,
+              "us",
+              null
+            ],
+            "aion:batch:bandwidth": [
+              null,
+              0,
+              null,
+              null,
+              "MB/s",
+              null
+            ]
+          },
+          "placement": "same_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [
+            "module use easybuild/modules/all",
+            "module load {'name': 'perf/OSU-Micro-Benchmarks/7.5-gompi-2025a', 'collection': False, 'path': '/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896/easybuild/modules/all'}"
+          ],
+          "readonly_files": [],
+          "short_name": "OsuEasyBuildTest_dcffa304",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuEasyBuildTest_dcffa304",
+          "strict_check": true,
+          "tags": [
+            "easybuild"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuEasyBuildTest_0",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildEasyBuild_27308da9",
+              "aion:batch",
+              "builtin"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildEasyBuild_27308da9"
+          ],
+          "environ": "builtin",
+          "fail_phase": "sanity",
+          "fail_reason": "sanity error: pattern '^1048576\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:30:18+01:00",
+          "job_completion_time_unix": 1795815018.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "fail",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.02218317985534668,
+          "time_performance": null,
+          "time_run": 14.725781679153442,
+          "time_sanity": 0.016225814819335938,
+          "time_setup": 0.023224353790283203,
+          "time_total": 15.23141622543335,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:19",
+          "fail_info": {
+            "exc_type": "SanityError",
+            "exc_value": "pattern '^1048576\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+            "traceback": [
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/executors/__init__.py\", line 387, in _safe_call\n    return fn(*args, **kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/hooks.py\", line 109, in _fn\n    func(obj, *args, **kwargs)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2217, in sanity\n    self.check_sanity()\n    ~~~~~~~~~~~~~~~~~^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2279, in check_sanity\n    success = sn.evaluate(self.sanity_patterns)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 953, in evaluate\n    return expr.evaluate(cache=cache)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 73, in evaluate\n    ret = self._fn(*fn_args, **fn_kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 466, in assert_found_s\n    raise SanityError(_format(error_msg, patt, string))\n"
+            ]
+          },
+          "fail_severe": false,
+          "job_exitcode": 2,
+          "job_nodelist": [
+            "aion-0014"
+          ],
+          "job_submit_time": 1795815003.987593,
+          "jobid": "16349752",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - EasyBuild Compile",
+          "display_name": "OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "be5b5b8e",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_be5b5b8e",
+          "perfvalues": {
+            "aion:batch:latency": [
+              null,
+              0,
+              null,
+              null,
+              "us",
+              null
+            ],
+            "aion:batch:bandwidth": [
+              null,
+              0,
+              null,
+              null,
+              "MB/s",
+              null
+            ]
+          },
+          "placement": "same_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [
+            "module use easybuild/modules/all",
+            "module load {'name': 'perf/OSU-Micro-Benchmarks/7.5-gompi-2025a', 'collection': False, 'path': '/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896/easybuild/modules/all'}"
+          ],
+          "readonly_files": [],
+          "short_name": "OsuEasyBuildTest_be5b5b8e",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuEasyBuildTest_be5b5b8e",
+          "strict_check": true,
+          "tags": [
+            "easybuild"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuEasyBuildTest_1",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildEasyBuild_27308da9",
+              "aion:batch",
+              "builtin"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildEasyBuild_27308da9"
+          ],
+          "environ": "builtin",
+          "fail_phase": "sanity",
+          "fail_reason": "sanity error: pattern '^8192\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:30:17+01:00",
+          "job_completion_time_unix": 1795815017.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "fail",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.022015810012817383,
+          "time_performance": null,
+          "time_run": 13.610738515853882,
+          "time_sanity": 0.01784968376159668,
+          "time_setup": 0.023302316665649414,
+          "time_total": 14.202917575836182,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:20",
+          "fail_info": {
+            "exc_type": "SanityError",
+            "exc_value": "pattern '^8192\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+            "traceback": [
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/executors/__init__.py\", line 387, in _safe_call\n    return fn(*args, **kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/hooks.py\", line 109, in _fn\n    func(obj, *args, **kwargs)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2217, in sanity\n    self.check_sanity()\n    ~~~~~~~~~~~~~~~~~^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2279, in check_sanity\n    success = sn.evaluate(self.sanity_patterns)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 953, in evaluate\n    return expr.evaluate(cache=cache)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 73, in evaluate\n    ret = self._fn(*fn_args, **fn_kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 466, in assert_found_s\n    raise SanityError(_format(error_msg, patt, string))\n"
+            ]
+          },
+          "fail_severe": false,
+          "job_exitcode": 2,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795815004.1227436,
+          "jobid": "16349753",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - EasyBuild Compile",
+          "display_name": "OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "862d6417",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_862d6417",
+          "perfvalues": {
+            "aion:batch:latency": [
+              null,
+              0,
+              null,
+              null,
+              "us",
+              null
+            ],
+            "aion:batch:bandwidth": [
+              null,
+              0,
+              null,
+              null,
+              "MB/s",
+              null
+            ]
+          },
+          "placement": "diff_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [
+            "module use easybuild/modules/all",
+            "module load {'name': 'perf/OSU-Micro-Benchmarks/7.5-gompi-2025a', 'collection': False, 'path': '/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896/easybuild/modules/all'}"
+          ],
+          "readonly_files": [],
+          "short_name": "OsuEasyBuildTest_862d6417",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuEasyBuildTest_862d6417",
+          "strict_check": true,
+          "tags": [
+            "easybuild"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuEasyBuildTest_2",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildEasyBuild_27308da9",
+              "aion:batch",
+              "builtin"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildEasyBuild_27308da9"
+          ],
+          "environ": "builtin",
+          "fail_phase": "sanity",
+          "fail_reason": "sanity error: pattern '^1048576\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:30:24+01:00",
+          "job_completion_time_unix": 1795815024.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "fail",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.02225351333618164,
+          "time_performance": null,
+          "time_run": 20.987224578857422,
+          "time_sanity": 0.016489267349243164,
+          "time_setup": 0.023618221282958984,
+          "time_total": 21.662822246551514,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:21",
+          "fail_info": {
+            "exc_type": "SanityError",
+            "exc_value": "pattern '^1048576\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+            "traceback": [
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/executors/__init__.py\", line 387, in _safe_call\n    return fn(*args, **kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/hooks.py\", line 109, in _fn\n    func(obj, *args, **kwargs)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2217, in sanity\n    self.check_sanity()\n    ~~~~~~~~~~~~~~~~~^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2279, in check_sanity\n    success = sn.evaluate(self.sanity_patterns)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 953, in evaluate\n    return expr.evaluate(cache=cache)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 73, in evaluate\n    ret = self._fn(*fn_args, **fn_kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 466, in assert_found_s\n    raise SanityError(_format(error_msg, patt, string))\n"
+            ]
+          },
+          "fail_severe": false,
+          "job_exitcode": 2,
+          "job_nodelist": [
+            "aion-0092"
+          ],
+          "job_submit_time": 1795815004.259691,
+          "jobid": "16349754",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - EasyBuild Compile",
+          "display_name": "OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "63de7d73",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_63de7d73",
+          "perfvalues": {
+            "aion:batch:latency": [
+              null,
+              0,
+              null,
+              null,
+              "us",
+              null
+            ],
+            "aion:batch:bandwidth": [
+              null,
+              0,
+              null,
+              null,
+              "MB/s",
+              null
+            ]
+          },
+          "placement": "diff_numa",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [
+            "module use easybuild/modules/all",
+            "module load {'name': 'perf/OSU-Micro-Benchmarks/7.5-gompi-2025a', 'collection': False, 'path': '/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896/easybuild/modules/all'}"
+          ],
+          "readonly_files": [],
+          "short_name": "OsuEasyBuildTest_63de7d73",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuEasyBuildTest_63de7d73",
+          "strict_check": true,
+          "tags": [
+            "easybuild"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuEasyBuildTest_3",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildEasyBuild_27308da9",
+              "aion:batch",
+              "builtin"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildEasyBuild_27308da9"
+          ],
+          "environ": "builtin",
+          "fail_phase": "sanity",
+          "fail_reason": "sanity error: pattern '^8192\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:30:26+01:00",
+          "job_completion_time_unix": 1795815026.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "fail",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.0222623348236084,
+          "time_performance": null,
+          "time_run": 23.040117502212524,
+          "time_sanity": 0.016024112701416016,
+          "time_setup": 0.023677349090576172,
+          "time_total": 23.79971480369568,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:22",
+          "fail_info": {
+            "exc_type": "SanityError",
+            "exc_value": "pattern '^8192\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+            "traceback": [
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/executors/__init__.py\", line 387, in _safe_call\n    return fn(*args, **kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/hooks.py\", line 109, in _fn\n    func(obj, *args, **kwargs)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2217, in sanity\n    self.check_sanity()\n    ~~~~~~~~~~~~~~~~~^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2279, in check_sanity\n    success = sn.evaluate(self.sanity_patterns)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 953, in evaluate\n    return expr.evaluate(cache=cache)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 73, in evaluate\n    ret = self._fn(*fn_args, **fn_kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 466, in assert_found_s\n    raise SanityError(_format(error_msg, patt, string))\n"
+            ]
+          },
+          "fail_severe": false,
+          "job_exitcode": 2,
+          "job_nodelist": [
+            "aion-0022"
+          ],
+          "job_submit_time": 1795815004.3966067,
+          "jobid": "16349755",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - EasyBuild Compile",
+          "display_name": "OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "be069f55",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_be069f55",
+          "perfvalues": {
+            "aion:batch:latency": [
+              null,
+              0,
+              null,
+              null,
+              "us",
+              null
+            ],
+            "aion:batch:bandwidth": [
+              null,
+              0,
+              null,
+              null,
+              "MB/s",
+              null
+            ]
+          },
+          "placement": "diff_socket",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [
+            "module use easybuild/modules/all",
+            "module load {'name': 'perf/OSU-Micro-Benchmarks/7.5-gompi-2025a', 'collection': False, 'path': '/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896/easybuild/modules/all'}"
+          ],
+          "readonly_files": [],
+          "short_name": "OsuEasyBuildTest_be069f55",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuEasyBuildTest_be069f55",
+          "strict_check": true,
+          "tags": [
+            "easybuild"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuEasyBuildTest_4",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildEasyBuild_27308da9",
+              "aion:batch",
+              "builtin"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildEasyBuild_27308da9"
+          ],
+          "environ": "builtin",
+          "fail_phase": "sanity",
+          "fail_reason": "sanity error: pattern '^1048576\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:30:27+01:00",
+          "job_completion_time_unix": 1795815027.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "fail",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.02220940589904785,
+          "time_performance": null,
+          "time_run": 23.829296350479126,
+          "time_sanity": 0.015365123748779297,
+          "time_setup": 0.02349090576171875,
+          "time_total": 24.673346519470215,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:23",
+          "fail_info": {
+            "exc_type": "SanityError",
+            "exc_value": "pattern '^1048576\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+            "traceback": [
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/executors/__init__.py\", line 387, in _safe_call\n    return fn(*args, **kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/hooks.py\", line 109, in _fn\n    func(obj, *args, **kwargs)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2217, in sanity\n    self.check_sanity()\n    ~~~~~~~~~~~~~~~~~^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2279, in check_sanity\n    success = sn.evaluate(self.sanity_patterns)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 953, in evaluate\n    return expr.evaluate(cache=cache)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 73, in evaluate\n    ret = self._fn(*fn_args, **fn_kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 466, in assert_found_s\n    raise SanityError(_format(error_msg, patt, string))\n"
+            ]
+          },
+          "fail_severe": false,
+          "job_exitcode": 2,
+          "job_nodelist": [
+            "aion-0014"
+          ],
+          "job_submit_time": 1795815004.5318592,
+          "jobid": "16349756",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - EasyBuild Compile",
+          "display_name": "OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "53c20502",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_53c20502",
+          "perfvalues": {
+            "aion:batch:latency": [
+              null,
+              0,
+              null,
+              null,
+              "us",
+              null
+            ],
+            "aion:batch:bandwidth": [
+              null,
+              0,
+              null,
+              null,
+              "MB/s",
+              null
+            ]
+          },
+          "placement": "diff_socket",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [
+            "module use easybuild/modules/all",
+            "module load {'name': 'perf/OSU-Micro-Benchmarks/7.5-gompi-2025a', 'collection': False, 'path': '/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896/easybuild/modules/all'}"
+          ],
+          "readonly_files": [],
+          "short_name": "OsuEasyBuildTest_53c20502",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuEasyBuildTest_53c20502",
+          "strict_check": true,
+          "tags": [
+            "easybuild"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuEasyBuildTest_5",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildEasyBuild_27308da9",
+              "aion:batch",
+              "builtin"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildEasyBuild_27308da9"
+          ],
+          "environ": "builtin",
+          "fail_phase": "sanity",
+          "fail_reason": "sanity error: pattern '^8192\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:30:22+01:00",
+          "job_completion_time_unix": 1795815022.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "fail",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.0220949649810791,
+          "time_performance": null,
+          "time_run": 18.57941436767578,
+          "time_sanity": 0.01235818862915039,
+          "time_setup": 0.02361321449279785,
+          "time_total": 19.50647282600403,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:24",
+          "fail_info": {
+            "exc_type": "SanityError",
+            "exc_value": "pattern '^8192\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+            "traceback": [
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/executors/__init__.py\", line 387, in _safe_call\n    return fn(*args, **kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/hooks.py\", line 109, in _fn\n    func(obj, *args, **kwargs)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2217, in sanity\n    self.check_sanity()\n    ~~~~~~~~~~~~~~~~~^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2279, in check_sanity\n    success = sn.evaluate(self.sanity_patterns)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 953, in evaluate\n    return expr.evaluate(cache=cache)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 73, in evaluate\n    ret = self._fn(*fn_args, **fn_kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 466, in assert_found_s\n    raise SanityError(_format(error_msg, patt, string))\n"
+            ]
+          },
+          "fail_severe": false,
+          "job_exitcode": 2,
+          "job_nodelist": [
+            "aion-0003",
+            "aion-0006"
+          ],
+          "job_submit_time": 1795815004.6680734,
+          "jobid": "16349757",
+          "system": "aion",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - EasyBuild Compile",
+          "display_name": "OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "058c6517",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 1,
+          "num_tasks_per_socket": null,
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_058c6517",
+          "perfvalues": {
+            "aion:batch:latency": [
+              null,
+              0,
+              null,
+              null,
+              "us",
+              null
+            ],
+            "aion:batch:bandwidth": [
+              null,
+              0,
+              null,
+              null,
+              "MB/s",
+              null
+            ]
+          },
+          "placement": "inter_node",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [
+            "module use easybuild/modules/all",
+            "module load {'name': 'perf/OSU-Micro-Benchmarks/7.5-gompi-2025a', 'collection': False, 'path': '/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896/easybuild/modules/all'}"
+          ],
+          "readonly_files": [],
+          "short_name": "OsuEasyBuildTest_058c6517",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuEasyBuildTest_058c6517",
+          "strict_check": true,
+          "tags": [
+            "easybuild"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuEasyBuildTest_6",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildEasyBuild_27308da9",
+              "aion:batch",
+              "builtin"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildEasyBuild_27308da9"
+          ],
+          "environ": "builtin",
+          "fail_phase": "sanity",
+          "fail_reason": "sanity error: pattern '^1048576\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-27T22:30:22+01:00",
+          "job_completion_time_unix": 1795815022.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "fail",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795",
+          "time_compile": 0.021675825119018555,
+          "time_performance": null,
+          "time_run": 18.476278066635132,
+          "time_sanity": 0.01262354850769043,
+          "time_setup": 0.023374557495117188,
+          "time_total": 19.487386465072632,
+          "uuid": "d1b2d167-1886-4d5b-b3e6-24fb67354795:0:25",
+          "fail_info": {
+            "exc_type": "SanityError",
+            "exc_value": "pattern '^1048576\\\\s+\\\\d+\\\\.\\\\d+' not found in 'rfm_job.out'",
+            "traceback": [
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/frontend/executors/__init__.py\", line 387, in _safe_call\n    return fn(*args, **kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/hooks.py\", line 109, in _fn\n    func(obj, *args, **kwargs)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2217, in sanity\n    self.check_sanity()\n    ~~~~~~~~~~~~~~~~~^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/pipeline.py\", line 2279, in check_sanity\n    success = sn.evaluate(self.sanity_patterns)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 953, in evaluate\n    return expr.evaluate(cache=cache)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 78, in evaluate\n    ret = ret.evaluate()\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/core/deferrable.py\", line 73, in evaluate\n    ret = self._fn(*fn_args, **fn_kwargs)\n",
+              "  File \"/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/lib/python3.13/site-packages/reframe/utility/sanity.py\", line 466, in assert_found_s\n    raise SanityError(_format(error_msg, patt, string))\n"
+            ]
+          },
+          "fail_severe": false,
+          "job_exitcode": 2,
+          "job_nodelist": [
+            "aion-0003",
+            "aion-0006"
+          ],
+          "job_submit_time": 1795815004.8046706,
+          "jobid": "16349758",
+          "system": "aion",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - EasyBuild Compile",
+          "display_name": "OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "42886907",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 1,
+          "num_tasks_per_socket": null,
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_42886907",
+          "perfvalues": {
+            "aion:batch:latency": [
+              null,
+              0,
+              null,
+              null,
+              "us",
+              null
+            ],
+            "aion:batch:bandwidth": [
+              null,
+              0,
+              null,
+              null,
+              "MB/s",
+              null
+            ]
+          },
+          "placement": "inter_node",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [
+            "module use easybuild/modules/all",
+            "module load {'name': 'perf/OSU-Micro-Benchmarks/7.5-gompi-2025a', 'collection': False, 'path': '/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896/easybuild/modules/all'}"
+          ],
+          "readonly_files": [],
+          "short_name": "OsuEasyBuildTest_42886907",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/aion/batch/builtin/OsuEasyBuildTest_42886907",
+          "strict_check": true,
+          "tags": [
+            "easybuild"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuEasyBuildTest_7",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "builtin"
+          ],
+          "valid_systems": [
+            "aion:batch"
+          ],
+          "variables": {}
+        }
+      ]
+    }
+  ],
+  "restored_cases": []
+}

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash -l
 #SBATCH -p batch
 #SBATCH -N 1
 #SBATCH --exclusive

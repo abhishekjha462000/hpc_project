@@ -1,0 +1,60 @@
+import reframe as rfm
+import reframe.utility.sanity as sn
+
+
+@rfm.simple_test
+class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
+    descr = 'Compile OSU Micro-Benchmarks 7.5 from source (foss/2025a)'
+    valid_systems = ['aion:batch', 'iris:batch']
+    valid_prog_environs = ['foss-2025a']
+    build_system = 'Autotools'
+    build_locally = False
+    sourcesdir = None
+    time_limit = '10m'
+
+    prebuild_cmds = [
+        'curl -sSL https://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-7.5.tar.gz -o omb-7.5.tar.gz',
+        'tar -xzf omb-7.5.tar.gz --strip-components=1',
+    ]
+
+    @run_before('compile')
+    def set_build_opts(self):
+        self.build_system.config_opts = [
+            'CC=mpicc',
+            'CXX=mpicxx',
+            f'--prefix={self.stagedir}/install',
+        ]
+        self.build_system.max_concurrency = 8
+        self.postbuild_cmds = ['make install']
+
+    @sanity_function
+    def validate_build(self):
+        return sn.assert_true(
+            sn.path_exists(
+                f'{self.stagedir}/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency'
+            )
+        )
+
+
+@rfm.simple_test
+class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
+    descr = 'Compile OSU Micro-Benchmarks 7.5 via EasyBuild (2025a)'
+    valid_systems = ['aion:batch', 'iris:batch']
+    valid_prog_environs = ['builtin']
+    modules = ['tools/EasyBuild/5.4.1']
+    build_system = 'EasyBuild'
+    build_locally = False
+    sourcesdir = None
+    time_limit = '10m'
+
+    @run_before('compile')
+    def set_eb_opts(self):
+        self.build_system.easyconfigs = ['OSU-Micro-Benchmarks-7.5-gompi-2025a.eb']
+        self.build_system.options = [
+            '--force',
+            '--detect-loaded-modules=ignore',
+        ]
+
+    @sanity_function
+    def validate_eb_build(self):
+        return sn.assert_found(r'Build succeeded for 1 out of 1', self.stdout)
