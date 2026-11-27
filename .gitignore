@@ -1,0 +1,8 @@
+stage/
+output/
+perflogs/
+__pycache__/
+*.pyc
+.reframe/
+*.out
+*.err
