@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Parse ReFrame 4.8 JSON reports across Aion and Iris, export CSV, and compute baseline stats."""
 
+import argparse
 import csv
 import glob
 import json
@@ -18,7 +19,30 @@ SOURCE_MAP = {
 PLACEMENT_ORDER = ['same_numa', 'diff_numa', 'diff_socket', 'inter_node']
 
 
-def load_records(pattern='results/*_run*.json'):
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description='Analyze ReFrame OMB JSON results with optional run/node exclusions.'
+    )
+    parser.add_argument(
+        '--pattern', default='results/*_run*.json',
+        help='Glob pattern for ReFrame JSON report files (default: results/*_run*.json)',
+    )
+    parser.add_argument(
+        '--csv', default='results/all_measurements.csv',
+        help='Output CSV path (default: results/all_measurements.csv)',
+    )
+    parser.add_argument(
+        '--exclude-runs', nargs='*', default=[],
+        help='Run stems to exclude from summary stats (e.g. aion_run1)',
+    )
+    parser.add_argument(
+        '--exclude-nodes', nargs='*', default=[],
+        help='Compute nodes to exclude from summary stats (e.g. iris-078 iris-096 iris-102)',
+    )
+    return parser.parse_args()
+
+
+def load_records(pattern, excluded_runs, excluded_nodes):
     records = []
     for path in sorted(glob.glob(pattern)):
         run_label = Path(path).stem
@@ -27,15 +51,20 @@ def load_records(pattern='results/*_run*.json'):
             data = json.load(f)
         for run in data.get('runs', []):
             for tc in run.get('testcases', []):
-                if tc.get('result') != 'pass':
+                perfvalues = tc.get('perfvalues') or {}
+                if not perfvalues:
                     continue
                 m = NAME_RE.match(tc.get('name', ''))
                 if not m:
                     continue
                 cls_name, placement, benchmark = m.groups()
                 source = SOURCE_MAP.get(cls_name, cls_name)
-                nodelist = ','.join(tc.get('job_nodelist') or [])
-                for pkey, pval in (tc.get('perfvalues') or {}).items():
+                nodes = tc.get('job_nodelist') or []
+                is_excluded = (
+                    run_label in excluded_runs
+                    or any(n in excluded_nodes for n in nodes)
+                )
+                for pkey, pval in perfvalues.items():
                     metric = pkey.split(':')[-1]
                     if isinstance(pval, (list, tuple)):
                         val = float(pval[0])
@@ -52,27 +81,35 @@ def load_records(pattern='results/*_run*.json'):
                         'metric': metric,
                         'unit': unit,
                         'value': val,
-                        'nodelist': nodelist,
+                        'nodelist': ','.join(nodes),
+                        'result': tc.get('result', 'unknown'),
+                        'excluded': is_excluded,
                     })
     return records
 
 
-def save_csv(records, out_path='results/all_measurements.csv'):
-    fields = ['run', 'system', 'source', 'placement', 'benchmark', 'metric', 'unit', 'value', 'nodelist']
+def save_csv(records, out_path):
+    fields = [
+        'run', 'system', 'source', 'placement', 'benchmark',
+        'metric', 'unit', 'value', 'nodelist', 'result', 'excluded',
+    ]
     with open(out_path, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(records)
-    print(f"Saved {len(records)} measurements to {out_path}\n")
+    included = sum(1 for r in records if not r['excluded'])
+    excluded = len(records) - included
+    print(f"Saved {len(records)} measurements to {out_path} ({included} included, {excluded} excluded)\n")
 
 
 def print_by_source(records):
     grouped = defaultdict(list)
     for r in records:
-        grouped[(r['system'], r['metric'], r['placement'], r['source'])].append(r['value'])
+        if not r['excluded']:
+            grouped[(r['system'], r['metric'], r['placement'], r['source'])].append(r['value'])
 
-    print("=== SUMMARY BY BINARY SOURCE (N=3 runs each) ===")
-    header = f"{'Cluster':<7} {'Metric':<10} {'Placement':<12} {'Source':<10} {'Median':>10} {'Mean':>10} {'Std':>9} {'Min':>10} {'Max':>10}"
+    print("=== SUMMARY BY BINARY SOURCE (Dynamic N) ===")
+    header = f"{'Cluster':<7} {'Metric':<10} {'Placement':<12} {'Source':<10} {'N':>3} {'Median':>10} {'Mean':>10} {'Std':>9} {'Min':>10} {'Max':>10}"
     print(header)
     print('-' * len(header))
     for sys_name in ['aion', 'iris']:
@@ -85,16 +122,17 @@ def print_by_source(records):
                     med = statistics.median(vals)
                     mean = statistics.mean(vals)
                     std = statistics.stdev(vals) if len(vals) > 1 else 0.0
-                    print(f"{sys_name:<7} {metric:<10} {pl:<12} {src:<10} {med:10.2f} {mean:10.2f} {std:9.2f} {min(vals):10.2f} {max(vals):10.2f}")
+                    print(f"{sys_name:<7} {metric:<10} {pl:<12} {src:<10} {len(vals):3d} {med:10.2f} {mean:10.2f} {std:9.2f} {min(vals):10.2f} {max(vals):10.2f}")
     print()
 
 
 def print_reference_candidates(records):
     grouped = defaultdict(list)
     for r in records:
-        grouped[(r['system'], r['metric'], r['placement'])].append(r['value'])
+        if not r['excluded']:
+            grouped[(r['system'], r['metric'], r['placement'])].append(r['value'])
 
-    print("=== AGGREGATED BASELINE FOR REFRAME REFERENCES (N=9 samples) ===")
+    print("=== AGGREGATED BASELINE FOR REFRAME REFERENCES (All Included Samples) ===")
     header = f"{'Cluster':<7} {'Metric':<10} {'Placement':<12} {'N':>3} {'Median':>10} {'Mean':>10} {'Min':>10} {'Max':>10} {'Min/Med':>9} {'Max/Med':>9}"
     print(header)
     print('-' * len(header))
@@ -113,19 +151,25 @@ def print_reference_candidates(records):
 
 
 def print_iris_node_audit(records):
-    print("=== IRIS INTRA-NODE & DIFF_SOCKET NODE AUDIT ===")
-    header = f"{'Run':<10} {'Metric':<10} {'Placement':<12} {'Source':<10} {'Node':<12} {'Value':>10}"
+    print("=== IRIS NODE AUDIT (inter_node latency + intra-node bandwidth & diff_socket latency) ===")
+    header = f"{'Run':<10} {'Metric':<10} {'Placement':<12} {'Source':<10} {'Nodes':<20} {'Value':>10} {'Excl':>5}"
     print(header)
     print('-' * len(header))
     for r in records:
-        if r['system'] == 'iris' and r['placement'] in ('same_numa', 'diff_socket'):
-            if (r['metric'] == 'latency' and r['placement'] == 'diff_socket') or r['metric'] == 'bandwidth':
-                print(f"{r['run']:<10} {r['metric']:<10} {r['placement']:<12} {r['source']:<10} {r['nodelist']:<12} {r['value']:10.2f}")
+        if r['system'] != 'iris':
+            continue
+        show = (
+            (r['metric'] == 'latency' and r['placement'] in ('diff_socket', 'inter_node'))
+            or (r['metric'] == 'bandwidth' and r['placement'] in ('same_numa', 'diff_socket'))
+        )
+        if show:
+            print(f"{r['run']:<10} {r['metric']:<10} {r['placement']:<12} {r['source']:<10} {r['nodelist']:<20} {r['value']:10.2f} {str(r['excluded']):>5}")
 
 
 if __name__ == '__main__':
-    recs = load_records()
-    save_csv(recs)
+    args = parse_args()
+    recs = load_records(args.pattern, set(args.exclude_runs), set(args.exclude_nodes))
+    save_csv(recs, args.csv)
     print_by_source(recs)
     print_reference_candidates(recs)
     print_iris_node_audit(recs)

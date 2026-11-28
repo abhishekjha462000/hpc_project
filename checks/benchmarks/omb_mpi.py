@@ -36,28 +36,28 @@ TOPOLOGY_MAP = {
 REFERENCE_MAP = {
     'aion:batch': {
         'osu_latency': {
-            'same_numa':   (0.58, None, 0.20, 'us'),
-            'diff_numa':   (2.32, None, 0.15, 'us'),
-            'diff_socket': (3.77, None, 0.15, 'us'),
-            'inter_node':  (4.35, None, 0.25, 'us'),
+            'same_numa':   (0.58, None, 0.15, 'us'),
+            'diff_numa':   (2.32, None, 0.10, 'us'),
+            'diff_socket': (3.78, None, 0.10, 'us'),
+            'inter_node':  (4.34, None, 0.15, 'us'),
         },
         'osu_bw': {
-            'same_numa':   (14800.0, -0.25, None, 'MB/s'),
-            'diff_numa':   (12030.0, -0.25, None, 'MB/s'),
-            'diff_socket': (9460.0,  -0.15, None, 'MB/s'),
+            'same_numa':   (14790.0, -0.10, None, 'MB/s'),
+            'diff_numa':   (12035.0, -0.10, None, 'MB/s'),
+            'diff_socket': (9460.0,  -0.10, None, 'MB/s'),
             'inter_node':  (12325.0, -0.15, None, 'MB/s'),
         },
     },
     'iris:batch': {
         'osu_latency': {
-            'same_numa':   (1.81, None, 0.15, 'us'),
-            'diff_socket': (3.65, None, 0.20, 'us'),
-            'inter_node':  (5.36, None, 0.20, 'us'),
+            'same_numa':   (1.81, None, 0.10, 'us'),
+            'diff_socket': (3.64, None, 0.10, 'us'),
+            'inter_node':  (3.89, None, 0.15, 'us'),
         },
         'osu_bw': {
-            'same_numa':   (16500.0, -0.15, None, 'MB/s'),
-            'diff_socket': (16500.0, -0.15, None, 'MB/s'),
-            'inter_node':  (12120.0, -0.10, None, 'MB/s'),
+            'same_numa':   (16510.0, -0.10, None, 'MB/s'),
+            'diff_socket': (16590.0, -0.10, None, 'MB/s'),
+            'inter_node':  (12125.0, -0.10, None, 'MB/s'),
         },
     },
 }
