@@ -1,3 +1,4 @@
+# Note: Captured prior to renaming the builtin env to ulhpc-2025a and splitting REFERENCE_MAP per binary source.
 # Live ReFrame regression detection on Iris (Sat Nov 28 22:17:15 2026+0100, job 6438537)
 # Command: reframe -C config/ulhpc_settings.py -c checks/ -R -t prebuilt -r --performance-report
 

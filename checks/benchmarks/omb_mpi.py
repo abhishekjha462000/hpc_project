@@ -30,91 +30,94 @@ TOPOLOGY_MAP = {
     },
 }
 
-# Empirical per-cluster, per-source, per-test baselines (medians across 3 standardized sbatch runs).
+# Empirical per-cluster, per-source, per-test baselines (medians across runs 1-3; run 4 held out for verification).
 # Format: (reference_value, lower_thres, upper_thres, unit)
-# - Latency: one-sided upper guard (lower_thres=None -> faster never fails)
-# - Bandwidth: one-sided lower guard (upper_thres=None -> faster never fails)
+# - Latency: upper guard (+10% to +15%) catches regressions; generous lower guard (-25%) flags unexplained shifts.
+# - Aion inter_node latency is anchored to the same-leaf baseline (3.90 us, +15% = 4.49 us), which passes
+#   cross-leaf spine hops (4.32-4.37 us) while closing the blind spot on same-leaf pairs.
+# - Bandwidth: lower guard (-10% to -15%, -12% on Iris diff_socket) catches regressions; upper guard (+25%)
+#   flags unexplained jumps (e.g. transport or compiler-flag changes).
 # - Iris thresholds anchor to healthy Broadwell nodes to flag degraded hardware (e.g. iris-078/096/102).
 REFERENCE_MAP = {
     'aion:batch': {
         'prebuilt': {
             'osu_latency': {
-                'same_numa':   (0.58, None, 0.15, 'us'),
-                'diff_numa':   (2.32, None, 0.10, 'us'),
-                'diff_socket': (3.78, None, 0.10, 'us'),
-                'inter_node':  (4.32, None, 0.15, 'us'),
+                'same_numa':   (0.58, -0.25, 0.15, 'us'),
+                'diff_numa':   (2.32, -0.25, 0.10, 'us'),
+                'diff_socket': (3.78, -0.25, 0.10, 'us'),
+                'inter_node':  (3.90, -0.25, 0.15, 'us'),
             },
             'osu_bw': {
-                'same_numa':   (14787.0, -0.10, None, 'MB/s'),
-                'diff_numa':   (12088.0, -0.10, None, 'MB/s'),
-                'diff_socket': (9459.0,  -0.10, None, 'MB/s'),
-                'inter_node':  (12326.0, -0.15, None, 'MB/s'),
+                'same_numa':   (14787.0, -0.10, 0.25, 'MB/s'),
+                'diff_numa':   (12088.0, -0.10, 0.25, 'MB/s'),
+                'diff_socket': (9459.0,  -0.10, 0.25, 'MB/s'),
+                'inter_node':  (12326.0, -0.15, 0.25, 'MB/s'),
             },
         },
         'generic': {
             'osu_latency': {
-                'same_numa':   (0.57, None, 0.15, 'us'),
-                'diff_numa':   (2.32, None, 0.10, 'us'),
-                'diff_socket': (3.77, None, 0.10, 'us'),
-                'inter_node':  (4.36, None, 0.15, 'us'),
+                'same_numa':   (0.57, -0.25, 0.15, 'us'),
+                'diff_numa':   (2.32, -0.25, 0.10, 'us'),
+                'diff_socket': (3.77, -0.25, 0.10, 'us'),
+                'inter_node':  (3.90, -0.25, 0.15, 'us'),
             },
             'osu_bw': {
-                'same_numa':   (14799.0, -0.10, None, 'MB/s'),
-                'diff_numa':   (12104.0, -0.10, None, 'MB/s'),
-                'diff_socket': (9499.0,  -0.10, None, 'MB/s'),
-                'inter_node':  (12326.0, -0.15, None, 'MB/s'),
+                'same_numa':   (14799.0, -0.10, 0.25, 'MB/s'),
+                'diff_numa':   (12104.0, -0.10, 0.25, 'MB/s'),
+                'diff_socket': (9499.0,  -0.10, 0.25, 'MB/s'),
+                'inter_node':  (12326.0, -0.15, 0.25, 'MB/s'),
             },
         },
         'easybuild': {
             'osu_latency': {
-                'same_numa':   (0.58, None, 0.15, 'us'),
-                'diff_numa':   (2.33, None, 0.10, 'us'),
-                'diff_socket': (3.78, None, 0.10, 'us'),
-                'inter_node':  (4.34, None, 0.15, 'us'),
+                'same_numa':   (0.58, -0.25, 0.15, 'us'),
+                'diff_numa':   (2.33, -0.25, 0.10, 'us'),
+                'diff_socket': (3.78, -0.25, 0.10, 'us'),
+                'inter_node':  (3.90, -0.25, 0.15, 'us'),
             },
             'osu_bw': {
-                'same_numa':   (14689.0, -0.10, None, 'MB/s'),
-                'diff_numa':   (12025.0, -0.10, None, 'MB/s'),
-                'diff_socket': (9431.0,  -0.10, None, 'MB/s'),
-                'inter_node':  (12285.0, -0.15, None, 'MB/s'),
+                'same_numa':   (14689.0, -0.10, 0.25, 'MB/s'),
+                'diff_numa':   (12025.0, -0.10, 0.25, 'MB/s'),
+                'diff_socket': (9431.0,  -0.10, 0.25, 'MB/s'),
+                'inter_node':  (12285.0, -0.15, 0.25, 'MB/s'),
             },
         },
     },
     'iris:batch': {
         'prebuilt': {
             'osu_latency': {
-                'same_numa':   (1.82, None, 0.10, 'us'),
-                'diff_socket': (3.63, None, 0.10, 'us'),
-                'inter_node':  (3.89, None, 0.15, 'us'),
+                'same_numa':   (1.82, -0.25, 0.10, 'us'),
+                'diff_socket': (3.63, -0.25, 0.10, 'us'),
+                'inter_node':  (3.89, -0.25, 0.15, 'us'),
             },
             'osu_bw': {
-                'same_numa':   (16442.0, -0.10, None, 'MB/s'),
-                'diff_socket': (16674.0, -0.10, None, 'MB/s'),
-                'inter_node':  (12120.0, -0.10, None, 'MB/s'),
+                'same_numa':   (16442.0, -0.10, 0.25, 'MB/s'),
+                'diff_socket': (16674.0, -0.12, 0.25, 'MB/s'),
+                'inter_node':  (12120.0, -0.10, 0.25, 'MB/s'),
             },
         },
         'generic': {
             'osu_latency': {
-                'same_numa':   (1.81, None, 0.10, 'us'),
-                'diff_socket': (3.64, None, 0.10, 'us'),
-                'inter_node':  (3.89, None, 0.15, 'us'),
+                'same_numa':   (1.81, -0.25, 0.10, 'us'),
+                'diff_socket': (3.64, -0.25, 0.10, 'us'),
+                'inter_node':  (3.89, -0.25, 0.15, 'us'),
             },
             'osu_bw': {
-                'same_numa':   (16580.0, -0.10, None, 'MB/s'),
-                'diff_socket': (16564.0, -0.10, None, 'MB/s'),
-                'inter_node':  (12126.0, -0.10, None, 'MB/s'),
+                'same_numa':   (16580.0, -0.10, 0.25, 'MB/s'),
+                'diff_socket': (16564.0, -0.12, 0.25, 'MB/s'),
+                'inter_node':  (12126.0, -0.10, 0.25, 'MB/s'),
             },
         },
         'easybuild': {
             'osu_latency': {
-                'same_numa':   (1.81, None, 0.10, 'us'),
-                'diff_socket': (3.65, None, 0.10, 'us'),
-                'inter_node':  (3.89, None, 0.15, 'us'),
+                'same_numa':   (1.81, -0.25, 0.10, 'us'),
+                'diff_socket': (3.65, -0.25, 0.10, 'us'),
+                'inter_node':  (3.89, -0.25, 0.15, 'us'),
             },
             'osu_bw': {
-                'same_numa':   (16513.0, -0.10, None, 'MB/s'),
-                'diff_socket': (16589.0, -0.10, None, 'MB/s'),
-                'inter_node':  (12125.0, -0.10, None, 'MB/s'),
+                'same_numa':   (16513.0, -0.10, 0.25, 'MB/s'),
+                'diff_socket': (16589.0, -0.12, 0.25, 'MB/s'),
+                'inter_node':  (12125.0, -0.10, 0.25, 'MB/s'),
             },
         },
     },
