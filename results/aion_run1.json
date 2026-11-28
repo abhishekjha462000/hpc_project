@@ -1,13 +1,13 @@
 {
   "session_info": {
     "data_version": "4.1",
-    "hostname": "aion-0003",
-    "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-    "time_start": "20261128T002015+0100",
-    "time_start_unix": 1795821615.2288604,
-    "time_end": "20261128T002751+0100",
-    "time_end_unix": 1795822071.136192,
-    "time_elapsed": 455.9073317050934,
+    "hostname": "aion-0100",
+    "uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+    "time_start": "20261128T212902+0100",
+    "time_start_unix": 1795897742.275951,
+    "time_end": "20261128T213647+0100",
+    "time_end_unix": 1795898207.5008152,
+    "time_elapsed": 465.22486424446106,
     "cmdline": "/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -r --performance-report --report-file=results/aion_run1.json",
     "config_files": [
       "<builtin>",
@@ -43,29 +43,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:21:35+01:00",
-          "job_completion_time_unix": 1795821695.0,
+          "job_completion_time": "2026-11-28T21:32:37+01:00",
+          "job_completion_time_unix": 1795897957.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.02230548858642578,
-          "time_performance": 0.012778520584106445,
-          "time_run": 88.00269293785095,
-          "time_sanity": 0.016621828079223633,
-          "time_setup": 0.02578592300415039,
-          "time_total": 88.48260116577148,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:0",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.023371219635009766,
+          "time_performance": 0.013565778732299805,
+          "time_run": 226.42973446846008,
+          "time_sanity": 0.017264842987060547,
+          "time_setup": 0.04569578170776367,
+          "time_total": 227.03933668136597,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:0",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_d3dbfd8d",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0179"
+            "aion-0118"
           ],
-          "job_submit_time": 1795821616.252434,
-          "jobid": "16350997",
+          "job_submit_time": 1795897743.500927,
+          "jobid": "16368727",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -98,9 +98,9 @@
           "perfvalues": {
             "aion:batch:latency": [
               0.58,
-              0,
+              0.58,
               null,
-              null,
+              0.2,
               "us",
               "pass"
             ]
@@ -127,7 +127,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -142,29 +143,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:21:37+01:00",
-          "job_completion_time_unix": 1795821697.0,
+          "job_completion_time": "2026-11-28T21:32:37+01:00",
+          "job_completion_time_unix": 1795897957.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022103309631347656,
-          "time_performance": 0.012729644775390625,
-          "time_run": 87.49457669258118,
-          "time_sanity": 0.016281843185424805,
-          "time_setup": 0.023912668228149414,
-          "time_total": 88.46596789360046,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:1",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.024097442626953125,
+          "time_performance": 0.013245820999145508,
+          "time_run": 225.85189270973206,
+          "time_sanity": 0.01727581024169922,
+          "time_setup": 0.0348820686340332,
+          "time_total": 227.00133967399597,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:1",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_dfca33df",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0179"
+            "aion-0128"
           ],
-          "job_submit_time": 1795821616.6512113,
-          "jobid": "16350998",
+          "job_submit_time": 1795897743.9270422,
+          "jobid": "16368728",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -196,9 +197,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              15653.11,
-              0,
-              null,
+              14704.55,
+              14800.0,
+              -0.25,
               null,
               "MB/s",
               "pass"
@@ -226,7 +227,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -241,29 +243,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:21:38+01:00",
-          "job_completion_time_unix": 1795821698.0,
+          "job_completion_time": "2026-11-28T21:32:40+01:00",
+          "job_completion_time_unix": 1795897960.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.02214646339416504,
-          "time_performance": 0.01266789436340332,
-          "time_run": 87.13237404823303,
-          "time_sanity": 0.015815258026123047,
-          "time_setup": 0.023633956909179688,
-          "time_total": 88.45013070106506,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:2",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.023726701736450195,
+          "time_performance": 0.012834310531616211,
+          "time_run": 225.46346783638,
+          "time_sanity": 0.016201019287109375,
+          "time_setup": 0.03528261184692383,
+          "time_total": 226.97271037101746,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:2",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_6eefe3bc",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0179"
+            "aion-0118"
           ],
-          "job_submit_time": 1795821617.0701618,
-          "jobid": "16350999",
+          "job_submit_time": 1795897744.3583837,
+          "jobid": "16368729",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -296,9 +298,9 @@
           "perfvalues": {
             "aion:batch:latency": [
               2.32,
-              0,
+              2.32,
               null,
-              null,
+              0.15,
               "us",
               "pass"
             ]
@@ -325,7 +327,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -340,29 +343,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:21:40+01:00",
-          "job_completion_time_unix": 1795821700.0,
+          "job_completion_time": "2026-11-28T21:32:40+01:00",
+          "job_completion_time_unix": 1795897960.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022103309631347656,
-          "time_performance": 0.012781381607055664,
-          "time_run": 86.75116205215454,
-          "time_sanity": 0.01657247543334961,
-          "time_setup": 0.02405238151550293,
-          "time_total": 88.43577837944031,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:3",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.023131608963012695,
+          "time_performance": 0.013156652450561523,
+          "time_run": 225.07079315185547,
+          "time_sanity": 0.016251325607299805,
+          "time_setup": 0.033977508544921875,
+          "time_total": 226.9457929134369,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:3",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_35c63554",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0179"
+            "aion-0128"
           ],
-          "job_submit_time": 1795821617.4642386,
-          "jobid": "16351000",
+          "job_submit_time": 1795897744.7893229,
+          "jobid": "16368730",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -394,9 +397,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              14465.63,
-              0,
-              null,
+              12034.2,
+              12030.0,
+              -0.25,
               null,
               "MB/s",
               "pass"
@@ -424,7 +427,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -439,29 +443,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:21:41+01:00",
-          "job_completion_time_unix": 1795821701.0,
+          "job_completion_time": "2026-11-28T21:32:43+01:00",
+          "job_completion_time_unix": 1795897963.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022710323333740234,
-          "time_performance": 0.013033866882324219,
-          "time_run": 86.39515590667725,
-          "time_sanity": 0.017383098602294922,
-          "time_setup": 0.024089813232421875,
-          "time_total": 88.42096710205078,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:4",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.023136377334594727,
+          "time_performance": 0.012707948684692383,
+          "time_run": 224.6785261631012,
+          "time_sanity": 0.015566587448120117,
+          "time_setup": 0.03344988822937012,
+          "time_total": 226.92017102241516,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:4",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_43f7d984",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0179"
+            "aion-0128"
           ],
-          "job_submit_time": 1795821617.8584504,
-          "jobid": "16351001",
+          "job_submit_time": 1795897745.2138324,
+          "jobid": "16368731",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -493,10 +497,10 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:latency": [
-              3.78,
-              0,
+              3.77,
+              3.77,
               null,
-              null,
+              0.15,
               "us",
               "pass"
             ]
@@ -523,7 +527,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -538,29 +543,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:21:42+01:00",
-          "job_completion_time_unix": 1795821702.0,
+          "job_completion_time": "2026-11-28T21:32:43+01:00",
+          "job_completion_time_unix": 1795897963.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022522687911987305,
-          "time_performance": 0.012411117553710938,
-          "time_run": 86.23426604270935,
-          "time_sanity": 0.01693439483642578,
-          "time_setup": 0.024179935455322266,
-          "time_total": 88.60091066360474,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:5",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.02319478988647461,
+          "time_performance": 0.012807130813598633,
+          "time_run": 224.29185104370117,
+          "time_sanity": 0.015364885330200195,
+          "time_setup": 0.03332662582397461,
+          "time_total": 226.89457726478577,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:5",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_f63b131f",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0179"
+            "aion-0118"
           ],
-          "job_submit_time": 1795821618.2677147,
-          "jobid": "16351002",
+          "job_submit_time": 1795897745.6412275,
+          "jobid": "16368732",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -592,9 +597,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              10841.53,
-              0,
-              null,
+              9381.7,
+              9460.0,
+              -0.15,
               null,
               "MB/s",
               "pass"
@@ -622,7 +627,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -637,30 +643,30 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:32+01:00",
-          "job_completion_time_unix": 1795822052.0,
+          "job_completion_time": "2026-11-28T21:32:45+01:00",
+          "job_completion_time_unix": 1795897965.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022607803344726562,
-          "time_performance": 0.01316070556640625,
-          "time_run": 436.6046054363251,
-          "time_sanity": 0.017846345901489258,
-          "time_setup": 0.024178266525268555,
-          "time_total": 439.3272018432617,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:6",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.023250341415405273,
+          "time_performance": 0.013029336929321289,
+          "time_run": 223.9022355079651,
+          "time_sanity": 0.014535665512084961,
+          "time_setup": 0.03322172164916992,
+          "time_total": 226.86890172958374,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:6",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_2eff7a04",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040",
-            "aion-0152"
+            "aion-0118",
+            "aion-0128"
           ],
-          "job_submit_time": 1795821618.667738,
-          "jobid": "16351003",
+          "job_submit_time": 1795897746.0653162,
+          "jobid": "16368733",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -692,10 +698,10 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:latency": [
-              4.62,
-              0,
+              3.89,
+              4.35,
               null,
-              null,
+              0.25,
               "us",
               "pass"
             ]
@@ -722,7 +728,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -737,30 +744,30 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:34+01:00",
-          "job_completion_time_unix": 1795822054.0,
+          "job_completion_time": "2026-11-28T21:32:46+01:00",
+          "job_completion_time_unix": 1795897966.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022107839584350586,
-          "time_performance": 0.013681173324584961,
-          "time_run": 436.5359559059143,
-          "time_sanity": 0.015944719314575195,
-          "time_setup": 0.023702621459960938,
-          "time_total": 439.6053681373596,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:7",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.02332019805908203,
+          "time_performance": 0.012769460678100586,
+          "time_run": 223.44717168807983,
+          "time_sanity": 0.014998912811279297,
+          "time_setup": 0.0351564884185791,
+          "time_total": 226.84288501739502,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:7",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuPrebuiltTest_2bccbc7c",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040",
-            "aion-0152"
+            "aion-0118",
+            "aion-0128"
           ],
-          "job_submit_time": 1795821619.0930107,
-          "jobid": "16351004",
+          "job_submit_time": 1795897746.5524085,
+          "jobid": "16368734",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -792,9 +799,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              11834.92,
-              0,
-              null,
+              12327.68,
+              12325.0,
+              -0.15,
               null,
               "MB/s",
               "pass"
@@ -822,7 +829,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -845,14 +853,14 @@
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 57.35741591453552,
-          "time_performance": 0.0051076412200927734,
-          "time_run": 304.60976243019104,
-          "time_sanity": 0.01691579818725586,
-          "time_setup": 0.023962974548339844,
-          "time_total": 448.6288115978241,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:8",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 29.735409259796143,
+          "time_performance": 0.00592041015625,
+          "time_run": 77.10114097595215,
+          "time_sanity": 0.01804518699645996,
+          "time_setup": 0.04045367240905762,
+          "time_total": 331.81350779533386,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:8",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a",
           "job_exitcode": null,
           "job_nodelist": [],
@@ -929,29 +937,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:35+01:00",
-          "job_completion_time_unix": 1795822055.0,
+          "job_completion_time": "2026-11-28T21:34:23+01:00",
+          "job_completion_time_unix": 1795898063.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.02200770378112793,
-          "time_performance": 0.012514114379882812,
-          "time_run": 295.6296536922455,
-          "time_sanity": 0.016435861587524414,
-          "time_setup": 0.024571657180786133,
-          "time_total": 296.18071007728577,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:9",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.02748727798461914,
+          "time_performance": 0.012711524963378906,
+          "time_run": 67.85228085517883,
+          "time_sanity": 0.01784682273864746,
+          "time_setup": 0.039324045181274414,
+          "time_total": 68.53116822242737,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:9",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_4d81a2a1",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040"
+            "aion-0064"
           ],
-          "job_submit_time": 1795821760.8623464,
-          "jobid": "16351015",
+          "job_submit_time": 1795897998.8864222,
+          "jobid": "16368811",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -982,9 +990,9 @@
           "perfvalues": {
             "aion:batch:latency": [
               0.57,
-              0,
+              0.58,
               null,
-              null,
+              0.2,
               "us",
               "pass"
             ]
@@ -1011,7 +1019,8 @@
             "foss-2025a"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1034,29 +1043,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:36+01:00",
-          "job_completion_time_unix": 1795822056.0,
+          "job_completion_time": "2026-11-28T21:34:24+01:00",
+          "job_completion_time_unix": 1795898064.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022388935089111328,
-          "time_performance": 0.012640953063964844,
-          "time_run": 296.20044207572937,
-          "time_sanity": 0.016500473022460938,
-          "time_setup": 0.02370595932006836,
-          "time_total": 297.15124106407166,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:10",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.023801565170288086,
+          "time_performance": 0.012931346893310547,
+          "time_run": 67.38485908508301,
+          "time_sanity": 0.01658034324645996,
+          "time_setup": 0.038034915924072266,
+          "time_total": 68.4961462020874,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:10",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_22b6dfab",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0152"
+            "aion-0064"
           ],
-          "job_submit_time": 1795821761.321982,
-          "jobid": "16351016",
+          "job_submit_time": 1795897999.3712611,
+          "jobid": "16368812",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -1086,9 +1095,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              14082.6,
-              0,
-              null,
+              14697.85,
+              14800.0,
+              -0.25,
               null,
               "MB/s",
               "pass"
@@ -1116,7 +1125,8 @@
             "foss-2025a"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1139,29 +1149,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:36+01:00",
-          "job_completion_time_unix": 1795822056.0,
+          "job_completion_time": "2026-11-28T21:34:25+01:00",
+          "job_completion_time_unix": 1795898065.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022035598754882812,
-          "time_performance": 0.012516021728515625,
-          "time_run": 296.3625729084015,
-          "time_sanity": 0.016742229461669922,
-          "time_setup": 0.023681163787841797,
-          "time_total": 297.72065114974976,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:11",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.02305459976196289,
+          "time_performance": 0.012796878814697266,
+          "time_run": 67.15236449241638,
+          "time_sanity": 0.01625204086303711,
+          "time_setup": 0.037555694580078125,
+          "time_total": 68.67918562889099,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:11",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_92d98802",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040"
+            "aion-0064"
           ],
-          "job_submit_time": 1795821761.783348,
-          "jobid": "16351017",
+          "job_submit_time": 1795897999.8554182,
+          "jobid": "16368813",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -1192,9 +1202,9 @@
           "perfvalues": {
             "aion:batch:latency": [
               2.32,
-              0,
+              2.32,
               null,
-              null,
+              0.15,
               "us",
               "pass"
             ]
@@ -1221,7 +1231,8 @@
             "foss-2025a"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1244,29 +1255,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:38+01:00",
-          "job_completion_time_unix": 1795822058.0,
+          "job_completion_time": "2026-11-28T21:34:27+01:00",
+          "job_completion_time_unix": 1795898067.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.02190232276916504,
-          "time_performance": 0.012414932250976562,
-          "time_run": 297.13610577583313,
-          "time_sanity": 0.01669764518737793,
-          "time_setup": 0.02368760108947754,
-          "time_total": 298.9032850265503,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:12",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.02324819564819336,
+          "time_performance": 0.012643098831176758,
+          "time_run": 67.913001537323,
+          "time_sanity": 0.016916275024414062,
+          "time_setup": 0.03635096549987793,
+          "time_total": 69.85620188713074,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:12",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_077c55fa",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0152"
+            "aion-0064"
           ],
-          "job_submit_time": 1795821762.2350032,
-          "jobid": "16351018",
+          "job_submit_time": 1795898000.3277714,
+          "jobid": "16368814",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -1296,9 +1307,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              10226.64,
-              0,
-              null,
+              12103.66,
+              12030.0,
+              -0.25,
               null,
               "MB/s",
               "pass"
@@ -1326,7 +1337,8 @@
             "foss-2025a"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1349,29 +1361,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:38+01:00",
-          "job_completion_time_unix": 1795822058.0,
+          "job_completion_time": "2026-11-28T21:34:28+01:00",
+          "job_completion_time_unix": 1795898068.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022045612335205078,
-          "time_performance": 0.012861490249633789,
-          "time_run": 296.95336413383484,
-          "time_sanity": 0.017233610153198242,
-          "time_setup": 0.023667573928833008,
-          "time_total": 299.11991906166077,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:13",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.023337602615356445,
+          "time_performance": 0.012725114822387695,
+          "time_run": 68.8881824016571,
+          "time_sanity": 0.01693892478942871,
+          "time_setup": 0.035158634185791016,
+          "time_total": 71.236887216568,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:13",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_e87df217",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040"
+            "aion-0064"
           ],
-          "job_submit_time": 1795821762.6936405,
-          "jobid": "16351019",
+          "job_submit_time": 1795898000.789136,
+          "jobid": "16368815",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -1401,10 +1413,10 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:latency": [
+              3.8,
               3.77,
-              0,
               null,
-              null,
+              0.15,
               "us",
               "pass"
             ]
@@ -1431,7 +1443,8 @@
             "foss-2025a"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1454,29 +1467,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:39+01:00",
-          "job_completion_time_unix": 1795822059.0,
+          "job_completion_time": "2026-11-28T21:34:30+01:00",
+          "job_completion_time_unix": 1795898070.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.02186441421508789,
-          "time_performance": 0.012802839279174805,
-          "time_run": 16.29406237602234,
-          "time_sanity": 0.016751527786254883,
-          "time_setup": 0.023815631866455078,
-          "time_total": 300.09311056137085,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:14",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.023430824279785156,
+          "time_performance": 0.01272130012512207,
+          "time_run": 70.30065393447876,
+          "time_sanity": 0.01813220977783203,
+          "time_setup": 0.037085771560668945,
+          "time_total": 73.04532241821289,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:14",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_442a73bb",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0152"
+            "aion-0123"
           ],
-          "job_submit_time": 1795822044.3869994,
-          "jobid": "16351036",
+          "job_submit_time": 1795898001.2509286,
+          "jobid": "16368816",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -1506,9 +1519,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              9432.59,
-              0,
-              null,
+              9518.02,
+              9460.0,
+              -0.15,
               null,
               "MB/s",
               "pass"
@@ -1536,7 +1549,8 @@
             "foss-2025a"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1559,30 +1573,30 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:41+01:00",
-          "job_completion_time_unix": 1795822061.0,
+          "job_completion_time": "2026-11-28T21:34:31+01:00",
+          "job_completion_time_unix": 1795898071.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.02197861671447754,
-          "time_performance": 0.012363672256469727,
-          "time_run": 9.466171741485596,
-          "time_sanity": 0.015678882598876953,
-          "time_setup": 0.023624420166015625,
-          "time_total": 301.57663798332214,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:15",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.024229764938354492,
+          "time_performance": 0.013410568237304688,
+          "time_run": 71.14387369155884,
+          "time_sanity": 0.016261577606201172,
+          "time_setup": 0.04347658157348633,
+          "time_total": 74.28155136108398,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:15",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_c25af179",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040",
-            "aion-0152"
+            "aion-0064",
+            "aion-0123"
           ],
-          "job_submit_time": 1795822054.1072638,
-          "jobid": "16351038",
+          "job_submit_time": 1795898001.7157192,
+          "jobid": "16368817",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -1612,10 +1626,10 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:latency": [
-              4.37,
-              0,
+              4.36,
+              4.35,
               null,
-              null,
+              0.25,
               "us",
               "pass"
             ]
@@ -1642,7 +1656,8 @@
             "foss-2025a"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1665,30 +1680,30 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:42+01:00",
-          "job_completion_time_unix": 1795822062.0,
+          "job_completion_time": "2026-11-28T21:34:33+01:00",
+          "job_completion_time_unix": 1795898073.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.021834135055541992,
-          "time_performance": 0.01240992546081543,
-          "time_run": 9.944895505905151,
-          "time_sanity": 0.015402078628540039,
-          "time_setup": 0.02376079559326172,
-          "time_total": 304.09334897994995,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:16",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.02454376220703125,
+          "time_performance": 0.012748241424560547,
+          "time_run": 9.25113844871521,
+          "time_sanity": 0.015635013580322266,
+          "time_setup": 0.0382685661315918,
+          "time_total": 76.4677631855011,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:16",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/foss-2025a/OsuGenericBuildTest_159bd919",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040",
-            "aion-0152"
+            "aion-0064",
+            "aion-0123"
           ],
-          "job_submit_time": 1795822054.834714,
-          "jobid": "16351040",
+          "job_submit_time": 1795898065.872258,
+          "jobid": "16368830",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -1718,9 +1733,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              12197.45,
-              0,
-              null,
+              12325.56,
+              12325.0,
+              -0.15,
               null,
               "MB/s",
               "pass"
@@ -1748,7 +1763,8 @@
             "foss-2025a"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1771,14 +1787,14 @@
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 340.84802865982056,
-          "time_performance": 0.00547480583190918,
-          "time_run": 27.36562490463257,
-          "time_sanity": 0.006036281585693359,
-          "time_setup": 0.023845434188842773,
-          "time_total": 455.4109766483307,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:17",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 212.80922842025757,
+          "time_performance": 0.0053234100341796875,
+          "time_run": 26.265021324157715,
+          "time_sanity": 0.005552530288696289,
+          "time_setup": 0.03401970863342285,
+          "time_total": 464.6056044101715,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:17",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuBuildEasyBuild_8e9fe896",
           "job_exitcode": null,
           "job_nodelist": [],
@@ -1852,29 +1868,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:43+01:00",
-          "job_completion_time_unix": 1795822063.0,
+          "job_completion_time": "2026-11-28T21:36:39+01:00",
+          "job_completion_time_unix": 1795898199.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022994041442871094,
-          "time_performance": 0.013334035873413086,
-          "time_run": 9.263908863067627,
-          "time_sanity": 0.018711090087890625,
-          "time_setup": 0.025962114334106445,
-          "time_total": 20.487335681915283,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:18",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.022531986236572266,
+          "time_performance": 0.012631893157958984,
+          "time_run": 18.743980884552002,
+          "time_sanity": 0.01834416389465332,
+          "time_setup": 0.03699970245361328,
+          "time_total": 19.321045398712158,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:18",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_dcffa304",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040"
+            "aion-0301"
           ],
-          "job_submit_time": 1795822055.7739034,
-          "jobid": "16351041",
+          "job_submit_time": 1795898182.0515394,
+          "jobid": "16368904",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -1904,10 +1920,10 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:latency": [
-              0.59,
-              0,
+              0.58,
+              0.58,
               null,
-              null,
+              0.2,
               "us",
               "pass"
             ]
@@ -1938,7 +1954,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -1961,29 +1978,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:44+01:00",
-          "job_completion_time_unix": 1795822064.0,
+          "job_completion_time": "2026-11-28T21:36:41+01:00",
+          "job_completion_time_unix": 1795898201.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.022675275802612305,
-          "time_performance": 0.013487815856933594,
-          "time_run": 8.280607461929321,
-          "time_sanity": 0.019773244857788086,
-          "time_setup": 0.024241924285888672,
-          "time_total": 20.47567129135132,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:19",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.022602558135986328,
+          "time_performance": 0.012633085250854492,
+          "time_run": 19.496074199676514,
+          "time_sanity": 0.017843246459960938,
+          "time_setup": 0.035292863845825195,
+          "time_total": 20.14681601524353,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:19",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_be5b5b8e",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0152"
+            "aion-0301"
           ],
-          "job_submit_time": 1795822056.7993777,
-          "jobid": "16351042",
+          "job_submit_time": 1795898182.1919112,
+          "jobid": "16368905",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -2013,9 +2030,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              12192.93,
-              0,
-              null,
+              14640.03,
+              14800.0,
+              -0.25,
               null,
               "MB/s",
               "pass"
@@ -2047,7 +2064,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -2070,29 +2088,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:45+01:00",
-          "job_completion_time_unix": 1795822065.0,
+          "job_completion_time": "2026-11-28T21:36:41+01:00",
+          "job_completion_time_unix": 1795898201.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.02272176742553711,
-          "time_performance": 0.01219034194946289,
-          "time_run": 8.706098318099976,
-          "time_sanity": 0.018228769302368164,
-          "time_setup": 0.024383068084716797,
-          "time_total": 21.468023538589478,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:20",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.022450685501098633,
+          "time_performance": 0.01276087760925293,
+          "time_run": 19.799845218658447,
+          "time_sanity": 0.018583059310913086,
+          "time_setup": 0.05377507209777832,
+          "time_total": 20.526254177093506,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:20",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_862d6417",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040"
+            "aion-0128"
           ],
-          "job_submit_time": 1795822057.4193091,
-          "jobid": "16351043",
+          "job_submit_time": 1795898182.3300076,
+          "jobid": "16368906",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -2122,10 +2140,10 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:latency": [
+              2.33,
               2.32,
-              0,
               null,
-              null,
+              0.15,
               "us",
               "pass"
             ]
@@ -2156,7 +2174,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -2179,29 +2198,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:45+01:00",
-          "job_completion_time_unix": 1795822065.0,
+          "job_completion_time": "2026-11-28T21:36:42+01:00",
+          "job_completion_time_unix": 1795898202.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.025011539459228516,
-          "time_performance": 0.012396097183227539,
-          "time_run": 7.869149446487427,
-          "time_sanity": 0.018202781677246094,
-          "time_setup": 0.02580738067626953,
-          "time_total": 21.64947748184204,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:21",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.022510528564453125,
+          "time_performance": 0.012720346450805664,
+          "time_run": 20.64200234413147,
+          "time_sanity": 0.01808023452758789,
+          "time_setup": 0.03589487075805664,
+          "time_total": 21.42363667488098,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:21",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_63de7d73",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0152"
+            "aion-0301"
           ],
-          "job_submit_time": 1795822058.4911656,
-          "jobid": "16351044",
+          "job_submit_time": 1795898182.4674563,
+          "jobid": "16368907",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -2231,9 +2250,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              11931.64,
-              0,
-              null,
+              12025.23,
+              12030.0,
+              -0.25,
               null,
               "MB/s",
               "pass"
@@ -2265,7 +2284,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -2288,29 +2308,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:46+01:00",
-          "job_completion_time_unix": 1795822066.0,
+          "job_completion_time": "2026-11-28T21:36:43+01:00",
+          "job_completion_time_unix": 1795898203.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.026780366897583008,
-          "time_performance": 0.01249241828918457,
-          "time_run": 8.629323720932007,
-          "time_sanity": 0.02071833610534668,
-          "time_setup": 0.027579069137573242,
-          "time_total": 22.745956897735596,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:22",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.022615432739257812,
+          "time_performance": 0.012784004211425781,
+          "time_run": 21.27193808555603,
+          "time_sanity": 0.019257307052612305,
+          "time_setup": 0.0617673397064209,
+          "time_total": 22.125838041305542,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:22",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_be069f55",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040"
+            "aion-0128"
           ],
-          "job_submit_time": 1795822058.883799,
-          "jobid": "16351045",
+          "job_submit_time": 1795898182.6056747,
+          "jobid": "16368908",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -2340,10 +2360,10 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:latency": [
-              3.76,
-              0,
+              3.78,
+              3.77,
               null,
-              null,
+              0.15,
               "us",
               "pass"
             ]
@@ -2374,7 +2394,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -2397,29 +2418,29 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:47+01:00",
-          "job_completion_time_unix": 1795822067.0,
+          "job_completion_time": "2026-11-28T21:36:44+01:00",
+          "job_completion_time_unix": 1795898204.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.0273439884185791,
-          "time_performance": 0.012473583221435547,
-          "time_run": 7.961761236190796,
-          "time_sanity": 0.01963663101196289,
-          "time_setup": 0.02914881706237793,
-          "time_total": 23.076106548309326,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:23",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.022693157196044922,
+          "time_performance": 0.012614727020263672,
+          "time_run": 22.026318311691284,
+          "time_sanity": 0.017659902572631836,
+          "time_setup": 0.05140829086303711,
+          "time_total": 22.927624702453613,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:23",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_53c20502",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0152"
+            "aion-0301"
           ],
-          "job_submit_time": 1795822059.9445753,
-          "jobid": "16351047",
+          "job_submit_time": 1795898182.7439628,
+          "jobid": "16368909",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -2449,9 +2470,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              9388.52,
-              0,
-              null,
+              9529.39,
+              9460.0,
+              -0.15,
               null,
               "MB/s",
               "pass"
@@ -2483,7 +2504,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -2506,30 +2528,30 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:48+01:00",
-          "job_completion_time_unix": 1795822068.0,
+          "job_completion_time": "2026-11-28T21:36:45+01:00",
+          "job_completion_time_unix": 1795898205.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.027574777603149414,
-          "time_performance": 0.012502193450927734,
-          "time_run": 7.884878396987915,
-          "time_sanity": 0.017613887786865234,
-          "time_setup": 0.02902674674987793,
-          "time_total": 24.47367763519287,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:24",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.02266216278076172,
+          "time_performance": 0.012540340423583984,
+          "time_run": 23.132606506347656,
+          "time_sanity": 0.017274856567382812,
+          "time_setup": 0.03402590751647949,
+          "time_total": 24.09135675430298,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:24",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_058c6517",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040",
-            "aion-0152"
+            "aion-0128",
+            "aion-0301"
           ],
-          "job_submit_time": 1795822061.485297,
-          "jobid": "16351048",
+          "job_submit_time": 1795898182.880877,
+          "jobid": "16368910",
           "system": "aion",
           "benchmark": "osu_latency",
           "build_locally": true,
@@ -2559,10 +2581,10 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:latency": [
-              4.44,
-              0,
+              4.36,
+              4.35,
               null,
-              null,
+              0.25,
               "us",
               "pass"
             ]
@@ -2593,7 +2615,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         },
@@ -2616,30 +2639,30 @@
           "fail_reason": null,
           "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
           "fixture": false,
-          "job_completion_time": "2026-11-28T00:27:50+01:00",
-          "job_completion_time_unix": 1795822070.0,
+          "job_completion_time": "2026-11-28T21:36:46+01:00",
+          "job_completion_time_unix": 1795898206.0,
           "job_stderr": "rfm_job.err",
           "job_stdout": "rfm_job.out",
           "partition": "batch",
           "result": "pass",
           "run_index": 0,
           "scheduler": "slurm",
-          "session_uuid": "26c5b204-67bb-49cd-86d4-297d0b045283",
-          "time_compile": 0.028019189834594727,
-          "time_performance": 0.012320518493652344,
-          "time_run": 8.297691106796265,
-          "time_sanity": 0.017192363739013672,
-          "time_setup": 0.029294490814208984,
-          "time_total": 26.30618453025818,
-          "uuid": "26c5b204-67bb-49cd-86d4-297d0b045283:0:25",
+          "session_uuid": "2388235f-f30b-4114-b7c6-9f7649215493",
+          "time_compile": 0.022513389587402344,
+          "time_performance": 0.01267552375793457,
+          "time_run": 24.610721349716187,
+          "time_sanity": 0.017697811126708984,
+          "time_setup": 0.03432345390319824,
+          "time_total": 25.642961263656616,
+          "uuid": "2388235f-f30b-4114-b7c6-9f7649215493:0:25",
           "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/aion/batch/builtin/OsuEasyBuildTest_42886907",
           "job_exitcode": 0,
           "job_nodelist": [
-            "aion-0040",
-            "aion-0152"
+            "aion-0128",
+            "aion-0301"
           ],
-          "job_submit_time": 1795822062.9701622,
-          "jobid": "16351050",
+          "job_submit_time": 1795898183.0180461,
+          "jobid": "16368911",
           "system": "aion",
           "benchmark": "osu_bw",
           "build_locally": true,
@@ -2669,9 +2692,9 @@
           "num_tasks_per_socket": null,
           "perfvalues": {
             "aion:batch:bandwidth": [
-              11462.5,
-              0,
-              null,
+              11234.58,
+              12325.0,
+              -0.15,
               null,
               "MB/s",
               "pass"
@@ -2703,7 +2726,8 @@
             "builtin"
           ],
           "valid_systems": [
-            "aion:batch"
+            "aion:batch",
+            "iris:batch"
           ],
           "variables": {}
         }

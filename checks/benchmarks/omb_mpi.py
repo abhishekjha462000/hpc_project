@@ -22,9 +22,43 @@ TOPOLOGY_MAP = {
     },
     'iris': {
         'same_numa': '0,2',
-        'diff_numa': None,   # 1 NUMA node per socket on Iris Skylake
+        'diff_numa': None,   # 1 NUMA node per socket on Iris Broadwell
         'diff_socket': '0,1',
         'inter_node': '0',
+    },
+}
+
+# Empirical baselines derived from 3 runs x 3 binary sources (N=9 per cluster/placement).
+# Format: (reference_value, lower_thres, upper_thres, unit)
+# - Latency: one-sided upper guard (lower_thres=None -> faster never fails)
+# - Bandwidth: one-sided lower guard (upper_thres=None -> faster never fails)
+# - Iris thresholds anchor to healthy Broadwell nodes to flag degraded hardware (e.g. iris-078/096/102).
+REFERENCE_MAP = {
+    'aion:batch': {
+        'osu_latency': {
+            'same_numa':   (0.58, None, 0.20, 'us'),
+            'diff_numa':   (2.32, None, 0.15, 'us'),
+            'diff_socket': (3.77, None, 0.15, 'us'),
+            'inter_node':  (4.35, None, 0.25, 'us'),
+        },
+        'osu_bw': {
+            'same_numa':   (14800.0, -0.25, None, 'MB/s'),
+            'diff_numa':   (12030.0, -0.25, None, 'MB/s'),
+            'diff_socket': (9460.0,  -0.15, None, 'MB/s'),
+            'inter_node':  (12325.0, -0.15, None, 'MB/s'),
+        },
+    },
+    'iris:batch': {
+        'osu_latency': {
+            'same_numa':   (1.81, None, 0.15, 'us'),
+            'diff_socket': (3.65, None, 0.20, 'us'),
+            'inter_node':  (5.36, None, 0.20, 'us'),
+        },
+        'osu_bw': {
+            'same_numa':   (16500.0, -0.15, None, 'MB/s'),
+            'diff_socket': (16500.0, -0.15, None, 'MB/s'),
+            'inter_node':  (12120.0, -0.10, None, 'MB/s'),
+        },
     },
 }
 
@@ -65,19 +99,24 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
     @run_before('performance')
     def set_perf_patterns(self):
         if self.benchmark == 'osu_latency':
+            metric = 'latency'
             self.perf_patterns = {
                 'latency': sn.extractsingle(r'^8192\s+(\S+)', self.stdout, 1, float)
             }
-            self.reference = {
-                '*': {'latency': (0, None, None, 'us')}
-            }
+            default_ref = (0, None, None, 'us')
         else:
+            metric = 'bandwidth'
             self.perf_patterns = {
                 'bandwidth': sn.extractsingle(r'^1048576\s+(\S+)', self.stdout, 1, float)
             }
-            self.reference = {
-                '*': {'bandwidth': (0, None, None, 'MB/s')}
-            }
+            default_ref = (0, None, None, 'MB/s')
+
+        refs = {'*': {metric: default_ref}}
+        for partition, bm_map in REFERENCE_MAP.items():
+            ref_tuple = bm_map.get(self.benchmark, {}).get(self.placement)
+            if ref_tuple is not None:
+                refs[partition] = {metric: ref_tuple}
+        self.reference = refs
 
     @sanity_function
     def assert_completed(self):
