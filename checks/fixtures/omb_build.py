@@ -31,11 +31,11 @@ class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
 
     @sanity_function
     def validate_build(self):
-        return sn.assert_true(
-            sn.path_exists(
-                f'{self.stagedir}/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency'
-            )
-        )
+        pt2pt_dir = f'{self.stagedir}/install/libexec/osu-micro-benchmarks/mpi/pt2pt'
+        return sn.all([
+            sn.assert_true(sn.path_exists(f'{pt2pt_dir}/osu_latency')),
+            sn.assert_true(sn.path_exists(f'{pt2pt_dir}/osu_bw')),
+        ])
 
 
 class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
@@ -43,7 +43,7 @@ class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
 
     descr = 'Compile OSU Micro-Benchmarks 7.5 via EasyBuild (2025a)'
     valid_systems = ['aion:batch', 'iris:batch']
-    valid_prog_environs = ['builtin']
+    valid_prog_environs = ['ulhpc-2025a']
     modules = ['tools/EasyBuild/5.4.1']
     build_system = 'EasyBuild'
     build_locally = False

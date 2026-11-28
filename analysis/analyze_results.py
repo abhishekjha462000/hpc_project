@@ -44,9 +44,9 @@ def parse_args():
 
 def load_records(pattern, excluded_runs, excluded_nodes):
     records = []
+    skipped_nulls = 0
     for path in sorted(glob.glob(pattern)):
         run_label = Path(path).stem
-        sys_name = 'aion' if 'aion' in run_label else 'iris'
         with open(path) as f:
             data = json.load(f)
         for run in data.get('runs', []):
@@ -59,6 +59,10 @@ def load_records(pattern, excluded_runs, excluded_nodes):
                     continue
                 cls_name, placement, benchmark = m.groups()
                 source = SOURCE_MAP.get(cls_name, cls_name)
+                raw_sys = tc.get('system') or ''
+                sys_name = raw_sys.split(':')[0] if raw_sys else (
+                    'aion' if 'aion' in run_label else 'iris'
+                )
                 nodes = tc.get('job_nodelist') or []
                 is_excluded = (
                     run_label in excluded_runs
@@ -67,11 +71,17 @@ def load_records(pattern, excluded_runs, excluded_nodes):
                 for pkey, pval in perfvalues.items():
                     metric = pkey.split(':')[-1]
                     if isinstance(pval, (list, tuple)):
-                        val = float(pval[0])
+                        raw_val = pval[0] if len(pval) > 0 else None
                         unit = pval[4] if len(pval) > 4 else ('us' if metric == 'latency' else 'MB/s')
-                    else:
-                        val = float(pval['value'])
+                    elif isinstance(pval, dict):
+                        raw_val = pval.get('value')
                         unit = pval.get('unit', 'us' if metric == 'latency' else 'MB/s')
+                    else:
+                        raw_val = None
+                        unit = 'us' if metric == 'latency' else 'MB/s'
+                    if raw_val is None:
+                        skipped_nulls += 1
+                        continue
                     records.append({
                         'run': run_label,
                         'system': sys_name,
@@ -80,11 +90,13 @@ def load_records(pattern, excluded_runs, excluded_nodes):
                         'benchmark': benchmark,
                         'metric': metric,
                         'unit': unit,
-                        'value': val,
+                        'value': float(raw_val),
                         'nodelist': ','.join(nodes),
                         'result': tc.get('result', 'unknown'),
                         'excluded': is_excluded,
                     })
+    if skipped_nulls:
+        print(f"Note: skipped {skipped_nulls} null performance entry(ies) from failed checks.")
     return records
 
 

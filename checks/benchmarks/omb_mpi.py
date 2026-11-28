@@ -10,9 +10,11 @@ if REPO_ROOT not in sys.path:
 from checks.fixtures.omb_build import OsuBuildGeneric, OsuBuildEasyBuild
 
 
-# Core pairs derived from hwloc/lscpu (saved in report/*_topology.txt):
-# - Aion (AMD EPYC 7H12): 2 sockets, 8 NUMA nodes (16 cores/NUMA), mlx5_0 on NUMA 0
-# - Iris (Intel Xeon E5-2680 v4, broadwell): 2 sockets, 2 NUMA nodes (interleaved even/odd), mlx5_0 on NUMA 0
+# Core pairs derived from exclusive hwloc/lscpu captures (saved in report/*_topology.txt):
+# - Aion (AMD EPYC 7H12): 2 sockets, 8 NUMA nodes (16 cores/NUMA), mlx5_0 on NUMA 0.
+#   Note: cores 0,1 share both NUMA node 0 and the same 16 MB L3 CCX (L3 L#0: cores 0-3).
+# - Iris (Intel Xeon E5-2680 v4, broadwell): 2 sockets, 2 NUMA nodes (interleaved even/odd),
+#   mlx5_0 on NUMA 0.
 TOPOLOGY_MAP = {
     'aion': {
         'same_numa': '0,1',
@@ -28,36 +30,92 @@ TOPOLOGY_MAP = {
     },
 }
 
-# Empirical baselines derived from 3 runs x 3 binary sources (N=9 per cluster/placement).
+# Empirical per-cluster, per-source, per-test baselines (medians across 3 standardized sbatch runs).
 # Format: (reference_value, lower_thres, upper_thres, unit)
 # - Latency: one-sided upper guard (lower_thres=None -> faster never fails)
 # - Bandwidth: one-sided lower guard (upper_thres=None -> faster never fails)
 # - Iris thresholds anchor to healthy Broadwell nodes to flag degraded hardware (e.g. iris-078/096/102).
 REFERENCE_MAP = {
     'aion:batch': {
-        'osu_latency': {
-            'same_numa':   (0.58, None, 0.15, 'us'),
-            'diff_numa':   (2.32, None, 0.10, 'us'),
-            'diff_socket': (3.78, None, 0.10, 'us'),
-            'inter_node':  (4.34, None, 0.15, 'us'),
+        'prebuilt': {
+            'osu_latency': {
+                'same_numa':   (0.58, None, 0.15, 'us'),
+                'diff_numa':   (2.32, None, 0.10, 'us'),
+                'diff_socket': (3.78, None, 0.10, 'us'),
+                'inter_node':  (4.32, None, 0.15, 'us'),
+            },
+            'osu_bw': {
+                'same_numa':   (14787.0, -0.10, None, 'MB/s'),
+                'diff_numa':   (12088.0, -0.10, None, 'MB/s'),
+                'diff_socket': (9459.0,  -0.10, None, 'MB/s'),
+                'inter_node':  (12326.0, -0.15, None, 'MB/s'),
+            },
         },
-        'osu_bw': {
-            'same_numa':   (14790.0, -0.10, None, 'MB/s'),
-            'diff_numa':   (12035.0, -0.10, None, 'MB/s'),
-            'diff_socket': (9460.0,  -0.10, None, 'MB/s'),
-            'inter_node':  (12325.0, -0.15, None, 'MB/s'),
+        'generic': {
+            'osu_latency': {
+                'same_numa':   (0.57, None, 0.15, 'us'),
+                'diff_numa':   (2.32, None, 0.10, 'us'),
+                'diff_socket': (3.77, None, 0.10, 'us'),
+                'inter_node':  (4.36, None, 0.15, 'us'),
+            },
+            'osu_bw': {
+                'same_numa':   (14799.0, -0.10, None, 'MB/s'),
+                'diff_numa':   (12104.0, -0.10, None, 'MB/s'),
+                'diff_socket': (9499.0,  -0.10, None, 'MB/s'),
+                'inter_node':  (12326.0, -0.15, None, 'MB/s'),
+            },
+        },
+        'easybuild': {
+            'osu_latency': {
+                'same_numa':   (0.58, None, 0.15, 'us'),
+                'diff_numa':   (2.33, None, 0.10, 'us'),
+                'diff_socket': (3.78, None, 0.10, 'us'),
+                'inter_node':  (4.34, None, 0.15, 'us'),
+            },
+            'osu_bw': {
+                'same_numa':   (14689.0, -0.10, None, 'MB/s'),
+                'diff_numa':   (12025.0, -0.10, None, 'MB/s'),
+                'diff_socket': (9431.0,  -0.10, None, 'MB/s'),
+                'inter_node':  (12285.0, -0.15, None, 'MB/s'),
+            },
         },
     },
     'iris:batch': {
-        'osu_latency': {
-            'same_numa':   (1.81, None, 0.10, 'us'),
-            'diff_socket': (3.64, None, 0.10, 'us'),
-            'inter_node':  (3.89, None, 0.15, 'us'),
+        'prebuilt': {
+            'osu_latency': {
+                'same_numa':   (1.82, None, 0.10, 'us'),
+                'diff_socket': (3.63, None, 0.10, 'us'),
+                'inter_node':  (3.89, None, 0.15, 'us'),
+            },
+            'osu_bw': {
+                'same_numa':   (16442.0, -0.10, None, 'MB/s'),
+                'diff_socket': (16674.0, -0.10, None, 'MB/s'),
+                'inter_node':  (12120.0, -0.10, None, 'MB/s'),
+            },
         },
-        'osu_bw': {
-            'same_numa':   (16510.0, -0.10, None, 'MB/s'),
-            'diff_socket': (16590.0, -0.10, None, 'MB/s'),
-            'inter_node':  (12125.0, -0.10, None, 'MB/s'),
+        'generic': {
+            'osu_latency': {
+                'same_numa':   (1.81, None, 0.10, 'us'),
+                'diff_socket': (3.64, None, 0.10, 'us'),
+                'inter_node':  (3.89, None, 0.15, 'us'),
+            },
+            'osu_bw': {
+                'same_numa':   (16580.0, -0.10, None, 'MB/s'),
+                'diff_socket': (16564.0, -0.10, None, 'MB/s'),
+                'inter_node':  (12126.0, -0.10, None, 'MB/s'),
+            },
+        },
+        'easybuild': {
+            'osu_latency': {
+                'same_numa':   (1.81, None, 0.10, 'us'),
+                'diff_socket': (3.65, None, 0.10, 'us'),
+                'inter_node':  (3.89, None, 0.15, 'us'),
+            },
+            'osu_bw': {
+                'same_numa':   (16513.0, -0.10, None, 'MB/s'),
+                'diff_socket': (16589.0, -0.10, None, 'MB/s'),
+                'inter_node':  (12125.0, -0.10, None, 'MB/s'),
+            },
         },
     },
 }
@@ -69,6 +127,7 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
     valid_systems = ['aion:batch', 'iris:batch']
     placement = parameter(['same_numa', 'diff_numa', 'diff_socket', 'inter_node'])
     benchmark = parameter(['osu_latency', 'osu_bw'])
+    binary_source = None
     time_limit = '5m'
     num_tasks = 2
     exclusive_access = True
@@ -112,8 +171,12 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
             default_ref = (0, None, None, 'MB/s')
 
         refs = {'*': {metric: default_ref}}
-        for partition, bm_map in REFERENCE_MAP.items():
-            ref_tuple = bm_map.get(self.benchmark, {}).get(self.placement)
+        for partition, src_map in REFERENCE_MAP.items():
+            ref_tuple = (
+                src_map.get(self.binary_source, {})
+                .get(self.benchmark, {})
+                .get(self.placement)
+            )
             if ref_tuple is not None:
                 refs[partition] = {metric: ref_tuple}
         self.reference = refs
@@ -130,8 +193,9 @@ class OsuPrebuiltTest(OsuBenchmarkBase):
     """Run OSU 7.5 using the prebuilt ULHPC perf/OSU-Micro-Benchmarks module."""
 
     descr = 'OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module'
-    valid_prog_environs = ['builtin']
+    valid_prog_environs = ['ulhpc-2025a']
     modules = ['perf/OSU-Micro-Benchmarks/7.5-gompi-2025a']
+    binary_source = 'prebuilt'
     tags = {'prebuilt'}
 
     @run_before('run')
@@ -146,6 +210,7 @@ class OsuGenericBuildTest(OsuBenchmarkBase):
     descr = 'OSU MPI Benchmarks (7.5) - Generic Source Build'
     valid_prog_environs = ['foss-2025a']
     omb_build = fixture(OsuBuildGeneric, scope='environment')
+    binary_source = 'generic'
     tags = {'generic'}
 
     @run_before('run')
@@ -162,8 +227,9 @@ class OsuEasyBuildTest(OsuBenchmarkBase):
     """Run OSU 7.5 compiled via EasyBuild (OsuBuildEasyBuild fixture) and verify binary path."""
 
     descr = 'OSU MPI Benchmarks (7.5) - EasyBuild Compile'
-    valid_prog_environs = ['builtin']
+    valid_prog_environs = ['ulhpc-2025a']
     omb_eb = fixture(OsuBuildEasyBuild, scope='environment')
+    binary_source = 'easybuild'
     tags = {'easybuild'}
 
     @run_before('run')

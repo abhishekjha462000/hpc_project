@@ -12,7 +12,7 @@ site_configuration = {
                     'scheduler': 'slurm',
                     'launcher': 'srun',
                     'access': ['-p batch', '--qos=normal'],
-                    'environs': ['foss-2025a', 'builtin'],
+                    'environs': ['foss-2025a', 'ulhpc-2025a'],
                     'max_jobs': 8,
                 },
             ],
@@ -29,8 +29,10 @@ site_configuration = {
                     'scheduler': 'slurm',
                     'launcher': 'srun',
                     'access': ['-p batch', '--qos=normal', '-C broadwell'],
+                    # Force PMIx hash GDS on Iris Broadwell nodes to avoid shared-memory
+                    # GDS (ds12/ds21) initialization failures under Slurm srun with OpenMPI 5.
                     'env_vars': [['PMIX_MCA_gds', 'hash']],
-                    'environs': ['foss-2025a', 'builtin'],
+                    'environs': ['foss-2025a', 'ulhpc-2025a'],
                     'max_jobs': 8,
                 },
             ],
@@ -45,7 +47,7 @@ site_configuration = {
             'ftn': 'mpif90',
         },
         {
-            'name': 'builtin',
+            'name': 'ulhpc-2025a',
             'modules': ['env/testing/2025a'],
             'cc': 'cc',
             'cxx': 'c++',

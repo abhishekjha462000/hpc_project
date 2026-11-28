@@ -11,7 +11,7 @@
 #   sbatch scripts/run_baselines.sbatch <cluster> <run_id> [run_id ...]
 # Examples:
 #   sbatch scripts/run_baselines.sbatch aion 1
-#   sbatch scripts/run_baselines.sbatch iris 1 2 3
+#   sbatch -C broadwell scripts/run_baselines.sbatch iris 1 2 3
 
 set -uo pipefail
 
@@ -22,6 +22,16 @@ fi
 
 CLUSTER="$1"
 shift
+
+# Guard against running with the wrong cluster label on the wrong system
+HOST="$(hostname -s)"
+case "${HOST}" in
+  "${CLUSTER}"-*) ;;
+  *)
+    echo "ERROR: Requested cluster '${CLUSTER}', but controller is running on '${HOST}'" >&2
+    exit 1
+    ;;
+esac
 
 # Prevent child ReFrame sbatch/srun jobs from inheriting controller allocation limits
 unset SLURM_CPUS_PER_TASK SLURM_TRES_PER_TASK SLURM_NTASKS SLURM_NTASKS_PER_NODE \

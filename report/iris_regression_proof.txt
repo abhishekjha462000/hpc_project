@@ -1,0 +1,24 @@
+# Live ReFrame regression detection on Iris (Sat Nov 28 22:17:15 2026+0100, job 6438537)
+# Command: reframe -C config/ulhpc_settings.py -c checks/ -R -t prebuilt -r --performance-report
+
+[       OK ] (3/8) OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency /d3dbfd8d @iris:batch+builtin
+P: latency: 1.82 us (r:1.81, l:None, u:0.1)
+[       OK ] (4/8) OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw /dfca33df @iris:batch+builtin
+P: bandwidth: 16431.24 MB/s (r:16510.0, l:-0.1, u:None)
+[       OK ] (5/8) OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency /43f7d984 @iris:batch+builtin
+P: latency: 3.64 us (r:3.64, l:None, u:0.1)
+[       OK ] (6/8) OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw /f63b131f @iris:batch+builtin
+P: bandwidth: 16501.37 MB/s (r:16590.0, l:-0.1, u:None)
+[     FAIL ] (7/8) OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency /2eff7a04 @iris:batch+builtin
+P: latency: 5.39 us (r:3.89, l:None, u:0.15)
+[       OK ] (8/8) OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw /2bccbc7c @iris:batch+builtin
+P: bandwidth: 12122.89 MB/s (r:12125.0, l:-0.1, u:None)
+
+[  FAILED  ] Ran 6/8 test case(s) from 8 check(s) (1 failure(s), 2 skipped, 0 aborted)
+
+FAILURE INFO for OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency (run: 1/1)
+- System partition: iris:batch
+- Node list: iris-[076,078]
+- Job type: batch job (id=6438544)
+- Failing phase: performance
+- Reason: performance error: failed to meet references: latency=5.39 us, expected 3.89 (l=-inf, u=4.4735)
