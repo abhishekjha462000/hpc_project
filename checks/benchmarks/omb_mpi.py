@@ -10,6 +10,9 @@ if REPO_ROOT not in sys.path:
 from checks.fixtures.omb_build import OsuBuildGeneric, OsuBuildEasyBuild
 
 
+# Core pairs derived from hwloc/lscpu (saved in report/*_topology.txt):
+# - Aion (AMD EPYC 7H12): 2 sockets, 8 NUMA nodes (16 cores/NUMA), mlx5_0 on NUMA 0
+# - Iris (Intel Xeon E5-2680 v4, broadwell): 2 sockets, 2 NUMA nodes (interleaved even/odd), mlx5_0 on NUMA 0
 TOPOLOGY_MAP = {
     'aion': {
         'same_numa': '0,1',
@@ -17,16 +20,30 @@ TOPOLOGY_MAP = {
         'diff_socket': '0,64',
         'inter_node': '0',
     },
+    'iris': {
+        'same_numa': '0,2',
+        'diff_numa': None,   # 1 NUMA node per socket on Iris Skylake
+        'diff_socket': '0,1',
+        'inter_node': '0',
+    },
 }
 
 
 class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
-    valid_systems = ['aion:batch']
+    """Base class for OSU Micro-Benchmarks 7.5 MPI latency and bandwidth checks."""
+
+    valid_systems = ['aion:batch', 'iris:batch']
     placement = parameter(['same_numa', 'diff_numa', 'diff_socket', 'inter_node'])
     benchmark = parameter(['osu_latency', 'osu_bw'])
     time_limit = '5m'
     num_tasks = 2
     exclusive_access = True
+
+    @run_after('setup')
+    def skip_unsupported_placement(self):
+        sys_name = self.current_system.name
+        if TOPOLOGY_MAP[sys_name][self.placement] is None:
+            self.skip(f"placement '{self.placement}' not applicable on {sys_name}")
 
     @run_before('run')
     def configure_benchmark(self):
@@ -71,6 +88,8 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
 
 @rfm.simple_test
 class OsuPrebuiltTest(OsuBenchmarkBase):
+    """Run OSU 7.5 using the prebuilt ULHPC perf/OSU-Micro-Benchmarks module."""
+
     descr = 'OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module'
     valid_prog_environs = ['builtin']
     modules = ['perf/OSU-Micro-Benchmarks/7.5-gompi-2025a']
@@ -83,6 +102,8 @@ class OsuPrebuiltTest(OsuBenchmarkBase):
 
 @rfm.simple_test
 class OsuGenericBuildTest(OsuBenchmarkBase):
+    """Run OSU 7.5 compiled from upstream source via OsuBuildGeneric fixture."""
+
     descr = 'OSU MPI Benchmarks (7.5) - Generic Source Build'
     valid_prog_environs = ['foss-2025a']
     omb_build = fixture(OsuBuildGeneric, scope='environment')
@@ -99,6 +120,8 @@ class OsuGenericBuildTest(OsuBenchmarkBase):
 
 @rfm.simple_test
 class OsuEasyBuildTest(OsuBenchmarkBase):
+    """Run OSU 7.5 compiled via EasyBuild (OsuBuildEasyBuild fixture) and verify binary path."""
+
     descr = 'OSU MPI Benchmarks (7.5) - EasyBuild Compile'
     valid_prog_environs = ['builtin']
     omb_eb = fixture(OsuBuildEasyBuild, scope='environment')
