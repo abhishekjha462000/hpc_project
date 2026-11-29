@@ -57,7 +57,7 @@ RFM_EXTRA_OPTS="-J exclude=iris-078" sbatch -C broadwell scripts/run_baselines.s
 
 ### Expected Results
 
-* **Aion:** `26/26` test cases run and pass (`0` skipped): 2 build fixtures + 3 binary sources × 4 placements × 2 benchmarks.
+* **Aion:** `26` test cases run (`0` skipped): 2 build fixtures + 3 binary sources × 4 placements × 2 benchmarks. In Run 5, `25/26` passed; `OsuGenericBuildTest` `diff_numa` `osu_bw` tripped the `+25%` upper bound (`16,696 MB/s`), a repeatable finding documented below rather than a suite error.
 * **Iris:** `20/26` test cases run and pass (`6` skipped): Iris Broadwell nodes have 1 NUMA node per socket, so `diff_numa` is automatically skipped.
 
 ### Known Hardware Note on Iris (`iris-078`)
@@ -79,7 +79,7 @@ srun -p batch --qos=normal -C broadwell -N 1 --ntasks=1 -t 01:00:00 bash -lc '
 ### Reference & Verification Notes
 
 * **Runs 1–3 vs. Aion `inter_node` latency:** All per-source references equal the runs 1–3 medians *except* Aion `inter_node` latency (`3.90 µs`, `+20%` = `4.68 µs`). The runs 1–3 medians (`4.32–4.36 µs`) reflect cross-leaf spine hops; anchoring to the same-leaf level (`3.89–4.03 µs` observed in runs 1 and 4, documented in `report/aion_switch_topology.txt`) still passes spine-hop pairs while closing the blind spot on same-leaf pairs. Because run 4 informed this value, run 4 is not an independent check for Aion `inter_node` latency.
-* **Run 4 vs. Run 5:** `aion_run4.json` and `iris_run4.json` ran under the earlier one-sided references. Under the current two-sided limits (`+25%` upper bandwidth guard), Aion run 4 has one outlier (`OsuGenericBuildTest` `diff_numa` bandwidth `17,408 MB/s` on `aion-0312`, above the `15,130 MB/s` upper bound). `aion_run5.json` and `iris_run5.json` are the final verification runs executed against the committed two-sided `REFERENCE_MAP` (Iris passed 20/26; Aion passed 25/26, with the `+25%` upper bound catching a repeatable `OsuGenericBuildTest` `diff_numa` bandwidth jump of `16,696 MB/s` on `aion-0217`, matching `aion-0312` in run 4).
+* **Run 4 vs. Run 5 & Diagnostic Checks:** `aion_run4.json` and `iris_run4.json` ran under the earlier one-sided references. Under the committed two-sided `REFERENCE_MAP`, `iris_run5.json` passed `20/26` (and an explicit cross-switch check on `iris-070,iris-080` across `ib-switch-11`/`ib-switch-12` passed at `4.09 µs`, well inside `+15%`; archived in `results/archive/iris_crossswitch_check.json`). On Aion, `aion_run5.json` passed `25/26`, with the `+25%` upper bandwidth guard catching a `16,696 MB/s` `OsuGenericBuildTest` `diff_numa` spike (repeating the `17,408 MB/s` spike in run 4). A controlled exclusive-node binary/environment swap test (`Prebuilt`/`Generic` × `gompi`/`foss-2025a`) on `aion-0159` returned `11,969–12,126 MB/s` across all four pairs, ruling out a systematic `foss/2025a` module-environment cause.
 
 ## Capturing Hardware & Switch Topology
 

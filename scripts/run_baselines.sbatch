@@ -57,7 +57,7 @@ for run_id in "$@"; do
     "${EXTRA_OPTS[@]}" \
     -r --performance-report \
     --report-file="results/${CLUSTER}_run${run_id}.json" || \
-    echo "WARNING: ${CLUSTER} Run ${run_id} exited with status$?"
+    echo "WARNING: ${CLUSTER} Run ${run_id} exited with status $?"
 done
 
 echo "=== All ${CLUSTER} runs completed ($(date)) ==="

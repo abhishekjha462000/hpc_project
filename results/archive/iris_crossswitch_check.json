@@ -1,0 +1,241 @@
+{
+  "session_info": {
+    "data_version": "4.1",
+    "hostname": "iris-075",
+    "uuid": "969dc8b1-db7f-47ce-8825-38bbd548889c",
+    "time_start": "20261129T124853+0100",
+    "time_start_unix": 1795952933.6162755,
+    "time_end": "20261129T124858+0100",
+    "time_end_unix": 1795952938.1165414,
+    "time_elapsed": 4.500265836715698,
+    "cmdline": "/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -t prebuilt -n inter_node -J nodelist=iris-070,iris-080 -r --performance-report --report-file=results/iris_runcrossswitch.json",
+    "config_files": [
+      "<builtin>",
+      "config/ulhpc_settings.py"
+    ],
+    "log_files": [],
+    "prefix_output": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output",
+    "prefix_stage": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage",
+    "user": "ajha",
+    "version": "4.8.4",
+    "workdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe",
+    "num_cases": 2,
+    "num_failures": 0,
+    "num_aborted": 0,
+    "num_skipped": 0
+  },
+  "runs": [
+    {
+      "num_cases": 2,
+      "num_failures": 0,
+      "num_aborted": 0,
+      "num_skipped": 0,
+      "run_index": 0,
+      "testcases": [
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "ulhpc-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-29T12:48:56+01:00",
+          "job_completion_time_unix": 1795952936.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "969dc8b1-db7f-47ce-8825-38bbd548889c",
+          "time_compile": 0.024819374084472656,
+          "time_performance": 0.01569056510925293,
+          "time_run": 2.9552996158599854,
+          "time_sanity": 0.019619464874267578,
+          "time_setup": 0.030059099197387695,
+          "time_total": 3.076425552368164,
+          "uuid": "969dc8b1-db7f-47ce-8825-38bbd548889c:0:0",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/iris/batch/ulhpc-2025a/OsuPrebuiltTest_2eff7a04",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "iris-070",
+            "iris-080"
+          ],
+          "job_submit_time": 1795952934.3360765,
+          "jobid": "6442884",
+          "system": "iris",
+          "benchmark": "osu_latency",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_latency",
+          "executable_opts": [
+            "-m",
+            "8192:8192"
+          ],
+          "extra_resources": {},
+          "hashcode": "2eff7a04",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 1,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "iris:batch:latency": [
+              4.09,
+              3.89,
+              -0.25,
+              0.15,
+              "us",
+              "pass"
+            ]
+          },
+          "placement": "inter_node",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_2eff7a04",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/iris/batch/ulhpc-2025a/OsuPrebuiltTest_2eff7a04",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_6",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "ulhpc-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch",
+            "iris:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "ulhpc-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-11-29T12:48:57+01:00",
+          "job_completion_time_unix": 1795952937.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "969dc8b1-db7f-47ce-8825-38bbd548889c",
+          "time_compile": 0.0248410701751709,
+          "time_performance": 0.01548910140991211,
+          "time_run": 3.770481586456299,
+          "time_sanity": 0.01938796043395996,
+          "time_setup": 0.027274370193481445,
+          "time_total": 4.4324469566345215,
+          "uuid": "969dc8b1-db7f-47ce-8825-38bbd548889c:0:1",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/output/iris/batch/ulhpc-2025a/OsuPrebuiltTest_2bccbc7c",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "iris-070",
+            "iris-080"
+          ],
+          "job_submit_time": 1795952934.7806861,
+          "jobid": "6442885",
+          "system": "iris",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module",
+          "display_name": "OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "osu_bw",
+          "executable_opts": [
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "2bccbc7c",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [
+            "perf/OSU-Micro-Benchmarks/7.5-gompi-2025a"
+          ],
+          "name": "OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 1,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "iris:batch:bandwidth": [
+              12080.96,
+              12120.0,
+              -0.1,
+              0.25,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "inter_node",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuPrebuiltTest_2bccbc7c",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/stage/iris/batch/ulhpc-2025a/OsuPrebuiltTest_2bccbc7c",
+          "strict_check": true,
+          "tags": [
+            "prebuilt"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuPrebuiltTest_7",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "ulhpc-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch",
+            "iris:batch"
+          ],
+          "variables": {}
+        }
+      ]
+    }
+  ],
+  "restored_cases": []
+}
