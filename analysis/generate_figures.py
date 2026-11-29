@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate publication-quality (300 DPI) figures for the ULHPC OMB 7.5 ReFrame report."""
 
+import ast
 import glob
 import json
 import os
@@ -48,15 +49,68 @@ PLACEMENT_LABELS = {
     "inter_node": "Inter-\nNode",
 }
 
-# Committed upper/lower reference bounds (representative Prebuilt/anchored values)
-LAT_UPPER = {
-    "aion": {"same_numa": 0.58 * 1.15, "diff_numa": 2.32 * 1.10, "diff_socket": 3.78 * 1.10, "inter_node": 3.90 * 1.20},
-    "iris": {"same_numa": 0.90 * 1.15, "diff_socket": 2.09 * 1.15, "inter_node": 3.89 * 1.15},
-}
-BW_UPPER = {
-    "aion": {"same_numa": 14799 * 1.25, "diff_numa": 12104 * 1.25, "diff_socket": 9499 * 1.25, "inter_node": 12326 * 1.25},
-    "iris": {"same_numa": 13500 * 1.25, "diff_socket": 8900 * 1.25, "inter_node": 12120 * 1.25},
-}
+def load_reference_upper_bounds():
+    """Recursively parse REFERENCE_MAP from checks/benchmarks/omb_mpi.py regardless of key nesting."""
+    omb_path = ROOT / "checks" / "benchmarks" / "omb_mpi.py"
+    tree = ast.parse(omb_path.read_text())
+    ref_map = None
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id == "REFERENCE_MAP":
+                    ref_map = ast.literal_eval(node.value)
+                    break
+    if ref_map is None:
+        raise RuntimeError("Could not find REFERENCE_MAP in checks/benchmarks/omb_mpi.py")
+
+    lat_up, bw_up = {"aion": {}, "iris": {}}, {"aion": {}, "iris": {}}
+    placements = {"same_numa", "diff_numa", "diff_socket", "inter_node"}
+    sources = {"prebuilt", "generic", "easybuild"}
+
+    def tokenize(k):
+        items = k if isinstance(k, tuple) else (k,)
+        out = []
+        for item in items:
+            s = str(item).lower()
+            out.append(s)
+            for part in re.split(r"[:/+\-]", s):
+                if part:
+                    out.append(part)
+        return out
+
+    def walk(obj, tokens):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                walk(v, tokens + tokenize(k))
+        elif isinstance(obj, (tuple, list)) and len(obj) >= 3 and isinstance(obj[0], (int, float)):
+            ref, _lo, hi = float(obj[0]), obj[1], obj[2]
+            unit = str(obj[3]).lower() if len(obj) >= 4 and obj[3] is not None else ""
+            if hi is None:
+                return
+            tset = set(tokens)
+            src_hits = tset & sources
+            if src_hits and "prebuilt" not in src_hits:
+                return
+            sys_name = "aion" if "aion" in tset else ("iris" if "iris" in tset else None)
+            pl_hits = tset & placements
+            if not sys_name or not pl_hits:
+                return
+            pl = next(iter(pl_hits))
+            ub = round(ref * (1.0 + float(hi)), 4)
+            if "osu_latency" in tset or "latency" in tset or unit == "us":
+                lat_up[sys_name][pl] = ub
+            elif "osu_bw" in tset or "bandwidth" in tset or unit == "mb/s":
+                bw_up[sys_name][pl] = ub
+
+    walk(ref_map, [])
+    print("Loaded LAT_UPPER from omb_mpi.py:", lat_up)
+    print("Loaded BW_UPPER from omb_mpi.py:", bw_up)
+    if not (lat_up["aion"] and lat_up["iris"] and bw_up["aion"] and bw_up["iris"]):
+        raise RuntimeError(f"Incomplete REFERENCE_MAP parse. Top-level keys: {list(ref_map.keys())[:5]}")
+    return lat_up, bw_up
+
+
+LAT_UPPER, BW_UPPER = load_reference_upper_bounds()
 
 
 def split_top_level_commas(expr: str):
@@ -295,7 +349,7 @@ def fig2_bandwidth_by_placement(df: pd.DataFrame):
             ax.hlines(
                 ub_dn, 1 - 0.39, 1 + 0.39,
                 colors="#d62728", linestyles="--", linewidth=1.5,
-                label="+25% upper guard (diff_numa: 15,130 MB/s)",
+                label=f"+25% upper guard (diff_numa: {ub_dn:,.0f} MB/s)",
                 zorder=5,
             )
             spikes = sub[(sub["source"] == "Generic") & (sub["placement"] == "diff_numa") & (sub["value"] > ub_dn)]
@@ -311,7 +365,7 @@ def fig2_bandwidth_by_placement(df: pd.DataFrame):
                 )
                 top_val = float(spikes["value"].max())
                 ax.annotate(
-                    f"Run 4 & 5 spikes\n({spikes['value'].min():.0f}–{top_val:.0f} MB/s)",
+                    f"Run 4 & 5 spikes\n({spikes['value'].min():,.0f}–{top_val:,.0f} MB/s)",
                     xy=(1.02, top_val),
                     xytext=(1.42, 18100),
                     fontsize=8,
@@ -370,7 +424,10 @@ def fig3_switch_locality_and_regression(df: pd.DataFrame):
         jitter = rng.uniform(-0.10, 0.10, size=len(vals))
         ax.scatter(np.full(len(vals), idx) + jitter, vals, color=color, s=55, alpha=0.88, edgecolor="black", linewidth=0.5, zorder=4)
         ax.hlines(np.median(vals), idx - 0.22, idx + 0.22, colors="black", linewidth=2.0, zorder=5)
-        ax.text(idx, max(vals) + 0.14, f"n={len(vals)}\n{min(vals):.2f}–{max(vals):.2f} µs", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        if idx == 1:
+            ax.text(idx, min(vals) - 0.14, f"n={len(vals)}\n{min(vals):.2f}–{max(vals):.2f} µs", ha="center", va="top", fontsize=8.5, fontweight="bold")
+        else:
+            ax.text(idx, max(vals) + 0.14, f"n={len(vals)}\n{min(vals):.2f}–{max(vals):.2f} µs", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
 
     ax.axhline(3.90, color="#2ca02c", linestyle=":", linewidth=1.3, label="Anchor reference (3.90 µs)")
     ax.axhline(3.90 * 1.20, color="#d62728", linestyle="--", linewidth=1.5, label="Upper bound (+20% = 4.68 µs)")
@@ -457,7 +514,9 @@ def fig4_run_stability(df: pd.DataFrame):
             gen_dn = sub[(sub["source"] == "Generic") & (sub["placement"] == "diff_numa") & (sub["run_num"].isin([4, 5]))]
             if not gen_dn.empty:
                 ax.scatter(gen_dn["run_num"], gen_dn["value"], color="#d62728", marker="D", s=50, zorder=6, label="Generic diff_numa spike")
-                ax.axhline(12104 * 1.25, color="#d62728", linestyle="--", linewidth=1.2, alpha=0.8)
+                ub_dn = BW_UPPER["aion"].get("diff_numa", 12104 * 1.25)
+                ax.axhline(ub_dn, color="#d62728", linestyle="--", linewidth=1.2, alpha=0.8)
+                ax.text(1.05, ub_dn + 180, f"+25% diff_numa guard ({ub_dn:,.0f} MB/s)", color="#b01010", fontsize=8, fontweight="bold", va="bottom")
 
         ax.set_title(title)
         ax.set_ylabel(ylabel)
