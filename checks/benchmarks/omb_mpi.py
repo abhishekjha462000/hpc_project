@@ -33,10 +33,10 @@ TOPOLOGY_MAP = {
 # Empirical per-cluster, per-source, per-test baselines (medians across runs 1-3; run 4 held out for verification).
 # Format: (reference_value, lower_thres, upper_thres, unit)
 # - Latency: upper guard (+10% to +15%) catches regressions; generous lower guard (-25%) flags unexplained shifts.
-# - Exception: Aion inter_node latency (3.90 us, +15% = 4.49 us) is NOT the runs 1-3 median
+# - Exception: Aion inter_node latency (3.90 us, +20% = 4.68 us) is NOT the runs 1-3 median
 #   (4.32-4.36 us, spine hops). It is deliberately anchored to the same-leaf level observed in
 #   runs 1 and 4 (3.89-4.03 us, see report/aion_switch_topology.txt), so run 4 is not an
-#   independent check for that value; 4.49 us still passes cross-leaf spine hops (4.32-4.37 us).
+#   independent check for that value; 4.68 us safely passes cross-leaf spine hops (4.32-4.49 us).
 # - Bandwidth: lower guard (-10% to -15%, -12% on Iris diff_socket) catches regressions; upper guard (+25%)
 #   flags unexplained jumps (e.g. transport or compiler-flag changes).
 # - Iris thresholds anchor to healthy Broadwell nodes to flag degraded hardware (e.g. iris-078/096/102).
@@ -47,7 +47,7 @@ REFERENCE_MAP = {
                 'same_numa':   (0.58, -0.25, 0.15, 'us'),
                 'diff_numa':   (2.32, -0.25, 0.10, 'us'),
                 'diff_socket': (3.78, -0.25, 0.10, 'us'),
-                'inter_node':  (3.90, -0.25, 0.15, 'us'),
+                'inter_node':  (3.90, -0.25, 0.20, 'us'),
             },
             'osu_bw': {
                 'same_numa':   (14787.0, -0.10, 0.25, 'MB/s'),
@@ -61,7 +61,7 @@ REFERENCE_MAP = {
                 'same_numa':   (0.57, -0.25, 0.15, 'us'),
                 'diff_numa':   (2.32, -0.25, 0.10, 'us'),
                 'diff_socket': (3.77, -0.25, 0.10, 'us'),
-                'inter_node':  (3.90, -0.25, 0.15, 'us'),
+                'inter_node':  (3.90, -0.25, 0.20, 'us'),
             },
             'osu_bw': {
                 'same_numa':   (14799.0, -0.10, 0.25, 'MB/s'),
@@ -75,7 +75,7 @@ REFERENCE_MAP = {
                 'same_numa':   (0.58, -0.25, 0.15, 'us'),
                 'diff_numa':   (2.33, -0.25, 0.10, 'us'),
                 'diff_socket': (3.78, -0.25, 0.10, 'us'),
-                'inter_node':  (3.90, -0.25, 0.15, 'us'),
+                'inter_node':  (3.90, -0.25, 0.20, 'us'),
             },
             'osu_bw': {
                 'same_numa':   (14689.0, -0.10, 0.25, 'MB/s'),

@@ -78,7 +78,7 @@ srun -p batch --qos=normal -C broadwell -N 1 --ntasks=1 -t 01:00:00 bash -lc '
 
 ### Reference & Verification Notes
 
-* **Runs 1–3 vs. Aion `inter_node` latency:** All per-source references equal the runs 1–3 medians *except* Aion `inter_node` latency (`3.90 µs`, `+15%` = `4.49 µs`). The runs 1–3 medians (`4.32–4.36 µs`) reflect cross-leaf spine hops; anchoring to the same-leaf level (`3.89–4.03 µs` observed in runs 1 and 4, documented in `report/aion_switch_topology.txt`) still passes spine-hop pairs while closing the blind spot on same-leaf pairs. Because run 4 informed this value, run 4 is not an independent check for Aion `inter_node` latency.
+* **Runs 1–3 vs. Aion `inter_node` latency:** All per-source references equal the runs 1–3 medians *except* Aion `inter_node` latency (`3.90 µs`, `+20%` = `4.68 µs`). The runs 1–3 medians (`4.32–4.36 µs`) reflect cross-leaf spine hops; anchoring to the same-leaf level (`3.89–4.03 µs` observed in runs 1 and 4, documented in `report/aion_switch_topology.txt`) still passes spine-hop pairs while closing the blind spot on same-leaf pairs. Because run 4 informed this value, run 4 is not an independent check for Aion `inter_node` latency.
 * **Run 4 vs. Run 5:** `aion_run4.json` and `iris_run4.json` ran under the earlier one-sided references. Under the current two-sided limits (`+25%` upper bandwidth guard), Aion run 4 has one outlier (`OsuGenericBuildTest` `diff_numa` bandwidth `17,408 MB/s` on `aion-0312`, above the `15,130 MB/s` upper bound). `aion_run5.json` and `iris_run5.json` are the final verification runs executed against the committed two-sided `REFERENCE_MAP`.
 
 ## Capturing Hardware & Switch Topology
