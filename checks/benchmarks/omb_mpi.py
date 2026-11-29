@@ -33,8 +33,10 @@ TOPOLOGY_MAP = {
 # Empirical per-cluster, per-source, per-test baselines (medians across runs 1-3; run 4 held out for verification).
 # Format: (reference_value, lower_thres, upper_thres, unit)
 # - Latency: upper guard (+10% to +15%) catches regressions; generous lower guard (-25%) flags unexplained shifts.
-# - Aion inter_node latency is anchored to the same-leaf baseline (3.90 us, +15% = 4.49 us), which passes
-#   cross-leaf spine hops (4.32-4.37 us) while closing the blind spot on same-leaf pairs.
+# - Exception: Aion inter_node latency (3.90 us, +15% = 4.49 us) is NOT the runs 1-3 median
+#   (4.32-4.36 us, spine hops). It is deliberately anchored to the same-leaf level observed in
+#   runs 1 and 4 (3.89-4.03 us, see report/aion_switch_topology.txt), so run 4 is not an
+#   independent check for that value; 4.49 us still passes cross-leaf spine hops (4.32-4.37 us).
 # - Bandwidth: lower guard (-10% to -15%, -12% on Iris diff_socket) catches regressions; upper guard (+25%)
 #   flags unexplained jumps (e.g. transport or compiler-flag changes).
 # - Iris thresholds anchor to healthy Broadwell nodes to flag degraded hardware (e.g. iris-078/096/102).

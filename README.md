@@ -12,37 +12,48 @@ The suite compares three binary sources—**Prebuilt** (`perf/OSU-Micro-Benchmar
 │   ├── fixtures/omb_build.py         # Compile-only fixtures (OsuBuildGeneric, OsuBuildEasyBuild)
 │   └── benchmarks/omb_mpi.py         # Parameterized latency & bandwidth checks + per-source REFERENCE_MAP
 ├── scripts/
-│   ├── run_baselines.sbatch          # Portable Slurm controller for standardized runs
+│   ├── run_baselines.sbatch          # Portable Slurm controller (supports RFM_EXTRA_OPTS)
 │   └── inspect_topology.sh           # Exclusive-node lscpu, hwloc, and IB HCA NUMA capture
 ├── analysis/analyze_results.py       # None-safe JSON parser, CSV exporter, and summary statistics
 ├── results/
-│   ├── aion_run{1..4}.json           # Standardized Aion runs (run 4 = verification run on final code)
-│   ├── iris_run{1..4}.json           # Standardized Iris runs (run 4 = verification run on final code)
-│   ├── all_measurements.csv          # Flat CSV export of all 168 standardized measurements
+│   ├── aion_run{1..3}.json           # Standardized Aion baseline runs
+│   ├── aion_run4.json                # Earlier verification run (one-sided references; see note below)
+│   ├── aion_run5.json                # Final verification run on committed two-sided references
+│   ├── iris_run{1..3}.json           # Standardized Iris baseline runs
+│   ├── iris_run4.json                # Earlier verification run (one-sided references)
+│   ├── iris_run5.json                # Final verification run on committed two-sided references
+│   ├── all_measurements.csv          # Flat CSV export of standardized measurements
 │   └── archive/                      # Archived earlier Iris runs documenting degraded nodes (iris-078/096/102)
 └── report/
     ├── aion_topology.txt             # Exclusive Aion node topology (128 cores, 8 NUMA nodes)
     ├── iris_broadwell_topology.txt   # Exclusive Iris Broadwell topology (28 cores, 2 NUMA nodes)
+    ├── aion_switch_topology.txt      # Slurm Level-0 InfiniBand switch layout on Aion
+    ├── iris_switch_topology.txt      # Slurm Level-0 InfiniBand switch layout on Iris
     └── iris_regression_proof.txt     # Live ReFrame regression catch on degraded node iris-078
 ```
 
 ## Prerequisites
 
-All runs execute under the ULHPC `env/testing/2025a` software stack (`devel/ReFrame/4.8.4-GCCcore-14.2.0`). On Iris, `config/ulhpc_settings.py` automatically sets `PMIX_MCA_gds=hash` to avoid shared-memory PMIx GDS initialization failures under Slurm `srun` with OpenMPI 5.
+* **Software stack:** ULHPC `env/testing/2025a` (`devel/ReFrame/4.8.4-GCCcore-14.2.0`). On Iris, `config/ulhpc_settings.py` sets `PMIX_MCA_gds=hash` to avoid shared-memory PMIx GDS initialization failures under Slurm `srun` with OpenMPI 5.
+* **Internet access & build time:** Compute nodes require outbound internet access because `OsuBuildGeneric` downloads the OMB 7.5 tarball via `curl` from `mvapich.cse.ohio-state.edu` and `OsuBuildEasyBuild` fetches the source tarball via EasyBuild. Each full run rebuilds both fixtures; the EasyBuild stage takes ~5 minutes.
 
 ## Running the Regression Suite
 
-Submit the portable Slurm controller from the repository root on the target cluster's access node (the script guards against running with the wrong cluster label via `hostname`):
+Submit the portable Slurm controller from the repository root on the target cluster's access node. **Use a new run label (such as `repro1`)** so you do not overwrite the committed baseline files (`results/aion_run1..3.json` and `results/iris_run1..3.json`):
 
 ```bash
 # On Aion (access-aion.uni.lu)
-sbatch scripts/run_baselines.sbatch aion 1
+sbatch scripts/run_baselines.sbatch aion repro1
 
 # On Iris (access-iris.uni.lu)
-sbatch -C broadwell scripts/run_baselines.sbatch iris 1
+sbatch -C broadwell scripts/run_baselines.sbatch iris repro1
 ```
 
-You can pass multiple run IDs in one submission (e.g., `sbatch scripts/run_baselines.sbatch aion 1 2 3`).
+You can pass extra ReFrame options through `RFM_EXTRA_OPTS`, for example to exclude a known degraded node or run a single tag:
+
+```bash
+RFM_EXTRA_OPTS="-J exclude=iris-078" sbatch -C broadwell scripts/run_baselines.sbatch iris repro1
+```
 
 ### Expected Results
 
@@ -51,40 +62,47 @@ You can pass multiple run IDs in one submission (e.g., `sbatch scripts/run_basel
 
 ### Known Hardware Note on Iris (`iris-078`)
 
-Compute node **`iris-078`** remains in the Iris `batch` partition and exhibits degraded inter-node InfiniBand latency (`~5.39 µs` vs. the healthy `3.89 µs` baseline and `4.47 µs` upper bound, even against same-leaf peers on `ib-switch-12`).
+Compute node **`iris-078`** remains in the Iris `batch` partition and exhibits degraded inter-node InfiniBand latency (`~5.39 µs` vs. the healthy `3.89 µs` baseline and `4.47 µs` upper bound, even against same-leaf peers on `ib-switch-12`; see `report/iris_switch_topology.txt`).
 
-If Slurm schedules `iris-078` during a reproduction run, ReFrame will **correctly fail** the `inter_node` latency check (see `report/iris_regression_proof.txt`). To confirm the suite passes cleanly on healthy nodes, re-run from an allocated Broadwell node while excluding `iris-078`:
+If Slurm schedules `iris-078` during a reproduction run, ReFrame will **correctly fail** the `inter_node` latency check (see `report/iris_regression_proof.txt`). To confirm the suite passes cleanly on healthy nodes, exclude `iris-078` via `RFM_EXTRA_OPTS` above, or run the `prebuilt` subset directly:
 
 ```bash
-srun -p batch --qos=normal -C broadwell -N 1 --ntasks=1 -t 00:15:00 bash -lc '
+srun -p batch --qos=normal -C broadwell -N 1 --ntasks=1 -t 01:00:00 bash -lc '
   unset SLURM_CPUS_PER_TASK SLURM_TRES_PER_TASK SLURM_NTASKS SLURM_NTASKS_PER_NODE \
         SLURM_TASKS_PER_NODE SLURM_MEM_PER_CPU SLURM_MEM_PER_NODE \
         SLURM_CPU_BIND SLURM_CPU_BIND_LIST SLURM_CPU_BIND_TYPE
   module load env/testing/2025a devel/ReFrame/4.8.4-GCCcore-14.2.0
-  reframe -C config/ulhpc_settings.py -c checks/ -R -t prebuilt -J "--exclude=iris-078" -r --performance-report
+  reframe -C config/ulhpc_settings.py -c checks/ -R -t prebuilt -J exclude=iris-078 -r --performance-report
 '
 ```
 
-## Capturing Hardware Topology
+### Reference & Verification Notes
 
-Run `scripts/inspect_topology.sh` inside an `--exclusive` allocation so `hwloc` sees all physical cores and NUMA domains:
+* **Runs 1–3 vs. Aion `inter_node` latency:** All per-source references equal the runs 1–3 medians *except* Aion `inter_node` latency (`3.90 µs`, `+15%` = `4.49 µs`). The runs 1–3 medians (`4.32–4.36 µs`) reflect cross-leaf spine hops; anchoring to the same-leaf level (`3.89–4.03 µs` observed in runs 1 and 4, documented in `report/aion_switch_topology.txt`) still passes spine-hop pairs while closing the blind spot on same-leaf pairs. Because run 4 informed this value, run 4 is not an independent check for Aion `inter_node` latency.
+* **Run 4 vs. Run 5:** `aion_run4.json` and `iris_run4.json` ran under the earlier one-sided references. Under the current two-sided limits (`+25%` upper bandwidth guard), Aion run 4 has one outlier (`OsuGenericBuildTest` `diff_numa` bandwidth `17,408 MB/s` on `aion-0312`, above the `15,130 MB/s` upper bound). `aion_run5.json` and `iris_run5.json` are the final verification runs executed against the committed two-sided `REFERENCE_MAP`.
+
+## Capturing Hardware & Switch Topology
+
+Run `scripts/inspect_topology.sh` inside an `--exclusive` allocation so `hwloc` sees all physical cores and NUMA domains, and capture Slurm's Level-0 switch layout with `scontrol show topology`:
 
 ```bash
 # On Aion
 srun -p batch --qos=normal -N 1 --exclusive -t 00:05:00 scripts/inspect_topology.sh > report/aion_topology.txt
+scontrol show topology > report/aion_switch_topology.txt
 
 # On Iris
 srun -p batch --qos=normal -C broadwell -N 1 --exclusive -t 00:05:00 scripts/inspect_topology.sh > report/iris_broadwell_topology.txt
+scontrol show topology > report/iris_switch_topology.txt
 ```
 
 ## Analyzing Results
 
 ```bash
-# Analyze all 4 standardized runs per cluster (168 measurements) and regenerate results/all_measurements.csv
+# Analyze all standardized runs and regenerate results/all_measurements.csv
 python3 analysis/analyze_results.py
 
-# Reproduce the exact runs 1-3 baseline medians used to set REFERENCE_MAP
-python3 analysis/analyze_results.py --exclude-runs aion_run4 iris_run4 --csv /tmp/baselines_r1_r3.csv
+# Reproduce the runs 1-3 baseline medians (note: Aion inter_node latency is anchored to 3.90 us; see above)
+python3 analysis/analyze_results.py --exclude-runs aion_run4 iris_run4 aion_run5 iris_run5 --csv /tmp/baselines_r1_r3.csv
 
 # Inspect the archived slow-node Iris runs (iris-078, iris-096, iris-102)
 python3 analysis/analyze_results.py --pattern 'results/archive/iris_interactive_run*.json' --csv /tmp/iris_archive.csv

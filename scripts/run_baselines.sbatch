@@ -9,9 +9,10 @@
 
 # Usage:
 #   sbatch scripts/run_baselines.sbatch <cluster> <run_id> [run_id ...]
+#   RFM_EXTRA_OPTS="-J exclude=iris-078" sbatch -C broadwell scripts/run_baselines.sbatch iris repro1
 # Examples:
-#   sbatch scripts/run_baselines.sbatch aion 1
-#   sbatch -C broadwell scripts/run_baselines.sbatch iris 1 2 3
+#   sbatch scripts/run_baselines.sbatch aion repro1
+#   sbatch -C broadwell scripts/run_baselines.sbatch iris repro1
 
 set -uo pipefail
 
@@ -43,13 +44,20 @@ mkdir -p results
 
 module load env/testing/2025a devel/ReFrame/4.8.4-GCCcore-14.2.0
 
+# Optional extra ReFrame CLI flags (e.g. RFM_EXTRA_OPTS="-J exclude=iris-078")
+EXTRA_OPTS=()
+if [ -n "${RFM_EXTRA_OPTS:-}" ]; then
+  read -r -a EXTRA_OPTS <<< "${RFM_EXTRA_OPTS}"
+fi
+
 for run_id in "$@"; do
   echo "=== Starting ${CLUSTER} Run ${run_id} ($(date)) ==="
   reframe -C config/ulhpc_settings.py \
     -c checks/ -R \
+    "${EXTRA_OPTS[@]}" \
     -r --performance-report \
     --report-file="results/${CLUSTER}_run${run_id}.json" || \
-    echo "WARNING: ${CLUSTER} Run ${run_id} exited with status $?"
+    echo "WARNING: ${CLUSTER} Run ${run_id} exited with status$?"
 done
 
 echo "=== All ${CLUSTER} runs completed ($(date)) ==="
