@@ -1,0 +1,14 @@
+# Manual exclusive-node binary/environment swap test on Aion (Slurm job 16377808, Sun Nov 29 2026)
+# Allocation: sbatch -p batch --qos=normal -N 1 --ntasks=2 --exclusive -t 00:05:00
+# Binding:    srun -n 2 --cpu-bind=map_cpu:0,16 <osu_bw> -m 1048576:1048576
+
+Node: aion-0159
+Generic binary: stage/aion/batch/foss-2025a/OsuBuildGeneric_bbcd9d5a/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw
+=== A: Prebuilt binary in Prebuilt (gompi) env ===
+1048576             11969.14
+=== B: Prebuilt binary in foss/2025a env ===
+1048576             12125.56
+=== C: Generic binary in Prebuilt (gompi) env ===
+1048576             12111.61
+=== D: Generic binary in foss/2025a env ===
+1048576             11970.64

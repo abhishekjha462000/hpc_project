@@ -29,6 +29,7 @@ The suite compares three binary sources—**Prebuilt** (`perf/OSU-Micro-Benchmar
     ├── iris_broadwell_topology.txt   # Exclusive Iris Broadwell topology (28 cores, 2 NUMA nodes)
     ├── aion_switch_topology.txt      # Slurm Level-0 InfiniBand switch layout on Aion
     ├── iris_switch_topology.txt      # Slurm Level-0 InfiniBand switch layout on Iris
+    ├── aion_swap_test.txt            # Manual binary/env swap test on aion-0159 (job 16377808)
     └── iris_regression_proof.txt     # Live ReFrame regression catch on degraded node iris-078
 ```
 
@@ -79,7 +80,7 @@ srun -p batch --qos=normal -C broadwell -N 1 --ntasks=1 -t 01:00:00 bash -lc '
 ### Reference & Verification Notes
 
 * **Runs 1–3 vs. Aion `inter_node` latency:** All per-source references equal the runs 1–3 medians *except* Aion `inter_node` latency (`3.90 µs`, `+20%` = `4.68 µs`). The runs 1–3 medians (`4.32–4.36 µs`) reflect cross-leaf spine hops; anchoring to the same-leaf level (`3.89–4.03 µs` observed in runs 1 and 4, documented in `report/aion_switch_topology.txt`) still passes spine-hop pairs while closing the blind spot on same-leaf pairs. Because run 4 informed this value, run 4 is not an independent check for Aion `inter_node` latency.
-* **Run 4 vs. Run 5 & Diagnostic Checks:** `aion_run4.json` and `iris_run4.json` ran under the earlier one-sided references. Under the committed two-sided `REFERENCE_MAP`, `iris_run5.json` passed `20/26` (and an explicit cross-switch check on `iris-070,iris-080` across `ib-switch-11`/`ib-switch-12` passed at `4.09 µs`, well inside `+15%`; archived in `results/archive/iris_crossswitch_check.json`). On Aion, `aion_run5.json` passed `25/26`, with the `+25%` upper bandwidth guard catching a `16,696 MB/s` `OsuGenericBuildTest` `diff_numa` spike (repeating the `17,408 MB/s` spike in run 4). A controlled exclusive-node binary/environment swap test (`Prebuilt`/`Generic` × `gompi`/`foss-2025a`) on `aion-0159` returned `11,969–12,126 MB/s` across all four pairs, ruling out a systematic `foss/2025a` module-environment cause.
+* **Run 4 vs. Run 5 & Diagnostic Checks:** `aion_run4.json` and `iris_run4.json` ran under the earlier one-sided references. Under the committed two-sided `REFERENCE_MAP`, `iris_run5.json` passed `20/26` (and an explicit cross-switch check on `iris-070,iris-080` across `ib-switch-11`/`ib-switch-12` passed at `4.09 µs`, well inside `+15%`; archived in `results/archive/iris_crossswitch_check.json`). On Aion, `aion_run5.json` passed `25/26`, with the `+25%` upper bandwidth guard catching a `16,696 MB/s` `OsuGenericBuildTest` `diff_numa` spike (repeating the `17,408 MB/s` spike in run 4). A manual exclusive-node swap test on `aion-0159` (`report/aion_swap_test.txt`) could not reproduce the spike: all four binary/environment combinations (`Prebuilt`/`Generic` × `gompi`/`foss-2025a`) returned normal values (`11,969–12,126 MB/s`). The spike has so far appeared only in ReFrame runs 4 and 5, and its root cause remains open.
 
 ## Capturing Hardware & Switch Topology
 
