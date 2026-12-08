@@ -1,0 +1,71 @@
+
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+=== Starting iris Run foss4b (EB=foss; Tue Dec  8 11:07:22 CET 2026) ===
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -t easybuild -r --performance-report --prefix=/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runfoss4b --report-file=results/iris_runfoss4b.json'
+  launched by:       magakishiev@iris-101
+  working directory: '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised'
+  settings files:    '<builtin>', 'config/ulhpc_settings.py'
+  selected system:   'iris'
+  check search path: (R) '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks'
+  stage directory:   '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runfoss4b/stage'
+  output directory:  '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runfoss4b/output'
+  log files:         
+  results database:  [off] '/home/users/magakishiev/.reframe/reports/results.db'
+
+[==========] Running 9 check(s)
+[==========] Started on Tue 08 Dec 2026 11:07:25 AM CET+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OsuBuildEasyBuild ~iris:batch+ulhpc-2025a /fa7bccb6 @iris:batch+ulhpc-2025a
+[ [32m      OK[0m ] (1/9) OsuBuildEasyBuild ~iris:batch+ulhpc-2025a /fa7bccb6 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] (2/9) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] (3/9) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @iris:batch+ulhpc-2025a
+[ [32m      OK[0m ] (4/9) OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @iris:batch+ulhpc-2025a
+P: latency: 1.81 us (r:1.8, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (5/9) OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @iris:batch+ulhpc-2025a
+P: bandwidth: 16717.62 MB/s (r:16577.94, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (6/9) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @iris:batch+ulhpc-2025a
+P: latency: 3.65 us (r:3.65, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (7/9) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @iris:batch+ulhpc-2025a
+P: bandwidth: 16771.38 MB/s (r:16555.83, l:-0.12, u:0.25)
+[ [32m      OK[0m ] (8/9) OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @iris:batch+ulhpc-2025a
+P: latency: 4.08 us (r:4.09, l:-0.25, u:0.15)
+[ [32m      OK[0m ] (9/9) OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @iris:batch+ulhpc-2025a
+P: bandwidth: 12116.8 MB/s (r:12123.67, l:-0.1, u:0.25)
+[----------] all spawned checks have finished
+
+[ [32m PASSED [0m ] Ran 7/9 test case(s) from 9 check(s) (0 failure(s), 2 skipped, 0 aborted)
+[==========] Finished on Tue 08 Dec 2026 12:03:30 PM CET+0100
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                                           │ sysenv                 │ job_nodelist   │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency   │ iris:batch+ulhpc-2025a │ iris-084       │ latency   │ us      │    1.81 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw        │ iris:batch+ulhpc-2025a │ iris-084       │ bandwidth │ MB/s    │ 16717.6 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency │ iris:batch+ulhpc-2025a │ iris-084       │ latency   │ us      │    3.65 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw      │ iris:batch+ulhpc-2025a │ iris-084       │ bandwidth │ MB/s    │ 16771.4 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency  │ iris:batch+ulhpc-2025a │ iris-[073,084] │ latency   │ us      │    4.08 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw       │ iris:batch+ulhpc-2025a │ iris-[073,084] │ bandwidth │ MB/s    │ 12116.8 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>
+PASS: iris Run foss4b
+=== All iris runs completed (Tue Dec  8 12:03:30 CET 2026); failure flag=0 ===

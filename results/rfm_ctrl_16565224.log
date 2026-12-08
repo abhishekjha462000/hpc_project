@@ -1,0 +1,159 @@
+
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+=== Starting aion Run revised3 (EB=gompi; Mon Dec  7 13:32:10 CET 2026) ===
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -r --performance-report --prefix=/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runrevised3 --report-file=results/aion_runrevised3.json'
+  launched by:       magakishiev@aion-0002
+  working directory: '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised'
+  settings files:    '<builtin>', 'config/ulhpc_settings.py'
+  selected system:   'aion'
+  check search path: (R) '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks'
+  stage directory:   '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runrevised3/stage'
+  output directory:  '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runrevised3/output'
+  log files:         
+  results database:  [off] '/home/users/magakishiev/.reframe/reports/results.db'
+
+[==========] Running 26 check(s)
+[==========] Started on Mon 07 Dec 2026 01:32:11 PM CET+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency /d3dbfd8d @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw /dfca33df @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency /6eefe3bc @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw /35c63554 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency /43f7d984 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw /f63b131f @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency /2eff7a04 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw /2bccbc7c @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuBuildGeneric ~aion:batch+foss-2025a /bbcd9d5a @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuBuildEasyBuild ~aion:batch+ulhpc-2025a /ee9b0a90 @aion:batch+ulhpc-2025a
+[ [32m      OK[0m ] ( 1/26) OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency /d3dbfd8d @aion:batch+ulhpc-2025a
+P: latency: 0.58 us (r:0.58, l:-0.25, u:0.15)
+[ [32m      OK[0m ] ( 2/26) OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency /6eefe3bc @aion:batch+ulhpc-2025a
+P: latency: 2.32 us (r:2.32, l:-0.25, u:0.1)
+[ [32m      OK[0m ] ( 3/26) OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw /35c63554 @aion:batch+ulhpc-2025a
+P: bandwidth: 12107.45 MB/s (r:12088.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] ( 4/26) OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency /43f7d984 @aion:batch+ulhpc-2025a
+P: latency: 3.78 us (r:3.78, l:-0.25, u:0.1)
+[ [32m      OK[0m ] ( 5/26) OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw /f63b131f @aion:batch+ulhpc-2025a
+P: bandwidth: 9444.98 MB/s (r:9459.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] ( 6/26) OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency /2eff7a04 @aion:batch+ulhpc-2025a
+P: latency: 3.89 us (r:3.9, l:-0.25, u:0.2)
+[ [32m      OK[0m ] ( 7/26) OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw /dfca33df @aion:batch+ulhpc-2025a
+P: bandwidth: 14779.38 MB/s (r:14787.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] ( 8/26) OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw /2bccbc7c @aion:batch+ulhpc-2025a
+P: bandwidth: 12328.77 MB/s (r:12326.0, l:-0.15, u:0.25)
+[ [32m      OK[0m ] ( 9/26) OsuBuildGeneric ~aion:batch+foss-2025a /bbcd9d5a @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=same_numa %benchmark=osu_latency /4d81a2a1 @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=same_numa %benchmark=osu_bw /22b6dfab @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=diff_numa %benchmark=osu_latency /92d98802 @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=diff_numa %benchmark=osu_bw /077c55fa @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=diff_socket %benchmark=osu_latency /e87df217 @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw /442a73bb @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=inter_node %benchmark=osu_latency /c25af179 @aion:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=inter_node %benchmark=osu_bw /159bd919 @aion:batch+foss-2025a
+[ [32m      OK[0m ] (10/26) OsuGenericBuildTest %placement=same_numa %benchmark=osu_latency /4d81a2a1 @aion:batch+foss-2025a
+P: latency: 0.6 us (r:0.57, l:-0.25, u:0.15)
+[ [32m      OK[0m ] (11/26) OsuGenericBuildTest %placement=same_numa %benchmark=osu_bw /22b6dfab @aion:batch+foss-2025a
+P: bandwidth: 14800.17 MB/s (r:14799.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (12/26) OsuGenericBuildTest %placement=diff_numa %benchmark=osu_latency /92d98802 @aion:batch+foss-2025a
+P: latency: 2.32 us (r:2.32, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (13/26) OsuGenericBuildTest %placement=diff_numa %benchmark=osu_bw /077c55fa @aion:batch+foss-2025a
+P: bandwidth: 12042.38 MB/s (r:12104.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (14/26) OsuGenericBuildTest %placement=diff_socket %benchmark=osu_latency /e87df217 @aion:batch+foss-2025a
+P: latency: 3.78 us (r:3.77, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (15/26) OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw /442a73bb @aion:batch+foss-2025a
+P: bandwidth: 9451.67 MB/s (r:9499.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (16/26) OsuGenericBuildTest %placement=inter_node %benchmark=osu_latency /c25af179 @aion:batch+foss-2025a
+P: latency: 3.87 us (r:3.9, l:-0.25, u:0.2)
+[ [32m      OK[0m ] (17/26) OsuGenericBuildTest %placement=inter_node %benchmark=osu_bw /159bd919 @aion:batch+foss-2025a
+P: bandwidth: 12329.14 MB/s (r:12326.0, l:-0.15, u:0.25)
+[ [32m      OK[0m ] (18/26) OsuBuildEasyBuild ~aion:batch+ulhpc-2025a /ee9b0a90 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @aion:batch+ulhpc-2025a
+[ [32m      OK[0m ] (19/26) OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @aion:batch+ulhpc-2025a
+P: latency: 0.57 us (r:0.58, l:-0.25, u:0.15)
+[ [32m      OK[0m ] (20/26) OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @aion:batch+ulhpc-2025a
+P: bandwidth: 14841.55 MB/s (r:14689.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (21/26) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @aion:batch+ulhpc-2025a
+P: latency: 2.33 us (r:2.33, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (22/26) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @aion:batch+ulhpc-2025a
+P: bandwidth: 11886.07 MB/s (r:12025.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (23/26) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @aion:batch+ulhpc-2025a
+P: latency: 3.76 us (r:3.78, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (24/26) OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @aion:batch+ulhpc-2025a
+P: bandwidth: 12328.32 MB/s (r:12285.0, l:-0.15, u:0.25)
+[ [32m      OK[0m ] (25/26) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @aion:batch+ulhpc-2025a
+P: bandwidth: 9465.69 MB/s (r:9431.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (26/26) OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @aion:batch+ulhpc-2025a
+P: latency: 3.88 us (r:3.9, l:-0.25, u:0.2)
+[----------] all spawned checks have finished
+
+[ [32m PASSED [0m ] Ran 26/26 test case(s) from 26 check(s) (0 failure(s), 0 skipped, 0 aborted)
+[==========] Finished on Mon 07 Dec 2026 01:34:16 PM CET+0100
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                                              │ sysenv                 │ job_nodelist     │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency       │ aion:batch+ulhpc-2025a │ aion-0170        │ latency   │ us      │    0.58 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw            │ aion:batch+ulhpc-2025a │ aion-0196        │ bandwidth │ MB/s    │ 14779.4 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency       │ aion:batch+ulhpc-2025a │ aion-0201        │ latency   │ us      │    2.32 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw            │ aion:batch+ulhpc-2025a │ aion-0304        │ bandwidth │ MB/s    │ 12107.5 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency     │ aion:batch+ulhpc-2025a │ aion-0307        │ latency   │ us      │    3.78 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw          │ aion:batch+ulhpc-2025a │ aion-0310        │ bandwidth │ MB/s    │ 9444.98 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency      │ aion:batch+ulhpc-2025a │ aion-[0315-0316] │ latency   │ us      │    3.89 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw           │ aion:batch+ulhpc-2025a │ aion-[0145,0147] │ bandwidth │ MB/s    │ 12328.8 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=same_numa %benchmark=osu_latency   │ aion:batch+foss-2025a  │ aion-0170        │ latency   │ us      │     0.6 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=same_numa %benchmark=osu_bw        │ aion:batch+foss-2025a  │ aion-0196        │ bandwidth │ MB/s    │ 14800.2 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=diff_numa %benchmark=osu_latency   │ aion:batch+foss-2025a  │ aion-0170        │ latency   │ us      │    2.32 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=diff_numa %benchmark=osu_bw        │ aion:batch+foss-2025a  │ aion-0201        │ bandwidth │ MB/s    │ 12042.4 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=diff_socket %benchmark=osu_latency │ aion:batch+foss-2025a  │ aion-0304        │ latency   │ us      │    3.78 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw      │ aion:batch+foss-2025a  │ aion-0196        │ bandwidth │ MB/s    │ 9451.67 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=inter_node %benchmark=osu_latency  │ aion:batch+foss-2025a  │ aion-[0307,0310] │ latency   │ us      │    3.87 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=inter_node %benchmark=osu_bw       │ aion:batch+foss-2025a  │ aion-[0315-0316] │ bandwidth │ MB/s    │ 12329.1 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency      │ aion:batch+ulhpc-2025a │ aion-0196        │ latency   │ us      │    0.57 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw           │ aion:batch+ulhpc-2025a │ aion-0201        │ bandwidth │ MB/s    │ 14841.5 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency      │ aion:batch+ulhpc-2025a │ aion-0304        │ latency   │ us      │    2.33 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw           │ aion:batch+ulhpc-2025a │ aion-0307        │ bandwidth │ MB/s    │ 11886.1 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency    │ aion:batch+ulhpc-2025a │ aion-0310        │ latency   │ us      │    3.76 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw         │ aion:batch+ulhpc-2025a │ aion-0315        │ bandwidth │ MB/s    │ 9465.69 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency     │ aion:batch+ulhpc-2025a │ aion-[0316,0344] │ latency   │ us      │    3.88 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw          │ aion:batch+ulhpc-2025a │ aion-[0145,0147] │ bandwidth │ MB/s    │ 12328.3 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>
+PASS: aion Run revised3
+=== All aion runs completed (Mon Dec  7 13:34:16 CET 2026); failure flag=0 ===

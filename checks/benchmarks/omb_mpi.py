@@ -1,5 +1,7 @@
 import os
 import sys
+import re
+import shlex
 import reframe as rfm
 import reframe.utility.sanity as sn
 
@@ -126,6 +128,39 @@ REFERENCE_MAP = {
 }
 
 
+
+# EasyBuild foss/2025a baselines: median of foss1-foss3.
+REFERENCE_MAP['aion:batch']['easybuild_foss'] = {
+    'osu_latency': {
+        'same_numa':   (0.58, -0.25, 0.15, 'us'),
+        'diff_numa':   (2.32, -0.25, 0.10, 'us'),
+        'diff_socket': (3.78, -0.25, 0.10, 'us'),
+        'inter_node':  (3.88, -0.25, 0.20, 'us'),
+    },
+    'osu_bw': {
+        'same_numa':   (14759.28, -0.10, 0.25, 'MB/s'),
+        'diff_numa':   (12070.97, -0.10, 0.25, 'MB/s'),
+        'diff_socket': (9426.16,  -0.10, 0.25, 'MB/s'),
+        'inter_node':  (12328.99, -0.15, 0.25, 'MB/s'),
+    },
+}
+
+
+# Iris EasyBuild foss/2025a baselines:
+# median of foss1, foss2b and foss3.
+REFERENCE_MAP['iris:batch']['easybuild_foss'] = {
+    'osu_latency': {
+        'same_numa':   (1.80, -0.25, 0.10, 'us'),
+        'diff_socket': (3.65, -0.25, 0.10, 'us'),
+        'inter_node':  (4.09, -0.25, 0.15, 'us'),
+    },
+    'osu_bw': {
+        'same_numa':   (16577.94, -0.10, 0.25, 'MB/s'),
+        'diff_socket': (16555.83, -0.12, 0.25, 'MB/s'),
+        'inter_node':  (12123.67, -0.10, 0.25, 'MB/s'),
+    },
+}
+
 class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
     """Base class for OSU Micro-Benchmarks 7.5 MPI latency and bandwidth checks."""
 
@@ -158,7 +193,17 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
             self.num_tasks_per_node = 1
         else:
             self.num_tasks_per_node = 2
-        self.job.launcher.options += [f'--cpu-bind=map_cpu:{cpu_bind}']
+        self.job.launcher.options += [f'--cpu-bind=verbose,map_cpu:{cpu_bind}', '--kill-on-bad-exit=1']
+
+    def wrap_executable(self):
+        # The wrapper runs once per Slurm task, then execs the OMB binary.
+        cpu_bind = TOPOLOGY_MAP[self.current_system.name][self.placement]
+        binary = self.executable
+        self.executable = 'bash'
+        self.executable_opts = [
+            shlex.quote(os.path.join(REPO_ROOT, 'scripts', 'verify_affinity.sh')),
+            shlex.quote(cpu_bind), shlex.quote(binary), *self.executable_opts,
+        ]
 
     @run_before('performance')
     def set_perf_patterns(self):
@@ -167,30 +212,71 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
             self.perf_patterns = {
                 'latency': sn.extractsingle(r'^8192\s+(\S+)', self.stdout, 1, float)
             }
-            default_ref = (0, None, None, 'us')
         else:
             metric = 'bandwidth'
             self.perf_patterns = {
                 'bandwidth': sn.extractsingle(r'^1048576\s+(\S+)', self.stdout, 1, float)
             }
-            default_ref = (0, None, None, 'MB/s')
 
-        refs = {'*': {metric: default_ref}}
+        source = self.binary_source
+        if source == 'easybuild' and os.environ.get(
+                'OMB_EB_TOOLCHAIN', 'gompi') == 'foss':
+            source = 'easybuild_foss'
+
+        refs = {}
         for partition, src_map in REFERENCE_MAP.items():
             ref_tuple = (
-                src_map.get(self.binary_source, {})
+                src_map.get(source, {})
                 .get(self.benchmark, {})
                 .get(self.placement)
             )
             if ref_tuple is not None:
                 refs[partition] = {metric: ref_tuple}
-        self.reference = refs
+        if (source == 'easybuild_foss'
+                and self.current_partition.fullname == 'iris:batch'
+                and 'easybuild_foss' not in REFERENCE_MAP['iris:batch']):
+            # New build configuration: collect measurements before calibrating references.
+            unit = 'us' if metric == 'latency' else 'MB/s'
+            self.reference = {'*': {metric: (0, None, None, unit)}}
+        else:
+            if self.current_partition.fullname not in refs:
+                raise ValueError(f'Missing reference for {self.current_partition.fullname}: {self.binary_source}/{self.benchmark}/{self.placement}')
+            self.reference = refs
 
     @sanity_function
     def assert_completed(self):
-        if self.benchmark == 'osu_latency':
-            return sn.assert_found(r'^8192\s+\d+\.\d+', self.stdout)
-        return sn.assert_found(r'^1048576\s+\d+\.\d+', self.stdout)
+        size = 8192 if self.benchmark == 'osu_latency' else 1048576
+        row = rf'^{size}[ \t]+([0-9]+(?:\.[0-9]+)?)[ \t]*$'
+        # Read the kernel affinity and topology reported by each launched task.
+        prefix = r'^AFFINITY rank={rank} host=([^ \n]+) cpu=([0-9]+) socket=([0-9]+) numa=([0-9]+) core=([0-9]+)$'
+        p0, p1 = (prefix.format(rank=i) for i in range(2))
+        expected = TOPOLOGY_MAP[self.current_system.name][self.placement].split(',')
+        if len(expected) == 1:
+            expected *= 2
+        host0, host1 = (sn.extractsingle(p, self.stdout, 1) for p in (p0, p1))
+        socket0, socket1 = (sn.extractsingle(p, self.stdout, 3) for p in (p0, p1))
+        numa0, numa1 = (sn.extractsingle(p, self.stdout, 4) for p in (p0, p1))
+        checks = [
+            sn.assert_eq(self.job.exitcode, 0),
+            sn.assert_eq(sn.count(sn.extractall(row, self.stdout, 1)), 1),
+            sn.assert_gt(sn.extractsingle(row, self.stdout, 1, float), 0),
+            sn.assert_eq(sn.count(sn.extractall(r'^AFFINITY rank=', self.stdout)), 2),
+            sn.assert_eq(sn.extractsingle(p0, self.stdout, 2), expected[0]),
+            sn.assert_eq(sn.extractsingle(p1, self.stdout, 2), expected[1]),
+        ]
+        if self.placement == 'inter_node':
+            checks.append(sn.assert_ne(host0, host1))
+        else:
+            checks.append(sn.assert_eq(host0, host1))
+            if self.placement == 'same_numa':
+                checks.extend([sn.assert_eq(socket0, socket1), sn.assert_eq(numa0, numa1),
+                               sn.assert_ne(sn.extractsingle(p0, self.stdout, 5),
+                                            sn.extractsingle(p1, self.stdout, 5))])
+            elif self.placement == 'diff_numa':
+                checks.extend([sn.assert_eq(socket0, socket1), sn.assert_ne(numa0, numa1)])
+            else:
+                checks.append(sn.assert_ne(socket0, socket1))
+        return sn.all(checks)
 
 
 @rfm.simple_test
@@ -206,6 +292,7 @@ class OsuPrebuiltTest(OsuBenchmarkBase):
     @run_before('run')
     def set_executable(self):
         self.executable = self.benchmark
+        self.wrap_executable()
 
 
 @rfm.simple_test
@@ -225,6 +312,15 @@ class OsuGenericBuildTest(OsuBenchmarkBase):
             'install', 'libexec', 'osu-micro-benchmarks', 'mpi', 'pt2pt',
             self.benchmark
         )
+        self.wrap_executable()
+
+    @sanity_function
+    def assert_completed(self):
+        prefix = re.escape(os.path.realpath(self.omb_build.stagedir))
+        return sn.all([super().assert_completed(), *[
+            sn.assert_found(rf'^BINARY rank={rank} path={prefix}/[^\n]*/{self.benchmark}$', self.stdout)
+            for rank in (0, 1)
+        ]])
 
 
 @rfm.simple_test
@@ -244,12 +340,14 @@ class OsuEasyBuildTest(OsuBenchmarkBase):
             if m.get('path'):
                 self.prerun_cmds.append(f"module use {m['path']}")
             self.prerun_cmds.append(f"module load {m['name']}")
-        self.prerun_cmds.append(f'which {self.benchmark}')
+        self.prerun_cmds.append(f'command -v {self.benchmark}')
         self.executable = self.benchmark
+        self.wrap_executable()
 
     @sanity_function
     def assert_completed(self):
-        return sn.all([
-            super().assert_completed(),
-            sn.assert_found(r'OsuBuildEasyBuild.*' + self.benchmark, self.stdout),
-        ])
+        prefix = re.escape(os.path.realpath(self.omb_eb.stagedir))
+        return sn.all([super().assert_completed(), *[
+            sn.assert_found(rf'^BINARY rank={rank} path={prefix}/[^\n]*/{self.benchmark}$', self.stdout)
+            for rank in (0, 1)
+        ]])

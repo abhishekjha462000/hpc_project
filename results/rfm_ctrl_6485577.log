@@ -1,0 +1,175 @@
+
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+=== Starting iris Run revised1 (EB=gompi; Mon Dec  7 15:22:07 CET 2026) ===
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -r --performance-report --prefix=/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runrevised1 --report-file=results/iris_runrevised1.json'
+  launched by:       magakishiev@iris-098
+  working directory: '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised'
+  settings files:    '<builtin>', 'config/ulhpc_settings.py'
+  selected system:   'iris'
+  check search path: (R) '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks'
+  stage directory:   '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runrevised1/stage'
+  output directory:  '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runrevised1/output'
+  log files:         
+  results database:  [off] '/home/users/magakishiev/.reframe/reports/results.db'
+
+[==========] Running 26 check(s)
+[==========] Started on Mon 07 Dec 2026 03:22:09 PM CET+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency /d3dbfd8d @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw /dfca33df @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency /6eefe3bc @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] ( 1/26) OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency /6eefe3bc @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw /35c63554 @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] ( 2/26) OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw /35c63554 @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency /43f7d984 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw /f63b131f @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency /2eff7a04 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw /2bccbc7c @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuBuildGeneric ~iris:batch+foss-2025a /d71cfa60 @iris:batch+foss-2025a
+[ [32mRUN     [0m ] OsuBuildEasyBuild ~iris:batch+ulhpc-2025a /fa7bccb6 @iris:batch+ulhpc-2025a
+[ [32m      OK[0m ] ( 3/26) OsuBuildGeneric ~iris:batch+foss-2025a /d71cfa60 @iris:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=same_numa %benchmark=osu_latency /4d81a2a1 @iris:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=same_numa %benchmark=osu_bw /22b6dfab @iris:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=diff_numa %benchmark=osu_latency /92d98802 @iris:batch+foss-2025a
+[ [33m    SKIP[0m ] ( 4/26) OsuGenericBuildTest %placement=diff_numa %benchmark=osu_latency /92d98802 @iris:batch+foss-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=diff_numa %benchmark=osu_bw /077c55fa @iris:batch+foss-2025a
+[ [33m    SKIP[0m ] ( 5/26) OsuGenericBuildTest %placement=diff_numa %benchmark=osu_bw /077c55fa @iris:batch+foss-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=diff_socket %benchmark=osu_latency /e87df217 @iris:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw /442a73bb @iris:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=inter_node %benchmark=osu_latency /c25af179 @iris:batch+foss-2025a
+[ [32mRUN     [0m ] OsuGenericBuildTest %placement=inter_node %benchmark=osu_bw /159bd919 @iris:batch+foss-2025a
+[ [32m      OK[0m ] ( 6/26) OsuBuildEasyBuild ~iris:batch+ulhpc-2025a /fa7bccb6 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] ( 7/26) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] ( 8/26) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @iris:batch+ulhpc-2025a
+[ [31m    FAIL[0m ] ( 9/26) OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency /d3dbfd8d @iris:batch+ulhpc-2025a
+P: latency: 4.68 us (r:1.82, l:-0.25, u:0.1)
+==> test failed during 'performance': test staged in '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runrevised1/stage/iris/batch/ulhpc-2025a/OsuPrebuiltTest_d3dbfd8d'
+[ [31m    FAIL[0m ] (10/26) OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw /dfca33df @iris:batch+ulhpc-2025a
+P: bandwidth: 7836.07 MB/s (r:16442.0, l:-0.1, u:0.25)
+==> test failed during 'performance': test staged in '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runrevised1/stage/iris/batch/ulhpc-2025a/OsuPrebuiltTest_dfca33df'
+[ [32m      OK[0m ] (11/26) OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency /43f7d984 @iris:batch+ulhpc-2025a
+P: latency: 3.69 us (r:3.63, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (12/26) OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw /f63b131f @iris:batch+ulhpc-2025a
+P: bandwidth: 16754.18 MB/s (r:16674.0, l:-0.12, u:0.25)
+[ [32m      OK[0m ] (13/26) OsuGenericBuildTest %placement=same_numa %benchmark=osu_latency /4d81a2a1 @iris:batch+foss-2025a
+P: latency: 1.81 us (r:1.81, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (14/26) OsuGenericBuildTest %placement=same_numa %benchmark=osu_bw /22b6dfab @iris:batch+foss-2025a
+P: bandwidth: 16720.0 MB/s (r:16580.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (15/26) OsuGenericBuildTest %placement=diff_socket %benchmark=osu_latency /e87df217 @iris:batch+foss-2025a
+P: latency: 3.63 us (r:3.64, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (16/26) OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw /442a73bb @iris:batch+foss-2025a
+P: bandwidth: 16700.94 MB/s (r:16564.0, l:-0.12, u:0.25)
+[ [32m      OK[0m ] (17/26) OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @iris:batch+ulhpc-2025a
+P: latency: 1.83 us (r:1.81, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (18/26) OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @iris:batch+ulhpc-2025a
+P: bandwidth: 16510.04 MB/s (r:16513.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (19/26) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @iris:batch+ulhpc-2025a
+P: latency: 3.63 us (r:3.65, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (20/26) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @iris:batch+ulhpc-2025a
+P: bandwidth: 16747.73 MB/s (r:16589.0, l:-0.12, u:0.25)
+[ [32m      OK[0m ] (21/26) OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency /2eff7a04 @iris:batch+ulhpc-2025a
+P: latency: 4.09 us (r:3.89, l:-0.25, u:0.15)
+[ [32m      OK[0m ] (22/26) OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw /2bccbc7c @iris:batch+ulhpc-2025a
+P: bandwidth: 12122.07 MB/s (r:12120.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (23/26) OsuGenericBuildTest %placement=inter_node %benchmark=osu_latency /c25af179 @iris:batch+foss-2025a
+P: latency: 3.88 us (r:3.89, l:-0.25, u:0.15)
+[ [32m      OK[0m ] (24/26) OsuGenericBuildTest %placement=inter_node %benchmark=osu_bw /159bd919 @iris:batch+foss-2025a
+P: bandwidth: 12120.96 MB/s (r:12126.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (25/26) OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @iris:batch+ulhpc-2025a
+P: latency: 3.88 us (r:3.89, l:-0.25, u:0.15)
+[ [32m      OK[0m ] (26/26) OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @iris:batch+ulhpc-2025a
+P: bandwidth: 12123.4 MB/s (r:12125.0, l:-0.1, u:0.25)
+[----------] all spawned checks have finished
+
+[ [31m FAILED [0m ] Ran 20/26 test case(s) from 26 check(s) (2 failure(s), 6 skipped, 0 aborted)
+[==========] Finished on Mon 07 Dec 2026 07:21:59 PM CET+0100
+============================= SUMMARY OF FAILURES ==============================
+--------------------------------------------------------------------------------
+FAILURE INFO for OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency (run: 1/1)
+  * Description: OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module
+  * System partition: iris:batch
+  * Environment: ulhpc-2025a
+  * Test file: /mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks/benchmarks/omb_mpi.py
+  * Stage directory: /mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runrevised1/stage/iris/batch/ulhpc-2025a/OsuPrebuiltTest_d3dbfd8d
+  * Node list: iris-078
+  * Job type: batch job (id=6486217)
+  * Dependencies (conceptual): []
+  * Dependencies (actual): []
+  * Maintainers: []
+  * Failing phase: performance
+  * Rerun with '-n /d3dbfd8d -p ulhpc-2025a --system iris -r'
+  * Reason: performance error: failed to meet references: latency=4.68 us, expected 1.82 (l=1.365, u=2.0020000000000002)
+--------------------------------------------------------------------------------
+FAILURE INFO for OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw (run: 1/1)
+  * Description: OSU MPI Benchmarks (7.5) - Prebuilt ULHPC Module
+  * System partition: iris:batch
+  * Environment: ulhpc-2025a
+  * Test file: /mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks/benchmarks/omb_mpi.py
+  * Stage directory: /mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runrevised1/stage/iris/batch/ulhpc-2025a/OsuPrebuiltTest_dfca33df
+  * Node list: iris-078
+  * Job type: batch job (id=6486218)
+  * Dependencies (conceptual): []
+  * Dependencies (actual): []
+  * Maintainers: []
+  * Failing phase: performance
+  * Rerun with '-n /dfca33df -p ulhpc-2025a --system iris -r'
+  * Reason: performance error: failed to meet references: bandwidth=7836.07 MB/s, expected 16442.0 (l=14797.800000000001, u=20552.5)
+--------------------------------------------------------------------------------
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                                              │ sysenv                 │ job_nodelist   │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency       │ iris:batch+ulhpc-2025a │ iris-078       │ latency   │ us      │    4.68 │ fail      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw            │ iris:batch+ulhpc-2025a │ iris-078       │ bandwidth │ MB/s    │ 7836.07 │ fail      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency     │ iris:batch+ulhpc-2025a │ iris-079       │ latency   │ us      │    3.69 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw          │ iris:batch+ulhpc-2025a │ iris-079       │ bandwidth │ MB/s    │ 16754.2 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency      │ iris:batch+ulhpc-2025a │ iris-[070,079] │ latency   │ us      │    4.09 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw           │ iris:batch+ulhpc-2025a │ iris-[070,079] │ bandwidth │ MB/s    │ 12122.1 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=same_numa %benchmark=osu_latency   │ iris:batch+foss-2025a  │ iris-079       │ latency   │ us      │    1.81 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=same_numa %benchmark=osu_bw        │ iris:batch+foss-2025a  │ iris-079       │ bandwidth │ MB/s    │   16720 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=diff_socket %benchmark=osu_latency │ iris:batch+foss-2025a  │ iris-079       │ latency   │ us      │    3.63 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw      │ iris:batch+foss-2025a  │ iris-079       │ bandwidth │ MB/s    │ 16700.9 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=inter_node %benchmark=osu_latency  │ iris:batch+foss-2025a  │ iris-[060,064] │ latency   │ us      │    3.88 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuGenericBuildTest %placement=inter_node %benchmark=osu_bw       │ iris:batch+foss-2025a  │ iris-[060,064] │ bandwidth │ MB/s    │   12121 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency      │ iris:batch+ulhpc-2025a │ iris-079       │ latency   │ us      │    1.83 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw           │ iris:batch+ulhpc-2025a │ iris-079       │ bandwidth │ MB/s    │   16510 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency    │ iris:batch+ulhpc-2025a │ iris-079       │ latency   │ us      │    3.63 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw         │ iris:batch+ulhpc-2025a │ iris-079       │ bandwidth │ MB/s    │ 16747.7 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency     │ iris:batch+ulhpc-2025a │ iris-[060,064] │ latency   │ us      │    3.88 │ pass      │
+├───────────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw          │ iris:batch+ulhpc-2025a │ iris-[060,064] │ bandwidth │ MB/s    │ 12123.4 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>
+WARNING: iris Run revised1 exited with status 1
+=== All iris runs completed (Mon Dec  7 19:21:59 CET 2026); failure flag=1 ===

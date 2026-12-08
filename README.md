@@ -1,110 +1,85 @@
-# ULHPC OSU Micro-Benchmarks (OMB 7.5) ReFrame Regression Suite
+# ULHPC OSU Micro-Benchmarks 7.5 — ReFrame regression suite
 
-ReFrame (`4.8.4`) performance regression test suite for **OSU Micro-Benchmarks v7.5** (`osu_latency` at 8 KiB and `osu_bw` at 1 MiB) across **ULHPC Aion** (AMD EPYC 7H12, HDR100 IB) and **ULHPC Iris** (Intel Xeon Broadwell E5-2680 v4, EDR IB).
+This suite tests two-rank MPI point-to-point latency (8,192 bytes) and bandwidth (1,048,576 bytes) on ULHPC Aion and Iris Broadwell CPU nodes with ReFrame 4.8.4 and `env/testing/2025a`. It compares three acquisition methods: prebuilt OMB 7.5 (`gompi/2025a`), generic Autotools compilation (`foss/2025a`), and EasyBuild compilation (assignment configuration `foss/2025a`, with `gompi/2025a` retained for historical reproduction).
 
-The suite compares three binary sources—**Prebuilt** (`perf/OSU-Micro-Benchmarks/7.5-gompi-2025a`), **Generic** (Autotools build from upstream source with `toolchain/foss/2025a`), and **EasyBuild** (`OSU-Micro-Benchmarks-7.5-gompi-2025a.eb` via `tools/EasyBuild/5.4.1`)—across topology-aware MPI rank placements (`same_numa`, `diff_numa`, `diff_socket`, `inter_node`).
+## Repository layout
 
-## Repository Structure
+- `config/ulhpc_settings.py`: Slurm partitions, programming environments and Iris PMIx configuration.
+- `checks/fixtures/omb_build.py`: compilation-only fixtures for Generic and EasyBuild.
+- `checks/benchmarks/omb_mpi.py`: parameterized tests, topology map and per-source references.
+- `easyconfigs/`: custom OMB 7.5 foss EasyBuild recipe.
+- `scripts/`: Slurm controller, CPU-affinity wrapper and topology capture.
+- `analysis/`: JSON analysis, historical reference audit and figure generation.
+- `results/`: raw ReFrame JSON and separate historical, calibration and validation CSVs.
+- `report/`: performance analysis, topology, compact evidence and figures.
+- `tests/test_local.sh`: Linux smoke tests (not a substitute for Slurm/MPI execution).
 
-```text
-├── config/ulhpc_settings.py          # ReFrame site config (aion:batch, iris:batch, foss-2025a, ulhpc-2025a)
-├── checks/
-│   ├── fixtures/omb_build.py         # Compile-only fixtures (OsuBuildGeneric, OsuBuildEasyBuild)
-│   └── benchmarks/omb_mpi.py         # Parameterized latency & bandwidth checks + per-source REFERENCE_MAP
-├── scripts/
-│   ├── run_baselines.sbatch          # Portable Slurm controller (supports RFM_EXTRA_OPTS)
-│   └── inspect_topology.sh           # Exclusive-node lscpu, hwloc, and IB HCA NUMA capture
-├── analysis/analyze_results.py       # None-safe JSON parser, CSV exporter, and summary statistics
-├── results/
-│   ├── aion_run{1..3}.json           # Standardized Aion baseline runs
-│   ├── aion_run4.json                # Earlier verification run (one-sided references; see note below)
-│   ├── aion_run5.json                # Final verification run on committed two-sided references
-│   ├── iris_run{1..3}.json           # Standardized Iris baseline runs
-│   ├── iris_run4.json                # Earlier verification run (one-sided references)
-│   ├── iris_run5.json                # Final verification run on committed two-sided references
-│   ├── all_measurements.csv          # Flat CSV export of standardized measurements
-│   └── archive/                      # Archived earlier Iris runs documenting degraded nodes (iris-078/096/102)
-└── report/
-    ├── aion_topology.txt             # Exclusive Aion node topology (128 cores, 8 NUMA nodes)
-    ├── iris_broadwell_topology.txt   # Exclusive Iris Broadwell topology (28 cores, 2 NUMA nodes)
-    ├── aion_switch_topology.txt      # Slurm Level-0 InfiniBand switch layout on Aion
-    ├── iris_switch_topology.txt      # Slurm Level-0 InfiniBand switch layout on Iris
-    ├── aion_swap_test.txt            # Manual binary/env swap test on aion-0159 (job 16377808)
-    └── iris_regression_proof.txt     # Live ReFrame regression catch on degraded node iris-078
-```
+## Run the assignment configuration
 
-## Prerequisites
-
-* **Software stack:** ULHPC `env/testing/2025a` (`devel/ReFrame/4.8.4-GCCcore-14.2.0`). On Iris, `config/ulhpc_settings.py` sets `PMIX_MCA_gds=hash` to avoid shared-memory PMIx GDS initialization failures under Slurm `srun` with OpenMPI 5.
-* **Internet access & build time:** Compute nodes require outbound internet access because `OsuBuildGeneric` downloads the OMB 7.5 tarball via `curl` from `mvapich.cse.ohio-state.edu` and `OsuBuildEasyBuild` fetches the source tarball via EasyBuild. Each full run rebuilds both fixtures; the EasyBuild stage takes ~5 minutes.
-
-## Running the Regression Suite
-
-Submit the portable Slurm controller from the repository root on the target cluster's access node. **Use a new run label (such as `repro1`)** so you do not overwrite the committed baseline files (`results/aion_run1..3.json` and `results/iris_run1..3.json`):
+From the repository root on the appropriate access node, use a fresh label beginning with `foss`. The `results/` directory must exist before submission. The prebuilt module and the two builds remain distinct. The controller defaults to `gompi` for historical compatibility, so explicitly request `foss` for the assignment. The label prefix `foss` remains a naming guard even after calibration.
 
 ```bash
-# On Aion (access-aion.uni.lu)
-sbatch scripts/run_baselines.sbatch aion repro1
-
-# On Iris (access-iris.uni.lu)
-sbatch -C broadwell scripts/run_baselines.sbatch iris repro1
+mkdir -p results
+# Aion
+OMB_EB_TOOLCHAIN=foss RFM_EXTRA_OPTS='' \
+  sbatch scripts/run_baselines.sbatch aion foss_repro1
+# Iris (Broadwell only); longer controller allowance for queue delays
+OMB_EB_TOOLCHAIN=foss RFM_EXTRA_OPTS='' \
+  sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris foss_repro1
 ```
 
-You can pass extra ReFrame options through `RFM_EXTRA_OPTS`, for example to exclude a known degraded node or run a single tag:
+Expected on healthy nodes: Aion 26 passes (24 performance tests and 2 build fixtures); Iris 20 passes and 6 topology skips (18 performance tests and 2 fixtures). A genuine performance failure should not be suppressed. The full `foss`-selected suite is the intended reproduction command; the reported December evidence consists of full `gompi`-selected runs and separate `foss`-selected EasyBuild runs, not a single combined `foss` run.
+
+Run only EasyBuild with `RFM_EXTRA_OPTS='-t easybuild'`, or prebuilt with `RFM_EXTRA_OPTS='-t prebuilt'`. To reproduce the historical toolchain, explicitly set `OMB_EB_TOOLCHAIN=gompi` and choose a fresh label (e.g. `gompi_repro1`). Never reuse a completed label. The controller passes extra ReFrame options through to the test process and exits nonzero on failures.
+
+Use `squeue -u $USER`, `sacct -j JOBID --format=JobID,State,ExitCode,Elapsed` and `tail -n 80 results/rfm_ctrl_JOBID.log`. A controller can wait for child Slurm jobs; benchmark walltime is five minutes, not the controller walltime. Inspect the final `[PASSED]`/`[FAILED]` line, numeric reference values and actual bounds. Evidence is under `results/evidence/<cluster>_run<label>/`. Preserve compact logs before cleaning stages. Compute nodes need source-download access. The generic download is SHA-256 checked.
+
+## Placement and validation
+
+| Placement | Aion CPU IDs | Iris Broadwell CPU IDs |
+|---|---|---|
+| same_numa | 0,1 | 0,2 |
+| diff_numa (same socket) | 0,16 | Not applicable |
+| diff_socket | 0,64 | 0,1 |
+| inter_node | 0 on each node | 0 on each node |
+
+The `verify_affinity.sh` wrapper checks kernel CPU affinity and records rank, host, CPU, socket, NUMA, core and executable path immediately before executing OMB. ReFrame checks the expected topology, positive fixed-size result and execution exit code. This does not measure changes to affinity inside MPI after initialization. Exclusive benchmark allocations reduce interference. `trap_job_errors=False` is intentional: enabling the global trap caused compilation-only fixture sanity failures in ReFrame 4.8.4. The build fixture checks, ReFrame build-job handling and explicit benchmark exit-code assertion remain in place. The Iris partition uses `PMIX_MCA_gds=hash` for the observed PMIx compatibility issue.
+
+## December 2026 verification
+
+| Cluster / run | Checks | Result |
+|---|---|---|
+| Aion `revised3` (gompi EasyBuild) | 26 | 26 pass |
+| Iris `revised1` (gompi EasyBuild) | 26 | 18 pass, 2 performance failures, 6 skip |
+| Aion `foss1`, `foss2`, `foss3` | 9 each | 24 calibration measurements |
+| Iris `foss1`, `foss2b`, `foss3` | 9 each | 18 calibration measurements, expected skips |
+| Aion `foss4` | 9 | 9 pass, active references |
+| Iris `foss4b` | 9 | 7 pass, 2 skip, active references |
+
+The Iris failures were both prebuilt same-NUMA tests on `iris-078`. Prior prebuilt tests passed; the December full run remains a real failed regression run, not an all-green result. The initial CPU placement was correct; the cause is unresolved. The Iris `foss2` and `foss4` attempts were interrupted by controller time limits; the completed retries are `foss2b` and `foss4b`. Preserve failed and interrupted evidence separately.
+
+## Reference values and analysis
+
+There are 42 applicable performance configurations in the assignment (24 Aion + 18 Iris). The historical 42 reference entries remain available for the original sources/toolchains; the 14 new EasyBuild foss references are separate medians from three runs per cluster. The independent validation samples are not used in those medians. Aion historical inter-node latency was anchored using same-leaf observations, including run 4, so that run is not independent for that reference. See `report/performance_analysis.md` for limits and anomalies.
 
 ```bash
-RFM_EXTRA_OPTS="-J exclude=iris-078" sbatch -C broadwell scripts/run_baselines.sbatch iris repro1
-```
-
-### Expected Results
-
-* **Aion:** `26` test cases run (`0` skipped): 2 build fixtures + 3 binary sources × 4 placements × 2 benchmarks. In Run 5, `25/26` passed; `OsuGenericBuildTest` `diff_numa` `osu_bw` tripped the `+25%` upper bound (`16,696 MB/s`), a repeatable finding documented below rather than a suite error.
-* **Iris:** `20/26` test cases run and pass (`6` skipped): Iris Broadwell nodes have 1 NUMA node per socket, so `diff_numa` is automatically skipped.
-
-### Known Hardware Note on Iris (`iris-078`)
-
-Compute node **`iris-078`** remains in the Iris `batch` partition and exhibits degraded inter-node InfiniBand latency (`~5.39 µs` vs. the healthy `3.89 µs` baseline and `4.47 µs` upper bound, even against same-leaf peers on `ib-switch-12`; see `report/iris_switch_topology.txt`).
-
-If Slurm schedules `iris-078` during a reproduction run, ReFrame will **correctly fail** the `inter_node` latency check (see `report/iris_regression_proof.txt`). To confirm the suite passes cleanly on healthy nodes, exclude `iris-078` via `RFM_EXTRA_OPTS` above, or run the `prebuilt` subset directly:
-
-```bash
-srun -p batch --qos=normal -C broadwell -N 1 --ntasks=1 -t 01:00:00 bash -lc '
-  unset SLURM_CPUS_PER_TASK SLURM_TRES_PER_TASK SLURM_NTASKS SLURM_NTASKS_PER_NODE \
-        SLURM_TASKS_PER_NODE SLURM_MEM_PER_CPU SLURM_MEM_PER_NODE \
-        SLURM_CPU_BIND SLURM_CPU_BIND_LIST SLURM_CPU_BIND_TYPE
-  module load env/testing/2025a devel/ReFrame/4.8.4-GCCcore-14.2.0
-  reframe -C config/ulhpc_settings.py -c checks/ -R -t prebuilt -J exclude=iris-078 -r --performance-report
-'
-```
-
-### Reference & Verification Notes
-
-* **Runs 1–3 vs. Aion `inter_node` latency:** All per-source references equal the runs 1–3 medians *except* Aion `inter_node` latency (`3.90 µs`, `+20%` = `4.68 µs`). The runs 1–3 medians (`4.32–4.36 µs`) reflect cross-leaf spine hops; anchoring to the same-leaf level (`3.89–4.03 µs` observed in runs 1 and 4, documented in `report/aion_switch_topology.txt`) still passes spine-hop pairs while closing the blind spot on same-leaf pairs. Because run 4 informed this value, run 4 is not an independent check for Aion `inter_node` latency.
-* **Run 4 vs. Run 5 & Diagnostic Checks:** `aion_run4.json` and `iris_run4.json` ran under the earlier one-sided references. Under the committed two-sided `REFERENCE_MAP`, `iris_run5.json` passed `20/26` (and an explicit cross-switch check on `iris-070,iris-080` across `ib-switch-11`/`ib-switch-12` passed at `4.09 µs`, well inside `+15%`; archived in `results/archive/iris_crossswitch_check.json`). On Aion, `aion_run5.json` passed `25/26`, with the `+25%` upper bandwidth guard catching a `16,696 MB/s` `OsuGenericBuildTest` `diff_numa` spike (repeating the `17,408 MB/s` spike in run 4). A manual exclusive-node swap test on `aion-0159` (`report/aion_swap_test.txt`) could not reproduce the spike: all four binary/environment combinations (`Prebuilt`/`Generic` × `gompi`/`foss-2025a`) returned normal values (`11,969–12,126 MB/s`). The spike has so far appeared only in ReFrame runs 4 and 5, and its root cause remains open.
-
-## Capturing Hardware & Switch Topology
-
-Run `scripts/inspect_topology.sh` inside an `--exclusive` allocation so `hwloc` sees all physical cores and NUMA domains, and capture Slurm's Level-0 switch layout with `scontrol show topology`:
-
-```bash
-# On Aion
-srun -p batch --qos=normal -N 1 --exclusive -t 00:05:00 scripts/inspect_topology.sh > report/aion_topology.txt
-scontrol show topology > report/aion_switch_topology.txt
-
-# On Iris
-srun -p batch --qos=normal -C broadwell -N 1 --exclusive -t 00:05:00 scripts/inspect_topology.sh > report/iris_broadwell_topology.txt
-scontrol show topology > report/iris_switch_topology.txt
-```
-
-## Analyzing Results
-
-```bash
-# Analyze all standardized runs and regenerate results/all_measurements.csv
+# Historical reports (runs 1–5 only)
 python3 analysis/analyze_results.py
-
-# Reproduce the runs 1-3 baseline medians (note: Aion inter_node latency is anchored to 3.90 us; see above)
-python3 analysis/analyze_results.py --exclude-runs aion_run4 iris_run4 aion_run5 iris_run5 --csv /tmp/baselines_r1_r3.csv
-
-# Inspect the archived slow-node Iris runs (iris-078, iris-096, iris-102)
-python3 analysis/analyze_results.py --pattern 'results/archive/iris_interactive_run*.json' --csv /tmp/iris_archive.csv
+python3 analysis/audit_references.py
+# New EasyBuild foss calibration (separate CSVs)
+python3 analysis/analyze_results.py --pattern 'results/aion_runfoss[1-3].json' --csv results/aion_foss_measurements.csv
+python3 analysis/analyze_results.py --pattern 'results/iris_runfoss[123]*.json' --csv results/iris_foss_measurements.csv
+# Use the Iris glob only with the three named successful files present; prefer the exact-file audit below.
+python3 analysis/analyze_results.py --pattern 'results/aion_runfoss4.json' --csv results/aion_foss_validation.csv
+python3 analysis/analyze_results.py --pattern 'results/iris_runfoss4b.json' --csv results/iris_foss_validation.csv
+# New figures and exact-file audit, with matplotlib installed
+python3 analysis/final_foss_analysis.py
 ```
+
+Historical figures can be regenerated with `analysis/generate_figures.py`; the new script reads explicitly named calibration and validation JSON files and does not overwrite historical outputs. Install dependencies in a local virtual environment with `pip install -r analysis/requirements.txt` (Python >= 3.11 for the pinned plotting dependencies).
+
+## Topology and reproducibility
+
+Use `scripts/inspect_topology.sh` inside an exclusive allocation (add `-C broadwell` on Iris), and `scontrol show topology` to capture switch locality. The original captures are retained in `report/`. Run `bash tests/test_local.sh` on Linux for mocked controller and historical audit checks. These tests do not establish live cluster validity. Run `python3 analysis/final_foss_analysis.py --no-plots` to repeat the new reference audit without plotting dependencies. See `report/final_audit.md` for the packaged audit results. Raw logs and JSON retain original cluster paths and usernames; review before publishing publicly.
+
+The engineering bounds are preliminary: three calibration allocations and one held-out validation per cluster do not establish long-term stability or false-alarm probabilities. Keep both unexpectedly high bandwidth and degraded-node results; do not silently exclude them or widen thresholds to obtain a pass.

@@ -1,0 +1,43 @@
+cluster,source,benchmark,placement,unit,n_calibration,median,cv_pct,max_abs_dev_pct,reference,lower,upper,run4,run5,run4_within_current_bounds,run5_within_current_bounds,note
+aion,prebuilt,osu_latency,same_numa,us,3,0.58,0.0,0.0,0.58,0.435,0.667,0.56,0.58,True,True,Run 4 rechecked retrospectively
+aion,prebuilt,osu_latency,diff_numa,us,3,2.32,0.249,0.431,2.32,1.74,2.552,2.32,2.33,True,True,Run 4 rechecked retrospectively
+aion,prebuilt,osu_latency,diff_socket,us,3,3.78,0.847,1.323,3.78,2.835,4.158,3.8,3.77,True,True,Run 4 rechecked retrospectively
+aion,prebuilt,osu_latency,inter_node,us,3,4.32,6.077,9.954,3.9,2.925,4.68,3.89,4.34,True,True,Run 4 informed reference; not independent
+aion,prebuilt,osu_bw,same_numa,MB/s,3,14786.79,0.395,0.556,14787.0,13308.3,18483.75,14647.17,15702.96,True,True,Run 4 rechecked retrospectively
+aion,prebuilt,osu_bw,diff_numa,MB/s,3,12088.11,0.281,0.446,12088.0,10879.2,15110.0,12051.7,12015.34,True,True,Run 4 rechecked retrospectively
+aion,prebuilt,osu_bw,diff_socket,MB/s,3,9459.38,1.323,1.776,9459.0,8513.1,11823.75,9531.37,9320.25,True,True,Run 4 rechecked retrospectively
+aion,prebuilt,osu_bw,inter_node,MB/s,3,12326.08,0.01,0.013,12326.0,10477.1,15407.5,12328.99,12326.28,True,True,Run 4 rechecked retrospectively
+aion,generic,osu_latency,same_numa,us,3,0.57,1.007,1.754,0.57,0.4275,0.6555,0.57,0.57,True,True,Run 4 rechecked retrospectively
+aion,generic,osu_latency,diff_numa,us,3,2.32,0.657,0.862,2.32,1.74,2.552,2.32,2.33,True,True,Run 4 rechecked retrospectively
+aion,generic,osu_latency,diff_socket,us,3,3.77,0.458,0.796,3.77,2.8275,4.147,3.78,3.77,True,True,Run 4 rechecked retrospectively
+aion,generic,osu_latency,inter_node,us,3,4.36,0.229,0.229,3.9,2.925,4.68,3.94,4.37,True,True,Run 4 informed reference; not independent
+aion,generic,osu_bw,same_numa,MB/s,3,14799.43,0.474,0.686,14799.0,13319.1,18498.75,16367.45,16381.8,True,True,Run 4 rechecked retrospectively
+aion,generic,osu_bw,diff_numa,MB/s,3,12103.66,0.637,1.075,12104.0,10893.6,15130.0,17407.66,16695.89,False,False,Run 4 rechecked retrospectively
+aion,generic,osu_bw,diff_socket,MB/s,3,9499.34,0.319,0.427,9499.0,8549.1,11873.75,11220.17,11117.69,True,True,Run 4 rechecked retrospectively
+aion,generic,osu_bw,inter_node,MB/s,3,12326.02,0.003,0.004,12326.0,10477.1,15407.5,12328.75,12326.43,True,True,Run 4 rechecked retrospectively
+aion,easybuild,osu_latency,same_numa,us,3,0.58,0.0,0.0,0.58,0.435,0.667,0.57,0.57,True,True,Run 4 rechecked retrospectively
+aion,easybuild,osu_latency,diff_numa,us,3,2.33,0.248,0.429,2.33,1.7475,2.563,2.32,2.32,True,True,Run 4 rechecked retrospectively
+aion,easybuild,osu_latency,diff_socket,us,3,3.78,0.153,0.265,3.78,2.835,4.158,3.78,3.79,True,True,Run 4 rechecked retrospectively
+aion,easybuild,osu_latency,inter_node,us,3,4.34,0.352,0.461,3.9,2.925,4.68,4.03,4.42,True,True,Run 4 informed reference; not independent
+aion,easybuild,osu_bw,same_numa,MB/s,3,14689.25,0.719,1.047,14689.0,13220.1,18361.25,14563.08,14734.83,True,True,Run 4 rechecked retrospectively
+aion,easybuild,osu_bw,diff_numa,MB/s,3,12025.23,0.071,0.104,12025.0,10822.5,15031.25,11994.16,12163.33,True,True,Run 4 rechecked retrospectively
+aion,easybuild,osu_bw,diff_socket,MB/s,3,9430.97,0.692,1.044,9431.0,8487.9,11788.75,9511.5,9440.06,True,True,Run 4 rechecked retrospectively
+aion,easybuild,osu_bw,inter_node,MB/s,3,12284.85,5.178,8.549,12285.0,10442.25,15356.25,12328.87,12166.77,True,True,Run 4 rechecked retrospectively
+iris,prebuilt,osu_latency,same_numa,us,3,1.82,0.318,0.549,1.82,1.365,2.002,1.81,1.81,True,True,Run 4 rechecked retrospectively
+iris,prebuilt,osu_latency,diff_socket,us,3,3.63,0.159,0.275,3.63,2.7225,3.993,3.63,3.64,True,True,Run 4 rechecked retrospectively
+iris,prebuilt,osu_latency,inter_node,us,3,3.89,0.257,0.257,3.89,2.9175,4.4735,3.87,3.89,True,True,Run 4 rechecked retrospectively
+iris,prebuilt,osu_bw,same_numa,MB/s,3,16441.98,1.246,1.753,16442.0,14797.8,20552.5,16549.68,16197.69,True,True,Run 4 rechecked retrospectively
+iris,prebuilt,osu_bw,diff_socket,MB/s,3,16674.19,0.5,0.658,16674.0,14673.12,20842.5,16733.55,16524.81,True,True,Run 4 rechecked retrospectively
+iris,prebuilt,osu_bw,inter_node,MB/s,3,12120.41,0.716,1.228,12120.0,10908.0,15150.0,12108.8,12120.39,True,True,Run 4 rechecked retrospectively
+iris,generic,osu_latency,same_numa,us,3,1.81,0.552,0.552,1.81,1.3575,1.991,1.82,1.82,True,True,Run 4 rechecked retrospectively
+iris,generic,osu_latency,diff_socket,us,3,3.64,0.275,0.275,3.64,2.73,4.004,3.64,3.64,True,True,Run 4 rechecked retrospectively
+iris,generic,osu_latency,inter_node,us,3,3.89,0.149,0.257,3.89,2.9175,4.4735,3.88,3.89,True,True,Run 4 rechecked retrospectively
+iris,generic,osu_bw,same_numa,MB/s,3,16579.92,0.597,0.737,16580.0,14922.0,20725.0,16557.37,16517.82,True,True,Run 4 rechecked retrospectively
+iris,generic,osu_bw,diff_socket,MB/s,3,16564.23,0.637,1.074,16564.0,14576.32,20705.0,16752.46,16753.42,True,True,Run 4 rechecked retrospectively
+iris,generic,osu_bw,inter_node,MB/s,3,12125.72,0.025,0.042,12126.0,10913.4,15157.5,12109.7,12119.5,True,True,Run 4 rechecked retrospectively
+iris,easybuild,osu_latency,same_numa,us,3,1.81,0.32,0.552,1.81,1.3575,1.991,1.81,1.82,True,True,Run 4 rechecked retrospectively
+iris,easybuild,osu_latency,diff_socket,us,3,3.65,0.473,0.822,3.65,2.7375,4.015,3.64,3.64,True,True,Run 4 rechecked retrospectively
+iris,easybuild,osu_latency,inter_node,us,3,3.89,0.257,0.257,3.89,2.9175,4.4735,3.89,3.89,True,True,Run 4 rechecked retrospectively
+iris,easybuild,osu_bw,same_numa,MB/s,3,16512.68,0.72,0.867,16513.0,14861.7,20641.25,16592.76,16600.75,True,True,Run 4 rechecked retrospectively
+iris,easybuild,osu_bw,diff_socket,MB/s,3,16589.39,0.472,0.818,16589.0,14598.32,20736.25,15312.55,16654.72,True,True,Run 4 rechecked retrospectively
+iris,easybuild,osu_bw,inter_node,MB/s,3,12125.16,0.008,0.009,12125.0,10912.5,15156.25,12111.69,12126.07,True,True,Run 4 rechecked retrospectively

@@ -1,0 +1,150 @@
+
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+=== Starting aion Run foss2 (EB=foss; Mon Dec  7 13:43:58 CET 2026) ===
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -t easybuild -r --performance-report --prefix=/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runfoss2 --report-file=results/aion_runfoss2.json'
+  launched by:       magakishiev@aion-0130
+  working directory: '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised'
+  settings files:    '<builtin>', 'config/ulhpc_settings.py'
+  selected system:   'aion'
+  check search path: (R) '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks'
+  stage directory:   '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runfoss2/stage'
+  output directory:  '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runfoss2/output'
+  log files:         
+  results database:  [off] '/home/users/magakishiev/.reframe/reports/results.db'
+
+[==========] Running 9 check(s)
+[==========] Started on Mon 07 Dec 2026 01:43:59 PM CET+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OsuBuildEasyBuild ~aion:batch+ulhpc-2025a /ee9b0a90 @aion:batch+ulhpc-2025a
+[ [32m      OK[0m ] (1/9) OsuBuildEasyBuild ~aion:batch+ulhpc-2025a /ee9b0a90 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @aion:batch+ulhpc-2025a
+[ [32m      OK[0m ] (2/9) OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @aion:batch+ulhpc-2025a
+P: latency: 0.6 us (r:0, l:None, u:None)
+[ [32m      OK[0m ] (3/9) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @aion:batch+ulhpc-2025a
+P: latency: 2.32 us (r:0, l:None, u:None)
+[ [32m      OK[0m ] (4/9) OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @aion:batch+ulhpc-2025a
+P: latency: 3.88 us (r:0, l:None, u:None)
+[ [32m      OK[0m ] (5/9) OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @aion:batch+ulhpc-2025a
+P: bandwidth: 14666.56 MB/s (r:0, l:None, u:None)
+[ [32m      OK[0m ] (6/9) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @aion:batch+ulhpc-2025a
+P: bandwidth: 11950.34 MB/s (r:0, l:None, u:None)
+[ [32m      OK[0m ] (7/9) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @aion:batch+ulhpc-2025a
+P: latency: 3.79 us (r:0, l:None, u:None)
+[ [32m      OK[0m ] (8/9) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @aion:batch+ulhpc-2025a
+P: bandwidth: 11044.1 MB/s (r:0, l:None, u:None)
+[ [32m      OK[0m ] (9/9) OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @aion:batch+ulhpc-2025a
+P: bandwidth: 12329.03 MB/s (r:0, l:None, u:None)
+[----------] all spawned checks have finished
+
+[ [32m PASSED [0m ] Ran 9/9 test case(s) from 9 check(s) (0 failure(s), 0 skipped, 0 aborted)
+[==========] Finished on Mon 07 Dec 2026 01:47:22 PM CET+0100
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                                           │ sysenv                 │ job_nodelist     │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency   │ aion:batch+ulhpc-2025a │ aion-0149        │ latency   │ us      │     0.6 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw        │ aion:batch+ulhpc-2025a │ aion-0150        │ bandwidth │ MB/s    │ 14666.6 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency   │ aion:batch+ulhpc-2025a │ aion-0158        │ latency   │ us      │    2.32 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw        │ aion:batch+ulhpc-2025a │ aion-0192        │ bandwidth │ MB/s    │ 11950.3 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency │ aion:batch+ulhpc-2025a │ aion-0195        │ latency   │ us      │    3.79 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw      │ aion:batch+ulhpc-2025a │ aion-0198        │ bandwidth │ MB/s    │ 11044.1 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency  │ aion:batch+ulhpc-2025a │ aion-[0199,0202] │ latency   │ us      │    3.88 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw       │ aion:batch+ulhpc-2025a │ aion-[0211-0212] │ bandwidth │ MB/s    │   12329 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>
+PASS: aion Run foss2
+=== Starting aion Run foss3 (EB=foss; Mon Dec  7 13:47:22 CET 2026) ===
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/aion/epyc/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -t easybuild -r --performance-report --prefix=/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runfoss3 --report-file=results/aion_runfoss3.json'
+  launched by:       magakishiev@aion-0130
+  working directory: '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised'
+  settings files:    '<builtin>', 'config/ulhpc_settings.py'
+  selected system:   'aion'
+  check search path: (R) '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks'
+  stage directory:   '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runfoss3/stage'
+  output directory:  '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/aion_runfoss3/output'
+  log files:         
+  results database:  [off] '/home/users/magakishiev/.reframe/reports/results.db'
+
+[==========] Running 9 check(s)
+[==========] Started on Mon 07 Dec 2026 01:47:23 PM CET+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OsuBuildEasyBuild ~aion:batch+ulhpc-2025a /ee9b0a90 @aion:batch+ulhpc-2025a
+[ [32m      OK[0m ] (1/9) OsuBuildEasyBuild ~aion:batch+ulhpc-2025a /ee9b0a90 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @aion:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @aion:batch+ulhpc-2025a
+[ [32m      OK[0m ] (2/9) OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @aion:batch+ulhpc-2025a
+P: latency: 0.57 us (r:0, l:None, u:None)
+[ [32m      OK[0m ] (3/9) OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @aion:batch+ulhpc-2025a
+P: bandwidth: 14794.44 MB/s (r:0, l:None, u:None)
+[ [32m      OK[0m ] (4/9) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @aion:batch+ulhpc-2025a
+P: latency: 2.32 us (r:0, l:None, u:None)
+[ [32m      OK[0m ] (5/9) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @aion:batch+ulhpc-2025a
+P: bandwidth: 12076.34 MB/s (r:0, l:None, u:None)
+[ [32m      OK[0m ] (6/9) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @aion:batch+ulhpc-2025a
+P: latency: 3.78 us (r:0, l:None, u:None)
+[ [32m      OK[0m ] (7/9) OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @aion:batch+ulhpc-2025a
+P: latency: 3.88 us (r:0, l:None, u:None)
+[ [32m      OK[0m ] (8/9) OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @aion:batch+ulhpc-2025a
+P: bandwidth: 9364.7 MB/s (r:0, l:None, u:None)
+[ [32m      OK[0m ] (9/9) OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @aion:batch+ulhpc-2025a
+P: bandwidth: 12328.99 MB/s (r:0, l:None, u:None)
+[----------] all spawned checks have finished
+
+[ [32m PASSED [0m ] Ran 9/9 test case(s) from 9 check(s) (0 failure(s), 0 skipped, 0 aborted)
+[==========] Finished on Mon 07 Dec 2026 01:52:36 PM CET+0100
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                                           │ sysenv                 │ job_nodelist     │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency   │ aion:batch+ulhpc-2025a │ aion-0149        │ latency   │ us      │    0.57 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw        │ aion:batch+ulhpc-2025a │ aion-0150        │ bandwidth │ MB/s    │ 14794.4 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency   │ aion:batch+ulhpc-2025a │ aion-0158        │ latency   │ us      │    2.32 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw        │ aion:batch+ulhpc-2025a │ aion-0192        │ bandwidth │ MB/s    │ 12076.3 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency │ aion:batch+ulhpc-2025a │ aion-0149        │ latency   │ us      │    3.78 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw      │ aion:batch+ulhpc-2025a │ aion-0195        │ bandwidth │ MB/s    │  9364.7 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency  │ aion:batch+ulhpc-2025a │ aion-[0198-0199] │ latency   │ us      │    3.88 │ pass      │
+├────────────────────────────────────────────────────────────────┼────────────────────────┼──────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw       │ aion:batch+ulhpc-2025a │ aion-[0202,0211] │ bandwidth │ MB/s    │   12329 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>
+PASS: aion Run foss3
+=== All aion runs completed (Mon Dec  7 13:52:36 CET 2026); failure flag=0 ===

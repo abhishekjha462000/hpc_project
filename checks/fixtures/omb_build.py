@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+
 import reframe as rfm
 import reframe.utility.sanity as sn
 
@@ -14,7 +17,8 @@ class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
     time_limit = '10m'
 
     prebuild_cmds = [
-        'curl -sSL https://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-7.5.tar.gz -o omb-7.5.tar.gz',
+        'curl --fail --silent --show-error --location --retry 3 https://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-7.5.tar.gz -o omb-7.5.tar.gz',
+        'echo "1cf84ac5419456202757a757c5f9a4f5c6ecd05c65783c7976421cfd6020b3b3  omb-7.5.tar.gz" | sha256sum -c -',
         'tar -xzf omb-7.5.tar.gz --strip-components=1',
     ]
 
@@ -53,7 +57,15 @@ class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
     @run_before('compile')
     def set_eb_opts(self):
         self.build_job.num_cpus_per_task = 8
-        self.build_system.easyconfigs = ['OSU-Micro-Benchmarks-7.5-gompi-2025a.eb']
+        toolchain = os.environ.get('OMB_EB_TOOLCHAIN', 'gompi')
+        if toolchain == 'gompi':
+            recipe = 'OSU-Micro-Benchmarks-7.5-gompi-2025a.eb'
+        elif toolchain == 'foss':
+            recipe = str(Path(__file__).resolve().parents[2] / 'easyconfigs' /
+                         'OSU-Micro-Benchmarks-7.5-foss-2025a.eb')
+        else:
+            raise ValueError(f'Unsupported OMB_EB_TOOLCHAIN: {toolchain}')
+        self.build_system.easyconfigs = [recipe]
         self.build_system.options = [
             '--force',
             '--detect-loaded-modules=ignore',

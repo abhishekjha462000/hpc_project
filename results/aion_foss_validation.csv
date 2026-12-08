@@ -1,0 +1,9 @@
+run,system,source,placement,benchmark,metric,unit,value,nodelist,result,excluded
+aion_runfoss4,aion,EasyBuild,same_numa,osu_latency,latency,us,0.57,aion-0046,pass,False
+aion_runfoss4,aion,EasyBuild,same_numa,osu_bw,bandwidth,MB/s,14726.76,aion-0196,pass,False
+aion_runfoss4,aion,EasyBuild,diff_numa,osu_latency,latency,us,2.33,aion-0192,pass,False
+aion_runfoss4,aion,EasyBuild,diff_numa,osu_bw,bandwidth,MB/s,12036.38,aion-0195,pass,False
+aion_runfoss4,aion,EasyBuild,diff_socket,osu_latency,latency,us,3.77,aion-0192,pass,False
+aion_runfoss4,aion,EasyBuild,diff_socket,osu_bw,bandwidth,MB/s,10997.98,aion-0198,pass,False
+aion_runfoss4,aion,EasyBuild,inter_node,osu_latency,latency,us,3.87,"aion-0199,aion-0202",pass,False
+aion_runfoss4,aion,EasyBuild,inter_node,osu_bw,bandwidth,MB/s,12329.01,"aion-0211,aion-0212",pass,False

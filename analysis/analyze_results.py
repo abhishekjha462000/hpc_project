@@ -24,8 +24,8 @@ def parse_args():
         description='Analyze ReFrame OMB JSON results with optional run/node exclusions.'
     )
     parser.add_argument(
-        '--pattern', default='results/*_run*.json',
-        help='Glob pattern for ReFrame JSON report files (default: results/*_run*.json)',
+        '--pattern', default='results/*_run[1-5].json',
+        help='Glob pattern for ReFrame JSON report files (default: results/*_run[1-5].json)',
     )
     parser.add_argument(
         '--csv', default='results/all_measurements.csv',

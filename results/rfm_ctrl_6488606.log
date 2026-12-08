@@ -1,0 +1,34 @@
+
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+=== Starting iris Run foss4 (EB=foss; Mon Dec  7 21:50:18 CET 2026) ===
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -t easybuild -r --performance-report --prefix=/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runfoss4 --report-file=results/iris_runfoss4.json'
+  launched by:       magakishiev@iris-094
+  working directory: '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised'
+  settings files:    '<builtin>', 'config/ulhpc_settings.py'
+  selected system:   'iris'
+  check search path: (R) '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks'
+  stage directory:   '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runfoss4/stage'
+  output directory:  '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runfoss4/output'
+  log files:         
+  results database:  [off] '/home/users/magakishiev/.reframe/reports/results.db'
+
+[==========] Running 9 check(s)
+[==========] Started on Mon 07 Dec 2026 09:50:19 PM CET+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OsuBuildEasyBuild ~iris:batch+ulhpc-2025a /fa7bccb6 @iris:batch+ulhpc-2025a
+[ [32m      OK[0m ] (1/9) OsuBuildEasyBuild ~iris:batch+ulhpc-2025a /fa7bccb6 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_latency /dcffa304 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=same_numa %benchmark=osu_bw /be5b5b8e @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] (2/9) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_latency /862d6417 @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] (3/9) OsuEasyBuildTest %placement=diff_numa %benchmark=osu_bw /63de7d73 @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_latency /be069f55 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=diff_socket %benchmark=osu_bw /53c20502 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_latency /058c6517 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuEasyBuildTest %placement=inter_node %benchmark=osu_bw /42886907 @iris:batch+ulhpc-2025a
+[2026-12-08T01:50:45.045] error: *** JOB 6488606 ON iris-094 CANCELLED AT 2026-12-08T01:50:45 DUE TO TIME LIMIT ***
