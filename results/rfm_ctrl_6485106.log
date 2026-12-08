@@ -1,0 +1,69 @@
+
+Lmod is automatically replacing "env/release/default" with "env/testing/2025a".
+
+=== Starting iris Run affinity1 (EB=gompi; Mon Dec  7 11:47:44 CET 2026) ===
+[ReFrame Setup]
+  version:           4.8.4
+  command:           '/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -t prebuilt -r --performance-report --prefix=/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runaffinity1 --report-file=results/iris_runaffinity1.json'
+  launched by:       magakishiev@iris-093
+  working directory: '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised'
+  settings files:    '<builtin>', 'config/ulhpc_settings.py'
+  selected system:   'iris'
+  check search path: (R) '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/checks'
+  stage directory:   '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runaffinity1/stage'
+  output directory:  '/mnt/aiongpfs/users/magakishiev/se/project/ulhpc-omb-reframe-revised/results/evidence/iris_runaffinity1/output'
+  log files:         
+  results database:  [off] '/home/users/magakishiev/.reframe/reports/results.db'
+
+[==========] Running 8 check(s)
+[==========] Started on Mon 07 Dec 2026 11:47:45 AM CET+0100
+
+[----------] start processing checks
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency /d3dbfd8d @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw /dfca33df @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency /6eefe3bc @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] (1/8) OsuPrebuiltTest %placement=diff_numa %benchmark=osu_latency /6eefe3bc @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw /35c63554 @iris:batch+ulhpc-2025a
+[ [33m    SKIP[0m ] (2/8) OsuPrebuiltTest %placement=diff_numa %benchmark=osu_bw /35c63554 @iris:batch+ulhpc-2025a [placement 'diff_numa' not applicable on iris]
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency /43f7d984 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw /f63b131f @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency /2eff7a04 @iris:batch+ulhpc-2025a
+[ [32mRUN     [0m ] OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw /2bccbc7c @iris:batch+ulhpc-2025a
+[ [32m      OK[0m ] (3/8) OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency /d3dbfd8d @iris:batch+ulhpc-2025a
+P: latency: 1.8 us (r:1.82, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (4/8) OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw /dfca33df @iris:batch+ulhpc-2025a
+P: bandwidth: 16319.71 MB/s (r:16442.0, l:-0.1, u:0.25)
+[ [32m      OK[0m ] (5/8) OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency /43f7d984 @iris:batch+ulhpc-2025a
+P: latency: 3.71 us (r:3.63, l:-0.25, u:0.1)
+[ [32m      OK[0m ] (6/8) OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw /f63b131f @iris:batch+ulhpc-2025a
+P: bandwidth: 16232.14 MB/s (r:16674.0, l:-0.12, u:0.25)
+[ [32m      OK[0m ] (7/8) OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency /2eff7a04 @iris:batch+ulhpc-2025a
+P: latency: 3.89 us (r:3.89, l:-0.25, u:0.15)
+[ [32m      OK[0m ] (8/8) OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw /2bccbc7c @iris:batch+ulhpc-2025a
+P: bandwidth: 12121.65 MB/s (r:12120.0, l:-0.1, u:0.25)
+[----------] all spawned checks have finished
+
+[ [32m PASSED [0m ] Ran 6/8 test case(s) from 8 check(s) (0 failure(s), 2 skipped, 0 aborted)
+[==========] Finished on Mon 07 Dec 2026 11:54:36 AM CET+0100
+
+============================== PERFORMANCE REPORT ==============================
+
+┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━┯━━━━━━━━━━━━━━━━┯━━━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━┯━━━━━━━━━━━┑
+│ name                                                          │ sysenv                 │ job_nodelist   │ pvar      │ punit   │    pval │ presult   │
+┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━┿━━━━━━━━━━━┥
+│ OsuPrebuiltTest %placement=same_numa %benchmark=osu_latency   │ iris:batch+ulhpc-2025a │ iris-068       │ latency   │ us      │     1.8 │ pass      │
+├───────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=same_numa %benchmark=osu_bw        │ iris:batch+ulhpc-2025a │ iris-066       │ bandwidth │ MB/s    │ 16319.7 │ pass      │
+├───────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=diff_socket %benchmark=osu_latency │ iris:batch+ulhpc-2025a │ iris-068       │ latency   │ us      │    3.71 │ pass      │
+├───────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=diff_socket %benchmark=osu_bw      │ iris:batch+ulhpc-2025a │ iris-066       │ bandwidth │ MB/s    │ 16232.1 │ pass      │
+├───────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=inter_node %benchmark=osu_latency  │ iris:batch+ulhpc-2025a │ iris-[066,068] │ latency   │ us      │    3.89 │ pass      │
+├───────────────────────────────────────────────────────────────┼────────────────────────┼────────────────┼───────────┼─────────┼─────────┼───────────┤
+│ OsuPrebuiltTest %placement=inter_node %benchmark=osu_bw       │ iris:batch+ulhpc-2025a │ iris-[066,068] │ bandwidth │ MB/s    │ 12121.6 │ pass      │
+┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━┷━━━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━┷━━━━━━━━━━━┙
+
+Log file(s) saved in <no log file was generated>
+PASS: iris Run affinity1
+=== All iris runs completed (Mon Dec  7 11:54:36 CET 2026); failure flag=0 ===

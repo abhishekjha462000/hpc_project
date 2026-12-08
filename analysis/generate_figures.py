@@ -604,7 +604,9 @@ def fig4_run_stability(df: pd.DataFrame):
 
 def main():
     df = pd.read_csv(CSV_PATH)
-    df = df[df["excluded"] != True].copy()
+    df = df[(df["excluded"] != True) & df["run"].str.fullmatch(r"(?:aion|iris)_run[1-5]")].copy()
+    if len(df) != 210:
+        raise ValueError("Historical figures require the 210 measurements from runs 1–5; regenerate the historical CSV.")
     print(f"Loaded {len(df)} measurements from {CSV_PATH.name}")
     fig1_latency_by_placement(df)
     fig2_bandwidth_by_placement(df)

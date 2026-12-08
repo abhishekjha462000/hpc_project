@@ -6,4 +6,11 @@ __pycache__/
 .reframe/
 *.out
 *.err
-results/*.log
+
+results/evidence/
+.venv/
+
+*.bak
+
+# macOS metadata
+.DS_Store

@@ -1,4 +1,5 @@
 site_configuration = {
+    'general': [{'trap_job_errors': False}],
     'systems': [
         {
             'name': 'aion',
