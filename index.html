@@ -683,7 +683,7 @@
         </ul>
 
         <div class="visual-stage">
-          <svg id="svg-slide2" width="1128" height="275" viewBox="0 0 1128 275" fill="none" role="img" aria-label="Timeline chart showing healthy baseline band and automatic FAIL catch on a 38 percent latency spike"></svg>
+          <svg id="svg-slide2" width="1128" height="275" viewBox="0 0 1128 275" fill="none" role="img" aria-label="Timeline chart showing healthy baseline band and automatic FAIL catch on a 39 percent latency spike"></svg>
         </div>
       </div>
 
@@ -833,7 +833,7 @@
             Every run compares <span class="hl-cyan">3 binary sources</span> (<code>Prebuilt</code>, <code>Generic</code>, and <code>EasyBuild</code>) across all <span class="hl-sky">4 rank placements</span> for both <code>osu_latency</code> (8 KiB) and <code>osu_bw</code> (1 MiB).
           </li>
           <li class="fragment dot-emerald" data-step="3">
-            We used <span class="hl-emerald">Runs 1&ndash;3</span> to calculate our healthy median baselines, and held out <span class="hl-amber">Runs 4&ndash;5</span> to verify our automated min/max pass/fail limits.
+            We used <span class="hl-emerald">Runs 1&ndash;3</span> to set our healthy baselines and checked <span class="hl-amber">Runs 4&ndash;5</span> against our min/max limits (Run 4 also helped set Aion&rsquo;s <span class="hl-cyan">3.90 &mu;s</span> same-switch reference).
           </li>
         </ul>
 
@@ -858,7 +858,7 @@
       <div class="slide-body">
         <ul class="bullet-list">
           <li class="fragment dot-emerald" data-step="1">
-            As expected, 8 KiB latency climbs in a clean staircase as Rank 0 and Rank 1 move farther apart: <span class="hl-emerald">0.58 &mu;s</span> (<code>same_numa</code>) &rarr; <span class="hl-sky">2.32 &mu;s</span> (<code>diff_numa</code>) &rarr; <span class="hl-amber">3.78 &mu;s</span> (<code>diff_socket</code>) &rarr; <span class="hl-coral">4.35 &mu;s</span> (<code>inter_node</code>).
+            As expected, 8 KiB latency climbs in a clean staircase as Rank 0 and Rank 1 move farther apart: <span class="hl-emerald">0.58 &mu;s</span> (<code>same_numa</code>) &rarr; <span class="hl-sky">2.32 &mu;s</span> (<code>diff_numa</code>) &rarr; <span class="hl-amber">3.78 &mu;s</span> (<code>diff_socket</code>) &rarr; <span class="hl-coral">4.34 &mu;s</span> (<code>inter_node</code>).
           </li>
           <li class="fragment dot-sky" data-step="2">
             This happens because each step forces the message over a physically longer, slower path &mdash; from shared local cache, across the chip, across the motherboard between CPUs, and finally out over the InfiniBand cable.
@@ -889,7 +889,7 @@
       <div class="slide-body">
         <ul class="bullet-list">
           <li class="fragment dot-amber" data-step="1">
-            <span class="hl-amber">The Surprise:</span> We usually expect two programs inside the same computer to talk much faster than over a cable. Yet on Aion, talking between two CPUs in one server (<span class="hl-amber">3.78 &mu;s</span>) takes almost as long as talking to another server (<span class="hl-cyan">3.90 &mu;s</span>) &mdash; only <span class="hl-coral">0.12 &mu;s</span> apart.
+            <span class="hl-amber">The Surprise:</span> We usually expect two programs inside the same computer to talk much faster than over a cable. Yet on Aion, talking between two CPUs in one server (<span class="hl-amber">3.78 &mu;s</span>) takes almost as long as talking to another server (<span class="hl-cyan">3.90 &mu;s on the same switch</span>) &mdash; only <span class="hl-coral">0.12 &mu;s</span> apart.
           </li>
           <li class="fragment dot-coral" data-step="2">
             <span class="hl-coral">Why same-server is slow here:</span> Moving a message from CPU 0 to CPU 1 forces the processor to copy the data step by step across the board between two separate memory areas.
@@ -951,7 +951,7 @@
       <div class="slide-body">
         <ul class="bullet-list">
           <li class="fragment dot-emerald" data-step="1">
-            Inside one server, 1 MiB transfer speed drops step by step as ranks move farther apart: <span class="hl-emerald">14.79 GB/s</span> (<code>same_numa</code>) &rarr; <span class="hl-sky">12.09 GB/s</span> (<code>diff_numa</code>) &rarr; <span class="hl-amber">9.46 GB/s</span> (<code>diff_socket</code>).
+            Inside one server, 1 MiB transfer speed drops step by step as ranks move farther apart: <span class="hl-emerald">14.79 GB/s</span> (<code>same_numa</code>) &rarr; <span class="hl-sky">12.05 GB/s</span> (<code>diff_numa</code>) &rarr; <span class="hl-amber">9.46 GB/s</span> (<code>diff_socket</code>).
           </li>
           <li class="fragment dot-cyan" data-step="2">
             Across the network (<code>inter_node</code>), Aion reaches <span class="hl-cyan">12.33 GB/s</span> &mdash; <span class="hl-emerald">98.6% of the 100 Gb/s cable limit</span> &mdash; and on healthy runs, all three builds (<code>Prebuilt</code>, <code>Generic</code>, <code>EasyBuild</code>) match closely.
@@ -1016,10 +1016,10 @@
             <span class="hl-coral">The Surprise:</span> In Runs 4 and 5, <code>Generic</code> <code>diff_numa</code> suddenly jumped to <span class="hl-coral">17.41 GB/s</span> and <span class="hl-coral">16.70 GB/s</span> &mdash; crossing our <span class="hl-amber">+25% upper limit (15.13 GB/s)</span>. We check upper limits too because a sudden jump can mean a broken test or a temporary glitch.
           </li>
           <li class="fragment dot-sky" data-step="2">
-            <span class="hl-sky">The Fair Rematch:</span> To test if the <code>Generic</code> build was truly faster, we re-ran all three builds back to back on one dedicated server (<code>aion-0159</code>) on <span class="hl-sky">29 November</span> with zero other users.
+            <span class="hl-sky">The Fair Rematch:</span> To test if <code>Generic</code> was truly faster, we re-ran <code>Prebuilt</code> and <code>Generic</code> in both environments (<code>gompi</code> and <code>foss-2025a</code> &mdash; 4 combinations) on one dedicated server (<code>aion-0159</code>) on <span class="hl-sky">29 November</span>.
           </li>
           <li class="fragment dot-emerald" data-step="3">
-            <span class="hl-emerald">The Verdict:</span> Every build returned the exact same normal speed (<span class="hl-emerald">11.97&ndash;12.13 GB/s</span>), proving the spike was just a one-time glitch &mdash; not a faster build &mdash; and confirming our min/max limit check works.
+            <span class="hl-emerald">The Verdict:</span> All four <code>Prebuilt</code>/<code>Generic</code> combinations returned normal speeds (<span class="hl-emerald">11.97&ndash;12.13 GB/s</span>). The rematch could not repeat the spike, so it is not a faster build &mdash; the root cause is still open.
           </li>
         </ul>
 
@@ -1050,7 +1050,7 @@
             All three builds (<code>Prebuilt</code>, <code>Generic</code>, <code>EasyBuild</code>) agree within <span class="hl-cyan">under 1%</span>, and the tiny min&ndash;max whiskers across Runs 1&ndash;5 (<span class="hl-emerald">3.87&ndash;3.90 &mu;s</span> on the network) prove healthy Iris servers are very stable.
           </li>
           <li class="fragment dot-coral" data-step="3">
-            Two key findings stand out: Iris&rsquo;s local <code>same_numa</code> speed (<span class="hl-amber">1.81 &mu;s</span>) is <span class="hl-amber">3&times; slower</span> than Aion&rsquo;s (<span class="hl-sky">0.58 &mu;s</span>), and our automated check caught a real degraded server (<code>iris-078</code>) running at <span class="hl-coral">5.27&ndash;5.38 &mu;s</span>.
+            Two key findings stand out: Iris&rsquo;s local <code>same_numa</code> speed (<span class="hl-amber">1.81 &mu;s</span>) is <span class="hl-amber">3&times; slower</span> than Aion&rsquo;s (<span class="hl-sky">0.58 &mu;s</span>), and our automated check caught a real degraded server (<code>iris-078</code>) running at <span class="hl-coral">5.27&ndash;5.39 &mu;s</span>.
           </li>
         </ul>
 
@@ -1078,7 +1078,7 @@
             <span class="hl-amber">The Difference:</span> Inside the same memory group (<code>same_numa</code>), Iris (<span class="hl-amber">1.81 &mu;s</span>) is <span class="hl-coral">3.1&times; slower</span> than Aion (<span class="hl-sky">0.58 &mu;s</span>), while crossing sockets (<span class="hl-cyan">3.64</span> vs. <span class="hl-sky">3.78 &mu;s</span>) and crossing the network (<span class="hl-cyan">3.89</span> vs. <span class="hl-sky">3.90 &mu;s</span>) are almost identical.
           </li>
           <li class="fragment dot-sky" data-step="2">
-            <span class="hl-sky">The Reason:</span> Iris uses older <span class="hl-cyan">Intel Broadwell</span> CPUs with slower on-chip cache sharing than Aion&rsquo;s newer <span class="hl-sky">AMD EPYC</span> CPUs, but both clusters use fast <span class="hl-emerald">100 Gb/s InfiniBand</span> cards that give the same network speed.
+            <span class="hl-sky">The Reason:</span> Iris uses older <span class="hl-cyan">Intel Broadwell</span> CPUs, which likely have slower on-chip cache sharing than Aion&rsquo;s newer <span class="hl-sky">AMD EPYC</span> CPUs, but both clusters use fast <span class="hl-emerald">100 Gb/s InfiniBand</span> cards that give the same network speed.
           </li>
           <li class="fragment dot-emerald" data-step="3">
             <span class="hl-emerald">Why this matters for ReFrame:</span> We cannot copy Aion&rsquo;s limits onto Iris &mdash; each cluster needs its own saved baseline so our pass/fail checks stay fair and accurate.
@@ -1106,10 +1106,10 @@
       <div class="slide-body">
         <ul class="bullet-list">
           <li class="fragment dot-coral" data-step="1">
-            <span class="hl-coral">The Live Catch:</span> While healthy Iris pairs always scored <span class="hl-emerald">3.87&ndash;3.90 &mu;s</span> (same switch, n=15) and <span class="hl-sky">4.09 &mu;s</span> (cross-switch, n=1), every test using server <code>iris-078</code> jumped to <span class="hl-coral">5.27&ndash;5.38 &mu;s</span> (n=6).
+            <span class="hl-coral">The Live Catch:</span> While healthy Iris pairs always scored <span class="hl-emerald">3.87&ndash;3.90 &mu;s</span> (same switch, n=15) and <span class="hl-sky">4.09 &mu;s</span> (cross-switch, n=1), tests using server <code>iris-078</code> jumped to <span class="hl-coral">5.27&ndash;5.39 &mu;s</span>.
           </li>
           <li class="fragment dot-amber" data-step="2">
-            <span class="hl-amber">Caught automatically:</span> That is a <span class="hl-coral">35&ndash;38% slowdown</span> &mdash; far above our <span class="hl-coral">+15% upper limit (4.47 &mu;s)</span>. ReFrame flagged it as <span class="hl-coral">FAIL</span> right away, even though the job finished with zero error messages.
+            <span class="hl-amber">Caught automatically:</span> That is a <span class="hl-coral">35&ndash;39% slowdown</span> &mdash; far above our <span class="hl-coral">+15% upper limit (4.47 &mu;s)</span>. ReFrame flagged the <span class="hl-coral">5.39 &mu;s</span> run as <span class="hl-coral">FAIL</span> right away, even though the job finished with zero error messages.
           </li>
           <li class="fragment dot-emerald" data-step="3">
             <span class="hl-emerald">Real-world proof:</span> Our test suite cleanly separates normal switch hops (<span class="hl-sky">4.09 &mu;s</span>, <span class="hl-emerald">PASS</span>) from real hardware trouble (<code>iris-078</code>, <span class="hl-coral">FAIL</span>) and hands admins the exact server name to fix.
@@ -1171,7 +1171,7 @@
             <span class="hl-emerald">The Surprise:</span> Unlike Aion &mdash; where large 1 MiB transfers dropped by <span class="hl-amber">22%</span> when crossing sockets (from <span class="hl-sky">12.09 GB/s</span> to <span class="hl-amber">9.46 GB/s</span>) &mdash; Iris stays rock-steady at <span class="hl-emerald">16.65 GB/s</span> across sockets versus <span class="hl-cyan">16.55 GB/s</span> in one group.
           </li>
           <li class="fragment dot-sky" data-step="2">
-            <span class="hl-sky">The Reason:</span> Iris uses two Intel Broadwell sockets with a high-capacity inter-socket link that handles 1 MiB streaming easily without saturating, and then the network becomes the cap at <span class="hl-cyan">12.12 GB/s</span>.
+            <span class="hl-sky">The Reason:</span> Iris uses two Intel Broadwell sockets whose inter-socket link likely handles 1 MiB streaming easily without slowing down, and then the network becomes the cap at <span class="hl-cyan">12.12 GB/s</span>.
           </li>
           <li class="fragment dot-amber" data-step="3">
             <span class="hl-amber">What we learned:</span> Even two healthy supercomputers behave differently on large transfers &mdash; so saving separate baselines per cluster prevents false alarms.
@@ -1216,6 +1216,132 @@
 
       <footer class="slide-footer"></footer>
     </section>
+
+    <!-- ===================================================================
+         SLIDE 20 — 05 · WRAP-UP — AION VS. IRIS AT A GLANCE
+         =================================================================== -->
+    <section class="slide" id="slide-20" data-title="Aion vs. Iris at a Glance">
+      <header class="slide-header">
+        <p class="slide-kicker">05 &middot; Wrap-Up</p>
+        <h2 class="slide-title">Aion vs. Iris at a Glance</h2>
+        <div class="header-rule"></div>
+      </header>
+
+      <div class="slide-body">
+        <ul class="bullet-list">
+          <li class="fragment dot-sky" data-step="1">
+            Across both clusters, we collected <span class="hl-amber">210 standardized measurements</span> (<span class="hl-sky">120 on Aion</span> and <span class="hl-cyan">90 on Iris</span>), and all three builds (<code>Prebuilt</code>, <code>Generic</code>, <code>EasyBuild</code>) agreed within <span class="hl-emerald">under 1%</span> on healthy runs.
+          </li>
+          <li class="fragment dot-amber" data-step="2">
+            Inside one server, each cluster has its own strength: Aion is <span class="hl-sky">3.1&times; faster</span> on local 8 KiB latency (<span class="hl-sky">0.58</span> vs. <span class="hl-cyan">1.81 &mu;s</span>), while Iris streams <span class="hl-emerald">76% faster</span> across sockets on 1 MiB bandwidth (<span class="hl-cyan">16.65</span> vs. <span class="hl-sky">9.46 GB/s</span>).
+          </li>
+          <li class="fragment dot-emerald" data-step="3">
+            Over the 100 Gb/s InfiniBand network, both clusters reach nearly the same healthy speed &mdash; about <span class="hl-emerald">3.89&ndash;3.90 &mu;s</span> on one Leaf switch and <span class="hl-cyan">12.12&ndash;12.33 GB/s</span> sustained throughput.
+          </li>
+        </ul>
+
+        <div class="visual-stage">
+          <svg id="svg-slide20" width="1128" height="275" viewBox="0 0 1128 275" fill="none" role="img" aria-label="Side-by-side summary table comparing ULHPC Aion and ULHPC Iris across hardware, latency, bandwidth, and live catches"></svg>
+        </div>
+      </div>
+
+      <footer class="slide-footer"></footer>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 21 — 05 · WRAP-UP — HOW WE TUNED OUR PASS/FAIL LIMITS
+         =================================================================== -->
+    <section class="slide" id="slide-21" data-title="How We Tuned Our Pass/Fail Limits">
+      <header class="slide-header">
+        <p class="slide-kicker">05 &middot; Wrap-Up</p>
+        <h2 class="slide-title">How We Tuned Our Pass/Fail Limits</h2>
+        <div class="header-rule"></div>
+      </header>
+
+      <div class="slide-body">
+        <ul class="bullet-list">
+          <li class="fragment dot-sky" data-step="1">
+            <span class="hl-sky">Separate baselines per cluster:</span> Because Aion and Iris have different CPUs and memory layouts, each cluster keeps its own saved healthy baseline instead of sharing one-size-fits-all limits.
+          </li>
+          <li class="fragment dot-emerald" data-step="2">
+            <span class="hl-emerald">Room for normal switch hops:</span> Setting Aion&rsquo;s network limit to <span class="hl-amber">+20% (4.68 &mu;s)</span> and Iris&rsquo;s to <span class="hl-coral">+15% (4.47 &mu;s)</span> lets normal Spine hops pass (<span class="hl-sky">4.35 &mu;s</span> and <span class="hl-sky">4.09 &mu;s</span>) while catching slow server <code>iris-078</code> (<span class="hl-coral">5.27&ndash;5.39 &mu;s</span>).
+          </li>
+          <li class="fragment dot-amber" data-step="3">
+            <span class="hl-amber">Min/max checks work both ways:</span> <span class="hl-coral">Upper latency limits</span> and <span class="hl-coral">lower bandwidth limits</span> catch real slowdowns, while our <span class="hl-amber">+25% bandwidth ceiling</span> caught the Run 5 <code>Generic</code> spike (<span class="hl-coral">16.70 GB/s</span>), which repeated Run 4&rsquo;s 17.41 GB/s.
+          </li>
+        </ul>
+
+        <div class="visual-stage">
+          <svg id="svg-slide21" width="1128" height="275" viewBox="0 0 1128 275" fill="none" role="img" aria-label="Three horizontal pass and fail decision bands showing Aion latency, Iris latency catching iris-078, and Aion bandwidth catching the Run 4/5 spike"></svg>
+        </div>
+      </div>
+
+      <footer class="slide-footer"></footer>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 22 — 05 · CONCLUSIONS — KEY TAKEAWAYS
+         =================================================================== -->
+    <section class="slide" id="slide-22" data-title="Key Takeaways & Conclusions">
+      <header class="slide-header">
+        <p class="slide-kicker">05 &middot; Conclusions</p>
+        <h2 class="slide-title">Key Takeaways</h2>
+        <div class="header-rule"></div>
+      </header>
+
+      <div class="slide-body">
+        <ul class="bullet-list">
+          <li class="fragment dot-cyan" data-step="1">
+            <span class="hl-cyan">Measure hardware first, never guess:</span> Checking the real cluster map caught Iris&rsquo;s interleaved even/odd core numbers and prevented us from accidentally running <code>same_numa</code> tests across two CPUs.
+          </li>
+          <li class="fragment dot-coral" data-step="2">
+            <span class="hl-coral">Automated checks catch silent problems:</span> When Slurm happened to assign <code>iris-078</code>, our ReFrame suite caught its <span class="hl-coral">35&ndash;39% slowdown</span> right away and logged the exact server name for admins.
+          </li>
+          <li class="fragment dot-emerald" data-step="3">
+            <span class="hl-emerald">One command for both clusters:</span> We delivered a clean, repeatable <span class="hl-emerald">ReFrame + OMB 7.5</span> suite that checks both ULHPC Aion and Iris automatically and reports clear <span class="hl-emerald">PASS</span> or <span class="hl-coral">FAIL</span> verdicts.
+          </li>
+        </ul>
+
+        <div class="visual-stage">
+          <svg id="svg-slide22" width="1128" height="270" viewBox="0 0 1128 270" fill="none" role="img" aria-label="Three-step conclusion summary flow from topology-aware pinning to automated ReFrame checks and proven live detection"></svg>
+        </div>
+      </div>
+
+      <footer class="slide-footer"></footer>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 23 — THANK YOU & QUESTIONS
+         =================================================================== -->
+    <section class="slide" id="slide-23" data-title="Thank You & Questions">
+      <div class="title-wrap">
+        <div class="title-top">
+          <div class="eyebrow-row">
+            <span class="pulse-dot"></span>
+            <span>University of Luxembourg &middot; ULHPC Project</span>
+          </div>
+
+          <h1 class="hero-title">
+            Thank You<br />
+            <span>Questions?</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Automated OSU Micro-Benchmarks 7.5 regression testing on the ULHPC Aion and Iris supercomputers using ReFrame.
+          </p>
+
+          <p class="author-line">
+            Abhishek Jha<span class="sep">&bull;</span>Akash Chodisetty<span class="sep">&bull;</span>Mukhamed Agakishiev
+          </p>
+          <p class="date-line">December 2026 &middot; 210 Standardized Measurements &middot; Aion &amp; Iris</p>
+        </div>
+
+        <div class="visual-stage">
+          <svg id="svg-slide23" width="1128" height="205" viewBox="0 0 1128 205" fill="none" role="img" aria-label="Closing interconnect graphic connecting ULHPC Aion and Iris with project summary metrics"></svg>
+        </div>
+      </div>
+      <footer class="slide-footer"></footer>
+    </section>
   </main>
 </div>
 
@@ -1231,7 +1357,7 @@
     <span>Prev</span>
   </button>
 
-  <span id="slide-indicator" class="tb-indicator">Slide 1 / 19</span>
+  <span id="slide-indicator" class="tb-indicator">Slide 1 / 23</span>
   <div id="step-dots" class="step-dots" aria-label="Slide Steps"></div>
 
   <button id="btn-next" class="tb-btn" type="button" title="Next (Right Arrow / Space / Enter)">
@@ -1391,7 +1517,7 @@
     // Right Half: Calm Latency Waveform with subtle iris-078 spike
     const wx0 = 635, wx1 = 1105, wyBase = 152, wyThr = 104, wySpike = 54;
     T(svg, wx0, 34, '8 KiB LATENCY TELEMETRY', { anchor: 'start', size: 12, weight: 700, fill: COL.muted, mono: true });
-    T(svg, wx1, 34, 'HEALTHY ~3.89 µs', { anchor: 'end', size: 11.5, weight: 600, fill: COL.emerald, mono: true });
+    T(svg, wx1, 50, 'HEALTHY ~3.89 µs', { anchor: 'end', size: 11.5, weight: 600, fill: COL.emerald, mono: true });
 
     // Baseline zone & threshold
     S('line', { x1: wx0, x2: wx1, y1: wyThr, y2: wyThr, stroke: COL.coral, 'stroke-opacity': 0.55, 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }, svg);
@@ -1465,7 +1591,7 @@
     // Pulsing FAIL callout at Run 8 (index 7)
     const fx = X(7), fy = Y(vals[7]);
     S('circle', { cx: fx, cy: fy, r: 8, fill: 'none', stroke: COL.coral, 'stroke-width': 2.2, class: 'halo-pulse' }, svg);
-    T(svg, fx - 14, fy - 18, 'FAIL · +38% Slowdown · Caught Automatically', {
+    T(svg, fx - 14, fy - 18, 'FAIL · +39% Slowdown · Caught Automatically', {
       anchor: 'end', size: 13.5, weight: 700, fill: COL.amber, mono: true,
       attrs: { class: 'fade-in', style: '--d: 1200ms;' }
     });
@@ -1826,26 +1952,26 @@
       {
         label: 'same_numa', sub: 'median 0.58 µs', noteCol: COL.emerald,
         vals: [0.58, 0.57, 0.58],
-        mins: [0.57, 0.56, 0.57],
-        maxs: [0.59, 0.58, 0.59]
+        mins: [0.56, 0.57, 0.57],
+        maxs: [0.58, 0.58, 0.58]
       },
       {
         label: 'diff_numa', sub: 'median 2.32 µs', noteCol: COL.sky,
-        vals: [2.32, 2.33, 2.32],
-        mins: [2.30, 2.31, 2.30],
-        maxs: [2.34, 2.35, 2.34]
+        vals: [2.32, 2.32, 2.32],
+        mins: [2.31, 2.31, 2.32],
+        maxs: [2.33, 2.34, 2.33]
       },
       {
         label: 'diff_socket', sub: 'median 3.78 µs', noteCol: COL.amber,
-        vals: [3.78, 3.79, 3.78],
-        mins: [3.75, 3.76, 3.75],
-        maxs: [3.81, 3.82, 3.81]
+        vals: [3.78, 3.77, 3.78],
+        mins: [3.77, 3.77, 3.77],
+        maxs: [3.83, 3.80, 3.79]
       },
       {
-        label: 'inter_node', sub: 'median 4.35 µs', noteCol: COL.coral, inter: true,
-        vals: [4.35, 4.34, 4.35],
-        mins: [3.89, 3.89, 3.94],
-        maxs: [4.37, 4.42, 4.37]
+        label: 'inter_node', sub: 'median 4.34 µs', noteCol: COL.coral, inter: true,
+        vals: [4.32, 4.36, 4.34],
+        mins: [3.89, 3.94, 4.03],
+        maxs: [4.34, 4.37, 4.42]
       }
     ];
 
@@ -2125,27 +2251,27 @@
     const groups = [
       {
         label: 'same_numa', sub: 'median 14.79 GB/s', noteCol: COL.emerald,
-        vals: [14.79, 14.82, 14.77],
-        mins: [14.62, 14.65, 14.58],
-        maxs: [14.95, 14.98, 14.92]
+        vals: [14.79, 14.83, 14.69],
+        mins: [14.65, 14.70, 14.56],
+        maxs: [15.70, 16.38, 14.84]
       },
       {
-        label: 'diff_numa', sub: 'median 12.09 GB/s', noteCol: COL.sky, spike: true,
-        vals: [12.09, 12.12, 12.06],
-        mins: [11.98, 12.02, 11.95],
-        maxs: [12.18, 17.41, 12.15]
+        label: 'diff_numa', sub: 'median 12.05 GB/s', noteCol: COL.sky, spike: true,
+        vals: [12.05, 12.11, 12.03],
+        mins: [12.02, 11.97, 11.99],
+        maxs: [12.10, 17.41, 12.16]
       },
       {
         label: 'diff_socket', sub: 'median 9.46 GB/s', noteCol: COL.amber,
-        vals: [9.46, 9.48, 9.45],
-        mins: [9.35, 9.38, 9.34],
-        maxs: [9.58, 9.60, 9.56]
+        vals: [9.46, 9.52, 9.44],
+        mins: [9.32, 9.46, 9.41],
+        maxs: [9.63, 11.22, 9.53]
       },
       {
         label: 'inter_node', sub: 'median 12.33 GB/s', noteCol: COL.cyan, inter: true,
-        vals: [12.33, 12.34, 12.33],
-        mins: [12.26, 12.28, 12.25],
-        maxs: [12.38, 12.39, 12.38]
+        vals: [12.33, 12.33, 12.28],
+        mins: [12.33, 12.33, 11.23],
+        maxs: [12.33, 12.33, 12.33]
       }
     ];
 
@@ -2298,7 +2424,7 @@
     S('line', { x1: 606, y1: 14, x2: 606, y2: 264, stroke: 'rgba(226,232,240,0.12)', 'stroke-width': 1 }, svg);
 
     // Shared Y scale (10 to 19 GB/s) for honest visual comparison
-    const tTop = 48, tBot = 228;
+    const tTop = 46, tBot = 220;
     const yMin = 10.0, yMax = 19.0;
     const Y = (v) => tTop + (1 - (v - yMin) / (yMax - yMin)) * (tBot - tTop);
 
@@ -2333,9 +2459,9 @@
       T(svg, X(i), tBot + 22, lbl, { size: 11.5, weight: i >= 3 ? 700 : 500, fill: i >= 3 ? COL.coral : COL.muted, mono: true });
     });
 
-    const preVals = [12.09, 12.11, 12.08, 12.10, 12.07];
-    const ebVals  = [12.02, 12.04, 12.01, 12.05, 12.00];
-    const genVals = [12.14, 12.12, 12.15, 17.41, 16.70];
+    const preVals = [12.03, 12.10, 12.09, 12.05, 12.02];
+    const ebVals  = [12.03, 12.01, 12.03, 11.99, 12.16];
+    const genVals = [12.10, 11.97, 12.11, 17.41, 16.70];
 
     function plotSeries(vals, col, delay, highlightSpikes) {
       const dStr = vals.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join(' ');
@@ -2358,7 +2484,7 @@
     plotSeries(preVals, COL.sky, 260, false);
     plotSeries(genVals, COL.amber, 420, true);
 
-    T(svg, (xL0 + xL1) / 2, 266, 'Only Generic spiked in Runs 4 & 5 — caught by +25% limit', { size: 11.5, fill: COL.muted, mono: true, attrs: { class: 'fade-in', style: '--d: 1050ms;' } });
+    T(svg, (xL0 + xL1) / 2, 268, 'Generic spiked in Runs 4 & 5 — Run 5 failed the +25% limit', { size: 11.5, fill: COL.muted, mono: true, attrs: { class: 'fade-in', style: '--d: 1050ms;' } });
 
     // ----- RIGHT HALF: Fair Rematch on aion-0159 (29 Nov, Exclusive Node) -----
     const xR0 = 640, xR1 = 1118;
@@ -2376,39 +2502,41 @@
     S('line', { x1: xR0, x2: xR1, y1: guardY, y2: guardY, stroke: COL.coral, 'stroke-width': 1.8, 'stroke-dasharray': '6 5', 'stroke-opacity': 0.75, class: 'fade-in', style: '--d: 850ms;' }, svg);
 
     const rematch = [
-      { name: 'Prebuilt',  val: 12.05, col: COL.sky },
-      { name: 'Generic',   val: 12.13, col: COL.amber },
-      { name: 'EasyBuild', val: 11.97, col: COL.cyan }
+      { bin: 'Prebuilt', env: 'gompi', val: 11.97, col: COL.sky },
+      { bin: 'Prebuilt', env: 'foss',  val: 12.13, col: COL.sky },
+      { bin: 'Generic',  env: 'gompi', val: 12.11, col: COL.amber },
+      { bin: 'Generic',  env: 'foss',  val: 11.97, col: COL.amber }
     ];
     const rw = (xR1 - xR0) / rematch.length;
-    const rbw = 64;
+    const rbw = 50;
 
     rematch.forEach((r, i) => {
       const cx = xR0 + rw * (i + 0.5);
       const h = Math.max(2, Y(10) - Y(r.val));
-      const d = 450 + i * 140;
+      const d = 450 + i * 115;
       S('rect', {
         x: cx - rbw / 2, y: Y(r.val), width: rbw, height: h, rx: 5,
         fill: r.col, 'fill-opacity': 0.88,
         class: 'grow-bar', style: `--d: ${d}ms;`
       }, svg);
-      T(svg, cx, Y(r.val) - 10, r.val.toFixed(2) + ' GB/s', {
-        size: 12.5, weight: 700, fill: COL.text, mono: true,
+      T(svg, cx, Y(r.val) - 10, r.val.toFixed(2), {
+        size: 12, weight: 700, fill: COL.text, mono: true,
         attrs: { class: 'fade-in', style: `--d: ${d + 350}ms;` }
       });
-      T(svg, cx, tBot + 22, r.name, { size: 12.5, weight: 700, fill: r.col, mono: true });
+      T(svg, cx, tBot + 16, r.bin, { size: 11.5, weight: 700, fill: r.col, mono: true });
+      T(svg, cx, tBot + 29, r.env, { size: 10.5, weight: 600, fill: COL.muted, mono: true });
     });
 
     // Clean emerald verdict in open upper space (zero overlap)
-    T(svg, (xR0 + xR1) / 2, 76, 'ALL 3 BUILDS NORMAL · PASS', {
-      size: 13.5, weight: 800, fill: COL.emerald, mono: true,
+    T(svg, (xR0 + xR1) / 2, 76, 'ALL 4 COMBINATIONS NORMAL · PASS', {
+      size: 13, weight: 800, fill: COL.emerald, mono: true,
       attrs: { class: 'fade-in', style: '--d: 1050ms;' }
     });
     T(svg, (xR0 + xR1) / 2, 96, '11.97–12.13 GB/s (spike did not repeat)', {
       size: 12, weight: 600, fill: COL.muted, mono: true,
       attrs: { class: 'fade-in', style: '--d: 1120ms;' }
     });
-    T(svg, (xR0 + xR1) / 2, 266, 'Same dedicated server confirms all 3 builds have the same speed', {
+    T(svg, (xR0 + xR1) / 2, 268, 'Same dedicated server rules out a faster build (root cause open)', {
       size: 11.5, fill: COL.muted, mono: true,
       attrs: { class: 'fade-in', style: '--d: 1180ms;' }
     });
@@ -2659,17 +2787,17 @@
     T(svg, x2, 248, 'Cross-Switch (n=1)', { size: 12, weight: 700, fill: COL.sky, mono: true });
     T(svg, x2, 265, 'iris-070 ↔ iris-080', { size: 10.5, fill: COL.muted, mono: true });
 
-    // Group 3: Degraded node iris-078 (n=6, 5.27-5.38 us)
+    // Group 3: Degraded node iris-078 (archived n=6: 5.27-5.38 us + proof FAIL: 5.39 us)
     const x3 = 542;
-    const badVals = [5.27, 5.36, 5.37, 5.37, 5.38, 5.38];
+    const badVals = [5.27, 5.36, 5.37, 5.37, 5.38, 5.38, 5.39];
     badVals.forEach((v, i) => {
-      const jit = (i - 2.5) * 11;
-      S('circle', { cx: x3 + jit, cy: Y(v), r: 6, fill: COL.coral, stroke: '#1f2a3c', 'stroke-width': 1.8, class: 'pop-in', style: `--d: ${750 + i * 70}ms;` }, svg);
+      const jit = (i - 3) * 10;
+      S('circle', { cx: x3 + jit, cy: Y(v), r: i === 6 ? 6.5 : 5.5, fill: COL.coral, stroke: '#1f2a3c', 'stroke-width': 1.8, class: 'pop-in', style: `--d: ${750 + i * 65}ms;` }, svg);
     });
-    S('circle', { cx: x3 + 5, cy: Y(5.37), r: 8, fill: 'none', stroke: COL.coral, 'stroke-width': 2, class: 'halo-pulse' }, svg);
-    T(svg, x3, Y(5.38) - 16, '5.27–5.38 µs (FAIL)', { size: 12, weight: 800, fill: COL.coral, mono: true, attrs: { class: 'fade-in', style: '--d: 1150ms;' } });
-    T(svg, x3, 248, 'iris-078 (n=6)', { size: 12, weight: 700, fill: COL.coral, mono: true });
-    T(svg, x3, 265, '+35–38% slower', { size: 11, fill: COL.coral, mono: true });
+    S('circle', { cx: x3 + 30, cy: Y(5.39), r: 8, fill: 'none', stroke: COL.coral, 'stroke-width': 2, class: 'halo-pulse' }, svg);
+    T(svg, x3, Y(5.39) - 16, '5.27–5.39 µs (5.39 FAIL)', { size: 11.5, weight: 800, fill: COL.coral, mono: true, attrs: { class: 'fade-in', style: '--d: 1180ms;' } });
+    T(svg, x3, 248, 'iris-078 (archived + proof)', { size: 11.5, weight: 700, fill: COL.coral, mono: true });
+    T(svg, x3, 265, '+35–39% slower', { size: 11, fill: COL.coral, mono: true });
 
     // ----- RIGHT HALF: Clean Automated Verdict Breakdown -----
     const rx = 694;
@@ -2678,7 +2806,7 @@
     const rows = [
       { y: 74,  title: 'Healthy Same-Leaf',    val: '3.89 µs',  badge: 'PASS', col: COL.emerald, desc: 'Normal 1-switch path (baseline)' },
       { y: 148, title: 'Healthy Cross-Switch', val: '4.09 µs',  badge: 'PASS', col: COL.sky,     desc: 'Normal Spine hop (+5%, under +15% limit)' },
-      { y: 222, title: 'Degraded iris-078',    val: '5.38 µs',  badge: 'FAIL', col: COL.coral,   desc: 'Silent +38% slowdown — flagged for admins' }
+      { y: 222, title: 'Degraded iris-078',    val: '5.39 µs',  badge: 'FAIL', col: COL.coral,   desc: 'ReFrame FAIL proof (+39%) — flagged for admins' }
     ];
 
     rows.forEach((r, i) => {
@@ -2811,11 +2939,12 @@
         }
       });
 
-      // Clean callout for Run 4 EasyBuild diff_socket whisker dip (15.31 GB/s)
+      // Clean callout for Run 4 EasyBuild diff_socket whisker dip (15.31 GB/s) — lifted cleanly above cable-limit label
       if (g.dip) {
         const dipY = Y(15.31);
-        S('line', { x1: cx + 56, x2: cx + 76, y1: dipY, y2: dipY, stroke: COL.amber, 'stroke-width': 1.5, 'stroke-dasharray': '3 3', class: 'fade-in', style: '--d: 1050ms;' }, svg);
-        T(svg, cx + 82, dipY + 4, 'Run 4 dip (15.31 GB/s)', { anchor: 'start', size: 11.5, weight: 700, fill: COL.amber, mono: true, attrs: { class: 'fade-in', style: '--d: 1100ms;' } });
+        const lblY = Y(17.9);
+        S('path', { d: `M ${cx + 50} ${dipY} L ${cx + 70} ${lblY} L ${cx + 80} ${lblY}`, fill: 'none', stroke: COL.amber, 'stroke-width': 1.5, 'stroke-dasharray': '3 3', class: 'fade-in', style: '--d: 1050ms;' }, svg);
+        T(svg, cx + 86, lblY + 4, 'Run 4 dip (15.31 GB/s)', { anchor: 'start', size: 11.5, weight: 700, fill: COL.amber, mono: true, attrs: { class: 'fade-in', style: '--d: 1100ms;' } });
       }
 
       // 100 Gb/s cable limit reference over inter_node
@@ -2952,9 +3081,9 @@
     });
 
     // Placement medians across Runs 1–5 (in GB/s) + EasyBuild Run 4 dip (15.31 GB/s)
-    const sockMed = [16.67, 16.59, 16.59, 16.65, 16.65];
-    const numaMed = [16.55, 16.55, 16.54, 16.46, 16.55];
-    const netMed  = [12.12, 12.12, 12.12, 12.11, 12.12];
+    const sockMed = [16.73, 16.59, 16.59, 16.73, 16.65];
+    const numaMed = [16.51, 16.46, 16.58, 16.56, 16.52];
+    const netMed  = [12.13, 12.12, 12.12, 12.11, 12.12];
 
     function drawLineSeries(vals, col, delay) {
       const dStr = vals.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join(' ');
@@ -3001,6 +3130,205 @@
         S('line', { x1: rx, x2: 1112, y1: pt.y + 38, y2: pt.y + 38, stroke: 'rgba(226,232,240,0.09)', 'stroke-width': 1 }, g);
       }
     });
+  }
+
+  /* =========================================================================
+     7o. SLIDE 20 — AION VS. IRIS CLEAN SCORECARD TABLE
+     ========================================================================= */
+  function buildSlide20SVG() {
+    const svg = document.getElementById('svg-slide20');
+    if (!svg) return;
+    svg.innerHTML = '';
+
+    const xMetric = 20, xAion = 440, xIris = 810;
+
+    // Column headers
+    T(svg, xMetric, 26, 'METRIC / DIMENSION', { anchor: 'start', size: 12, weight: 700, fill: COL.muted, mono: true });
+    T(svg, xAion,   26, 'ULHPC AION (120 TESTS)', { anchor: 'start', size: 12.5, weight: 800, fill: COL.sky, mono: true });
+    T(svg, xIris,   26, 'ULHPC IRIS (90 TESTS)', { anchor: 'start', size: 12.5, weight: 800, fill: COL.cyan, mono: true });
+
+    S('line', { x1: 12, x2: 1116, y1: 40, y2: 40, stroke: 'rgba(226,232,240,0.22)', 'stroke-width': 1.5 }, svg);
+
+    const rows = [
+      { m: 'CPU & NUMA Layout',       a: '2 × AMD EPYC · 128c · 8 NUMA',      i: '2 × Intel Broadwell · 28c · 2 NUMA', ac: COL.text,    ic: COL.text },
+      { m: 'Local 8 KiB Latency',     a: '0.58 µs  (3.1× faster locally)',     i: '1.81 µs  (older Broadwell cache)',   ac: COL.emerald, ic: COL.amber },
+      { m: 'Cross-Socket 1 MiB BW',   a: '9.46 GB/s  (drops 22% vs NUMA)',     i: '16.65 GB/s  (no drop across CPUs)',  ac: COL.amber,   ic: COL.emerald },
+      { m: 'Network Speed (1 Leaf)',  a: '3.90 µs  ·  12.33 GB/s (98.6%)',     i: '3.89 µs  ·  12.12 GB/s (97.0%)',     ac: COL.sky,     ic: COL.cyan },
+      { m: 'Key Finding / Catch',     a: 'Spine split (+0.42 µs) & Run 4/5',   i: 'Caught degraded iris-078 (+39%)',    ac: COL.amber,   ic: COL.coral }
+    ];
+
+    rows.forEach((r, idx) => {
+      const y = 78 + idx * 44;
+      const g = S('g', { class: 'fade-in', style: `--d: ${160 + idx * 120}ms;` }, svg);
+      if (idx % 2 === 0) {
+        S('rect', { x: 12, y: y - 24, width: 1104, height: 38, rx: 6, fill: 'rgba(226,232,240,0.035)' }, g);
+      }
+      T(g, xMetric, y, r.m, { anchor: 'start', size: 13.5, weight: 700, fill: COL.muted });
+      T(g, xAion,   y, r.a, { anchor: 'start', size: 13.5, weight: 700, fill: r.ac, mono: true });
+      T(g, xIris,   y, r.i, { anchor: 'start', size: 13.5, weight: 700, fill: r.ic, mono: true });
+    });
+  }
+
+  /* =========================================================================
+     7p. SLIDE 21 — THREE HORIZONTAL PASS/FAIL DECISION BANDS
+     ========================================================================= */
+  function buildSlide21SVG() {
+    const svg = document.getElementById('svg-slide21');
+    if (!svg) return;
+    svg.innerHTML = '';
+    addGlowFilter(svg, 'g21');
+
+    const x0 = 260, x1 = 1090, w = x1 - x0;
+
+    function drawLane(y, title, sub, minV, maxV, limV, unit, pts, delay) {
+      const X = (v) => x0 + ((v - minV) / (maxV - minV)) * w;
+      const limX = X(limV);
+
+      // Left title
+      T(svg, 12, y - 4, title, { anchor: 'start', size: 14, weight: 700, fill: COL.text });
+      T(svg, 12, y + 14, sub, { anchor: 'start', size: 11.5, fill: COL.muted, mono: true });
+
+      // Green PASS zone (left of limit) & Red FAIL zone (right of limit)
+      S('rect', { x: x0, y: y - 10, width: limX - x0, height: 20, rx: 10, fill: 'rgba(52, 211, 153, 0.14)' }, svg);
+      S('rect', { x: limX, y: y - 10, width: x1 - limX, height: 20, rx: 10, fill: 'rgba(251, 113, 133, 0.14)' }, svg);
+
+      // Limit vertical dashed marker
+      S('line', { x1: limX, x2: limX, y1: y - 22, y2: y + 22, stroke: COL.coral, 'stroke-width': 2.2, 'stroke-dasharray': '5 4', class: 'fade-in', style: `--d: ${delay + 120}ms;` }, svg);
+      T(svg, limX, y - 27, 'Limit: ' + limV + ' ' + unit, { size: 11.5, weight: 700, fill: COL.coral, mono: true, attrs: { class: 'fade-in', style: `--d: ${delay + 160}ms;` } });
+
+      // Data points along the lane
+      pts.forEach((p, idx) => {
+        const px = X(p.v);
+        S('circle', { cx: px, cy: y, r: p.fail ? 7.5 : 6, fill: p.col, stroke: '#1f2a3c', 'stroke-width': 2, class: 'pop-in', style: `--d: ${delay + 240 + idx * 140}ms;` }, svg);
+        if (p.fail) {
+          S('circle', { cx: px, cy: y, r: 8, fill: 'none', stroke: COL.coral, 'stroke-width': 1.8, class: 'halo-pulse' }, svg);
+        }
+        const ly = p.above ? y - 22 : y + 29;
+        T(svg, px, ly, p.lbl, { size: 11, weight: 700, fill: p.col, mono: true, attrs: { class: 'fade-in', style: `--d: ${delay + 300 + idx * 140}ms;` } });
+      });
+    }
+
+    drawLane(
+      52, '1. Aion Network Latency', 'baseline 3.90 µs · +20% limit',
+      3.6, 5.2, 4.68, 'µs',
+      [
+        { v: 3.90, lbl: '1-Leaf 3.90 (PASS)', col: COL.emerald },
+        { v: 4.35, lbl: 'Spine 4.35 (PASS)',  col: COL.sky }
+      ],
+      120
+    );
+
+    S('line', { x1: 12, x2: 1100, y1: 100, y2: 100, stroke: 'rgba(226,232,240,0.08)', 'stroke-width': 1 }, svg);
+
+    drawLane(
+      146, '2. Iris Network Latency', 'baseline 3.89 µs · +15% limit',
+      3.6, 5.7, 4.47, 'µs',
+      [
+        { v: 3.89, lbl: '1-Leaf 3.89 (PASS)', col: COL.emerald },
+        { v: 4.09, lbl: 'Spine 4.09 (PASS)',  col: COL.sky, above: true },
+        { v: 5.39, lbl: 'iris-078 5.39 (FAIL)', col: COL.coral, fail: true }
+      ],
+      380
+    );
+
+    S('line', { x1: 12, x2: 1100, y1: 194, y2: 194, stroke: 'rgba(226,232,240,0.08)', 'stroke-width': 1 }, svg);
+
+    drawLane(
+      238, '3. Aion diff_numa BW', 'baseline 12.09 GB/s · +25% limit',
+      11.0, 18.5, 15.13, 'GB/s',
+      [
+        { v: 12.09, lbl: 'Normal 12.09 (PASS)', col: COL.emerald },
+        { v: 16.70, lbl: 'Run 5 Spike 16.70 (FAIL)', col: COL.coral, fail: true }
+      ],
+      640
+    );
+  }
+
+  /* =========================================================================
+     7q. SLIDE 22 — THREE-PILLAR CONCLUSION FLOW
+     ========================================================================= */
+  function buildSlide22SVG() {
+    const svg = document.getElementById('svg-slide22');
+    if (!svg) return;
+    svg.innerHTML = '';
+    addGlowFilter(svg, 'g22');
+
+    // Connecting animated line across the 3 pillars
+    const pathD = 'M 190 92 L 564 92 L 938 92';
+    S('path', { d: pathD, fill: 'none', stroke: 'rgba(226,232,240,0.22)', 'stroke-width': 2.5, pathLength: 1, class: 'draw-line', style: '--d: 200ms;' }, svg);
+    const dot = S('circle', { r: 5, fill: COL.cyan, filter: 'url(#g22)' }, svg);
+    S('animateMotion', { dur: '3.2s', repeatCount: 'indefinite', path: pathD }, dot);
+
+    const pillars = [
+      { x: 190, num: '01', title: 'Measured Hardware',   stat: '2 Clusters Mapped', sub: 'Caught Iris even/odd core trap', col: COL.cyan },
+      { x: 564, num: '02', title: 'Automated Suite',     stat: '210 Measurements',  sub: '1 command · ReFrame + OMB 7.5',  col: COL.sky },
+      { x: 938, num: '03', title: 'Proven Live Catch',   stat: 'iris-078 Flagged',  sub: 'Caught +39% silent slowdown',    col: COL.emerald }
+    ];
+
+    pillars.forEach((p, i) => {
+      const d = 180 + i * 200;
+      const g = S('g', { class: 'pop-in', style: `--d: ${d}ms;` }, svg);
+
+      // Clean circular numbered node
+      S('circle', { cx: p.x, cy: 92, r: 30, fill: '#223044', stroke: p.col, 'stroke-width': 2.5 }, g);
+      T(g, p.x, 98, p.num, { size: 17, weight: 800, fill: p.col, mono: true });
+
+      // Text below
+      T(svg, p.x, 152, p.title, { size: 17, weight: 800, fill: COL.text, attrs: { class: 'fade-in', style: `--d: ${d + 120}ms;` } });
+      T(svg, p.x, 180, p.stat,  { size: 15, weight: 700, fill: p.col, mono: true, attrs: { class: 'fade-in', style: `--d: ${d + 180}ms;` } });
+      T(svg, p.x, 204, p.sub,   { size: 13, fill: COL.muted, attrs: { class: 'fade-in', style: `--d: ${d + 240}ms;` } });
+    });
+
+    // Subtle bottom closing bar
+    S('line', { x1: 80, x2: 1048, y1: 234, y2: 234, stroke: 'rgba(226,232,240,0.12)', 'stroke-width': 1 }, svg);
+    T(svg, 564, 258, 'AION & IRIS REGRESSION TESTING COMPLETE · REPRODUCIBLE · TOPOLOGY-AWARE · VERIFIED', {
+      size: 12, weight: 700, fill: COL.emerald, mono: true,
+      attrs: { class: 'fade-in', style: '--d: 900ms;' }
+    });
+  }
+
+  /* =========================================================================
+     7r. SLIDE 23 — CLOSING INTERCONNECT VISUAL (BOOKENDS SLIDE 1)
+     ========================================================================= */
+  function buildSlide23SVG() {
+    const svg = document.getElementById('svg-slide23');
+    if (!svg) return;
+    svg.innerHTML = '';
+    addGlowFilter(svg, 'g23');
+
+    // Left cluster: ULHPC AION
+    T(svg, 110, 42, 'ULHPC AION', { size: 15, weight: 800, fill: COL.sky });
+    T(svg, 110, 62, '120 Measurements · HDR100', { size: 11.5, fill: COL.muted, mono: true });
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 4; c++) {
+        S('circle', { cx: 62 + c * 32, cy: 96 + r * 36, r: 7, fill: 'rgba(125,211,252,0.18)', stroke: COL.sky, 'stroke-width': 1.5 }, svg);
+      }
+    }
+
+    // Right cluster: ULHPC IRIS
+    T(svg, 1018, 42, 'ULHPC IRIS', { size: 15, weight: 800, fill: COL.cyan });
+    T(svg, 1018, 62, '90 Measurements · EDR', { size: 11.5, fill: COL.muted, mono: true });
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 4; c++) {
+        S('circle', { cx: 970 + c * 32, cy: 96 + r * 36, r: 7, fill: 'rgba(94,234,212,0.18)', stroke: COL.cyan, 'stroke-width': 1.5 }, svg);
+      }
+    }
+
+    // Flowing arcs between Aion and Iris
+    const arcs = [
+      { d: 'M 210 96 C 420 46, 708 46, 918 96',   col: COL.sky,     dur: '2.8s', beg: '0s' },
+      { d: 'M 918 114 C 708 114, 420 114, 210 114', col: COL.cyan,    dur: '2.4s', beg: '0.5s' },
+      { d: 'M 210 132 C 420 182, 708 182, 918 132', col: COL.emerald, dur: '3.0s', beg: '1.0s' }
+    ];
+    arcs.forEach((a) => {
+      S('path', { d: a.d, fill: 'none', stroke: a.col, 'stroke-opacity': 0.35, 'stroke-width': 2.2 }, svg);
+      const p = S('circle', { r: 4.8, fill: a.col, filter: 'url(#g23)' }, svg);
+      S('animateMotion', { dur: a.dur, begin: a.beg, repeatCount: 'indefinite', path: a.d }, p);
+    });
+
+    // Center clean badge
+    S('rect', { x: 434, y: 92, width: 260, height: 44, rx: 22, fill: '#223044', stroke: COL.emerald, 'stroke-width': 1.8 }, svg);
+    T(svg, 564, 119, 'ReFrame + OMB 7.5 · PASS', { size: 13.5, weight: 700, fill: COL.emerald, mono: true });
   }
 
   /* =========================================================================
@@ -3257,6 +3585,10 @@
       buildSlide17SVG();
       buildSlide18SVG();
       buildSlide19SVG();
+      buildSlide20SVG();
+      buildSlide21SVG();
+      buildSlide22SVG();
+      buildSlide23SVG();
       scaleStage();
       triggerSlide1Entrance();
       applyStep(0);
