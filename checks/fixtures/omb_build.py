@@ -43,7 +43,7 @@ class OsuBuildGeneric(rfm.CompileOnlyRegressionTest):
 
 
 class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
-    """Compile OSU Micro-Benchmarks 7.5 via EasyBuild (gompi-2025a) into a staged prefix."""
+    """Compile OSU Micro-Benchmarks 7.5 via EasyBuild (foss-2025a by default; gompi-2025a optional) into a staged prefix."""
 
     descr = 'Compile OSU Micro-Benchmarks 7.5 via EasyBuild (2025a)'
     valid_systems = ['aion:batch', 'iris:batch']
@@ -57,7 +57,7 @@ class OsuBuildEasyBuild(rfm.CompileOnlyRegressionTest):
     @run_before('compile')
     def set_eb_opts(self):
         self.build_job.num_cpus_per_task = 8
-        toolchain = os.environ.get('OMB_EB_TOOLCHAIN', 'gompi')
+        toolchain = os.environ.get('OMB_EB_TOOLCHAIN', 'foss')
         if toolchain == 'gompi':
             recipe = 'OSU-Micro-Benchmarks-7.5-gompi-2025a.eb'
         elif toolchain == 'foss':

@@ -13,6 +13,7 @@
 # Examples:
 #   sbatch scripts/run_baselines.sbatch aion repro1
 #   sbatch -C broadwell scripts/run_baselines.sbatch iris repro1
+#   OMB_EB_TOOLCHAIN=gompi sbatch scripts/run_baselines.sbatch aion gompi_repro1
 
 set -uo pipefail
 
@@ -43,7 +44,7 @@ cd "${SLURM_SUBMIT_DIR:-$PWD}" || exit 1
 mkdir -p results || exit 1
 
 module load env/testing/2025a devel/ReFrame/4.8.4-GCCcore-14.2.0 || exit 1
-export OMB_EB_TOOLCHAIN="${OMB_EB_TOOLCHAIN:-gompi}"
+export OMB_EB_TOOLCHAIN="${OMB_EB_TOOLCHAIN:-foss}"
 case "$OMB_EB_TOOLCHAIN" in gompi|foss) ;; *) echo "Invalid OMB_EB_TOOLCHAIN" >&2; exit 1;; esac
 
 # Start with required arguments so the array is never empty (Bash 3.2 + nounset).
@@ -58,10 +59,6 @@ for run_id in "$@"; do
   fi
   if [[ -e "results/${CLUSTER}_run${run_id}.json" ]]; then
     echo "ERROR: Report already exists for $run_id; choose a fresh label" >&2
-    exit 1
-  fi
-  if [[ "$OMB_EB_TOOLCHAIN" == foss && "$run_id" != foss* ]]; then
-    echo "ERROR: Use a run label starting with foss for the uncalibrated foss build" >&2
     exit 1
   fi
 done

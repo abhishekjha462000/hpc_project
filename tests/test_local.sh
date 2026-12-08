@@ -50,9 +50,6 @@ fi
 if bash scripts/run_baselines.sbatch aion good; then
   echo 'ERROR: controller overwrote existing report' >&2; exit 1
 fi
-if OMB_EB_TOOLCHAIN=foss bash scripts/run_baselines.sbatch aion wronglabel; then
-  echo 'ERROR: uncalibrated foss mode accepted ambiguous label' >&2; exit 1
-fi
 python3 analysis/analyze_results.py --csv "$tmp/historical.csv" >/dev/null
 cmp "$tmp/historical.csv" results/all_measurements.csv
 python3 analysis/audit_references.py

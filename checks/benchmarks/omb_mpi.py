@@ -220,7 +220,7 @@ class OsuBenchmarkBase(rfm.RunOnlyRegressionTest):
 
         source = self.binary_source
         if source == 'easybuild' and os.environ.get(
-                'OMB_EB_TOOLCHAIN', 'gompi') == 'foss':
+                'OMB_EB_TOOLCHAIN', 'foss') == 'foss':
             source = 'easybuild_foss'
 
         refs = {}

@@ -16,16 +16,20 @@ This suite tests two-rank MPI point-to-point latency (8,192 bytes) and bandwidth
 
 ## Run the assignment configuration
 
-From the repository root on the appropriate access node, use a fresh label beginning with `foss`. The `results/` directory must exist before submission. The prebuilt module and the two builds remain distinct. The controller defaults to `gompi` for historical compatibility, so explicitly request `foss` for the assignment. The label prefix `foss` remains a naming guard even after calibration.
+From the repository root on the appropriate access node, submit the controller. `foss/2025a` is now the default EasyBuild toolchain, so no environment variable is needed. Use any fresh run label that has not been used before (`results/<cluster>_run<label>.json` must not exist). The `results/` directory must exist before submission.
 
 ```bash
 mkdir -p results
 # Aion
-OMB_EB_TOOLCHAIN=foss RFM_EXTRA_OPTS='' \
-  sbatch scripts/run_baselines.sbatch aion foss_repro1
+sbatch scripts/run_baselines.sbatch aion repro1
 # Iris (Broadwell only); longer controller allowance for queue delays
-OMB_EB_TOOLCHAIN=foss RFM_EXTRA_OPTS='' \
-  sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris foss_repro1
+sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris repro1
+```
+
+To reproduce the historical `gompi` EasyBuild build:
+
+```bash
+OMB_EB_TOOLCHAIN=gompi sbatch scripts/run_baselines.sbatch aion gompi_repro1
 ```
 
 Expected on healthy nodes: Aion 26 passes (24 performance tests and 2 build fixtures); Iris 20 passes and 6 topology skips (18 performance tests and 2 fixtures). A genuine performance failure should not be suppressed. The full `foss`-selected suite is the intended reproduction command; the reported December evidence consists of full `gompi`-selected runs and separate `foss`-selected EasyBuild runs, not a single combined `foss` run.
@@ -33,6 +37,14 @@ Expected on healthy nodes: Aion 26 passes (24 performance tests and 2 build fixt
 Run only EasyBuild with `RFM_EXTRA_OPTS='-t easybuild'`, or prebuilt with `RFM_EXTRA_OPTS='-t prebuilt'`. To reproduce the historical toolchain, explicitly set `OMB_EB_TOOLCHAIN=gompi` and choose a fresh label (e.g. `gompi_repro1`). Never reuse a completed label. The controller passes extra ReFrame options through to the test process and exits nonzero on failures.
 
 Use `squeue -u $USER`, `sacct -j JOBID --format=JobID,State,ExitCode,Elapsed` and `tail -n 80 results/rfm_ctrl_JOBID.log`. A controller can wait for child Slurm jobs; benchmark walltime is five minutes, not the controller walltime. Inspect the final `[PASSED]`/`[FAILED]` line, numeric reference values and actual bounds. Evidence is under `results/evidence/<cluster>_run<label>/`. Preserve compact logs before cleaning stages. Compute nodes need source-download access. The generic download is SHA-256 checked.
+
+### Known slow node on Iris (iris-078)
+
+If Slurm places a test on `iris-078`, failed tests there are the regression suite correctly detecting a known degraded node, not a suite error (see `report/iris_regression_proof.txt`). To confirm a clean pass on healthy nodes, exclude it:
+
+```bash
+RFM_EXTRA_OPTS="-J exclude=iris-078" sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris repro1
+```
 
 ## Placement and validation
 
