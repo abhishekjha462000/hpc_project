@@ -33,18 +33,20 @@ To reproduce the historical `gompi` EasyBuild build:
 OMB_EB_TOOLCHAIN=gompi sbatch scripts/run_baselines.sbatch aion gompi_repro1
 ```
 
-Expected on healthy nodes: Aion 26 passes (24 performance tests and 2 build fixtures); Iris 20 passes and 6 topology skips (18 performance tests and 2 fixtures). A genuine performance failure should not be suppressed. The full `foss`-selected suite is the intended reproduction command; the reported December evidence consists of full `gompi`-selected runs and separate `foss`-selected EasyBuild runs, not a single combined `foss` run.
+Expected on healthy nodes: Aion 26 passes (24 performance tests and 2 build fixtures); Iris 20 passes and 6 topology skips (18 performance tests and 2 fixtures). A genuine performance failure should not be suppressed. The full `foss`-selected suite is the intended reproduction command. Full runs with the default `foss` configuration were completed on December 8–9: Aion `results/aion_runrepro1.json` (26/26 passed) and Iris `results/iris_runrepro1.json` (19 passed, 6 skipped, 1 failure on `iris-103`; see below).
 
 Run only EasyBuild with `RFM_EXTRA_OPTS='-t easybuild'`, or prebuilt with `RFM_EXTRA_OPTS='-t prebuilt'`. To reproduce the historical toolchain, explicitly set `OMB_EB_TOOLCHAIN=gompi` and choose a fresh label (e.g. `gompi_repro1`). Never reuse a completed label. The controller passes extra ReFrame options through to the test process and exits nonzero on failures.
 
 Use `squeue -u $USER`, `sacct -j JOBID --format=JobID,State,ExitCode,Elapsed` and `tail -n 80 results/rfm_ctrl_JOBID.log`. A controller can wait for child Slurm jobs; benchmark walltime is five minutes, not the controller walltime. Inspect the final `[PASSED]`/`[FAILED]` line, numeric reference values and actual bounds. Evidence is under `results/evidence/<cluster>_run<label>/`. Preserve compact logs before cleaning stages. Compute nodes need source-download access. The generic download is SHA-256 checked.
 
-### Known slow node on Iris (iris-078)
+### Known slow nodes on Iris (iris-078, iris-103)
 
-`iris-078` was independently caught twice: in the `inter_node` latency regression proof (5.27–5.39 µs vs. the 4.47 µs upper limit; see `report/iris_regression_proof.txt`) and in the December `iris_runrevised1` prebuilt `same_numa` failures below. If Slurm places a test on `iris-078`, failed tests there are the regression suite correctly detecting a known degraded node, not a suite error. To confirm a clean pass on healthy nodes, exclude it:
+`iris-078` was independently caught twice: in the `inter_node` latency regression proof (5.27–5.39 µs vs. the 4.47 µs upper limit; see `report/iris_regression_proof.txt`) and in the December `iris_runrevised1` prebuilt `same_numa` failures below. If Slurm places a test on `iris-078`, failed tests there are the regression suite correctly detecting a known degraded node, not a suite error.
+
+`iris-103` was caught in the December 9 reproduction run (`results/iris_runrepro1.json`): `OsuGenericBuildTest` `diff_socket` `osu_bw` measured 7168.97 MB/s against a 16564 MB/s reference (-57%, below the 14,576 MB/s lower limit) and failed. Rerunning the same test on `iris-076` passed at 16391.49 MB/s (`results/iris_runrecheck1.json`), confirming a node-associated deviation rather than a suite or reference problem. To confirm a clean pass on healthy nodes, exclude both:
 
 ```bash
-RFM_EXTRA_OPTS="-J exclude=iris-078" sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris repro1
+RFM_EXTRA_OPTS="-J exclude=iris-078,iris-103" sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris repro1
 ```
 
 ## Placement and validation
@@ -68,8 +70,11 @@ The `verify_affinity.sh` wrapper checks kernel CPU affinity and records rank, ho
 | Iris `foss1`, `foss2b`, `foss3` | 9 each | 18 calibration measurements, expected skips |
 | Aion `foss4` | 9 | 9 pass, active references |
 | Iris `foss4b` | 9 | 7 pass, 2 skip, active references |
+| Aion `repro1` (foss default, full suite) | 26 | 26 pass |
+| Iris `repro1` (foss default, full suite) | 26 | 19 pass, 1 performance failure on iris-103, 6 skip |
+| Iris `recheck1` (failed test only) | 2 | 2 pass on iris-076 |
 
-The Iris failures were both prebuilt same-NUMA tests on `iris-078`, reinforcing the earlier `inter_node` latency regression observed on the same node (`report/iris_regression_proof.txt`). Prior prebuilt tests passed; the December full run remains a real failed regression run, not an all-green result. The initial CPU placement was correct; the cause is unresolved. The Iris `foss2` and `foss4` attempts were interrupted by controller time limits; the completed retries are `foss2b` and `foss4b`. Preserve failed and interrupted evidence separately.
+The Iris `revised1` failures were both prebuilt same-NUMA tests on `iris-078`, reinforcing the earlier `inter_node` latency regression observed on the same node (`report/iris_regression_proof.txt`). Prior prebuilt tests passed; the December full run remains a real failed regression run, not an all-green result. The initial CPU placement was correct; the cause is unresolved. The Iris `foss2` and `foss4` attempts were interrupted by controller time limits; the completed retries are `foss2b` and `foss4b`. Preserve failed and interrupted evidence separately.
 
 ## Reference values and analysis
 
