@@ -1,0 +1,233 @@
+{
+  "session_info": {
+    "data_version": "4.1",
+    "hostname": "iris-101",
+    "uuid": "03b7d684-d04e-47e0-bf3b-41c350cd493b",
+    "time_start": "20261209T101955+0100",
+    "time_start_unix": 1796807995.834289,
+    "time_end": "20261209T103027+0100",
+    "time_end_unix": 1796808627.734867,
+    "time_elapsed": 631.9005780220032,
+    "cmdline": "/opt/apps/easybuild/releases/2025a/iris/broadwell/rhel810-20260831/software/ReFrame/4.8.4-GCCcore-14.2.0/bin/reframe -C config/ulhpc_settings.py -c checks/ -R -n /442a73bb -r --performance-report --prefix=/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/results/evidence/iris_runrecheck1 --report-file=results/iris_runrecheck1.json",
+    "config_files": [
+      "<builtin>",
+      "config/ulhpc_settings.py"
+    ],
+    "log_files": [],
+    "prefix_output": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/results/evidence/iris_runrecheck1/output",
+    "prefix_stage": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/results/evidence/iris_runrecheck1/stage",
+    "user": "ajha",
+    "version": "4.8.4",
+    "workdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe",
+    "num_cases": 2,
+    "num_failures": 0,
+    "num_aborted": 0,
+    "num_skipped": 0
+  },
+  "runs": [
+    {
+      "num_cases": 2,
+      "num_failures": 0,
+      "num_aborted": 0,
+      "num_skipped": 0,
+      "run_index": 0,
+      "testcases": [
+        {
+          "build_jobid": null,
+          "build_stderr": "rfm_build.err",
+          "build_stdout": "rfm_build.out",
+          "dependencies_actual": [],
+          "dependencies_conceptual": [],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/fixtures/omb_build.py",
+          "fixture": true,
+          "job_completion_time": null,
+          "job_completion_time_unix": null,
+          "job_stderr": null,
+          "job_stdout": null,
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "03b7d684-d04e-47e0-bf3b-41c350cd493b",
+          "time_compile": 581.1245889663696,
+          "time_performance": 0.016410112380981445,
+          "time_run": 50.58558440208435,
+          "time_sanity": 0.031171798706054688,
+          "time_setup": 0.04582643508911133,
+          "time_total": 631.7700867652893,
+          "uuid": "03b7d684-d04e-47e0-bf3b-41c350cd493b:0:0",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/results/evidence/iris_runrecheck1/output/iris/batch/foss-2025a/OsuBuildGeneric_d71cfa60",
+          "job_exitcode": null,
+          "job_nodelist": [],
+          "job_submit_time": null,
+          "jobid": null,
+          "system": "iris",
+          "build_locally": false,
+          "build_time_limit": null,
+          "descr": "Compile OSU Micro-Benchmarks 7.5 from source (foss/2025a)",
+          "display_name": "OsuBuildGeneric ~iris:batch+foss-2025a",
+          "env_vars": {},
+          "exclusive_access": false,
+          "executable": "./OsuBuildGeneric_4d92ad70",
+          "executable_opts": [],
+          "extra_resources": {},
+          "hashcode": "d71cfa60",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuBuildGeneric ~iris:batch+foss-2025a",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 1,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": null,
+          "num_tasks_per_socket": null,
+          "perfvalues": {},
+          "postbuild_cmds": [
+            "make install"
+          ],
+          "postrun_cmds": [],
+          "prebuild_cmds": [
+            "curl --fail --silent --show-error --location --retry 3 https://mvapich.cse.ohio-state.edu/download/mvapich/osu-micro-benchmarks-7.5.tar.gz -o omb-7.5.tar.gz",
+            "echo \"1cf84ac5419456202757a757c5f9a4f5c6ecd05c65783c7976421cfd6020b3b3  omb-7.5.tar.gz\" | sha256sum -c -",
+            "tar -xzf omb-7.5.tar.gz --strip-components=1"
+          ],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/fixtures",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuBuildGeneric_d71cfa60",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/results/evidence/iris_runrecheck1/stage/iris/batch/foss-2025a/OsuBuildGeneric_d71cfa60",
+          "strict_check": true,
+          "tags": [],
+          "time_limit": 600.0,
+          "unique_name": "OsuBuildGeneric_4d92ad70",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "iris:batch"
+          ],
+          "variables": {}
+        },
+        {
+          "build_jobid": null,
+          "build_stderr": null,
+          "build_stdout": null,
+          "dependencies_actual": [
+            [
+              "OsuBuildGeneric_4d92ad70",
+              "iris:batch",
+              "foss-2025a"
+            ]
+          ],
+          "dependencies_conceptual": [
+            "OsuBuildGeneric_4d92ad70"
+          ],
+          "environ": "foss-2025a",
+          "fail_phase": null,
+          "fail_reason": null,
+          "filename": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks/omb_mpi.py",
+          "fixture": false,
+          "job_completion_time": "2026-12-09T10:30:21+01:00",
+          "job_completion_time_unix": 1796808621.0,
+          "job_stderr": "rfm_job.err",
+          "job_stdout": "rfm_job.out",
+          "partition": "batch",
+          "result": "pass",
+          "run_index": 0,
+          "scheduler": "slurm",
+          "session_uuid": "03b7d684-d04e-47e0-bf3b-41c350cd493b",
+          "time_compile": 0.0668938159942627,
+          "time_performance": 0.042287349700927734,
+          "time_run": 50.28232192993164,
+          "time_sanity": 0.05538439750671387,
+          "time_setup": 0.0875554084777832,
+          "time_total": 50.455389738082886,
+          "uuid": "03b7d684-d04e-47e0-bf3b-41c350cd493b:0:1",
+          "outputdir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/results/evidence/iris_runrecheck1/output/iris/batch/foss-2025a/OsuGenericBuildTest_442a73bb",
+          "job_exitcode": 0,
+          "job_nodelist": [
+            "iris-076"
+          ],
+          "job_submit_time": 1796808579.1544828,
+          "jobid": "6501276",
+          "system": "iris",
+          "benchmark": "osu_bw",
+          "build_locally": true,
+          "build_time_limit": null,
+          "descr": "OSU MPI Benchmarks (7.5) - Generic Source Build",
+          "display_name": "OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw",
+          "env_vars": {},
+          "exclusive_access": true,
+          "executable": "bash",
+          "executable_opts": [
+            "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/scripts/verify_affinity.sh",
+            "0,1",
+            "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/results/evidence/iris_runrecheck1/stage/iris/batch/foss-2025a/OsuBuildGeneric_d71cfa60/install/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+            "-m",
+            "1048576:1048576"
+          ],
+          "extra_resources": {},
+          "hashcode": "442a73bb",
+          "keep_files": [],
+          "local": false,
+          "maintainers": [],
+          "max_pending_time": null,
+          "modules": [],
+          "name": "OsuGenericBuildTest %placement=diff_socket %benchmark=osu_bw",
+          "num_cpus_per_task": null,
+          "num_gpus_per_node": null,
+          "num_tasks": 2,
+          "num_tasks_per_core": null,
+          "num_tasks_per_node": 2,
+          "num_tasks_per_socket": null,
+          "perfvalues": {
+            "iris:batch:bandwidth": [
+              16391.49,
+              16564.0,
+              -0.12,
+              0.25,
+              "MB/s",
+              "pass"
+            ]
+          },
+          "placement": "diff_socket",
+          "postbuild_cmds": [],
+          "postrun_cmds": [],
+          "prebuild_cmds": [],
+          "prefix": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/checks/benchmarks",
+          "prerun_cmds": [],
+          "readonly_files": [],
+          "short_name": "OsuGenericBuildTest_442a73bb",
+          "sourcepath": "",
+          "sourcesdir": null,
+          "stagedir": "/mnt/aiongpfs/users/ajha/ulhpc-omb-reframe/results/evidence/iris_runrecheck1/stage/iris/batch/foss-2025a/OsuGenericBuildTest_442a73bb",
+          "strict_check": true,
+          "tags": [
+            "generic"
+          ],
+          "time_limit": 300.0,
+          "unique_name": "OsuGenericBuildTest_5",
+          "use_multithreading": null,
+          "valid_prog_environs": [
+            "foss-2025a"
+          ],
+          "valid_systems": [
+            "aion:batch",
+            "iris:batch"
+          ],
+          "variables": {}
+        }
+      ]
+    }
+  ],
+  "restored_cases": []
+}
