@@ -14,3 +14,5 @@ results/evidence/
 
 # macOS metadata
 .DS_Store
+
+results/*.log
