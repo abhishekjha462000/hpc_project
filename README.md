@@ -13,6 +13,7 @@ This suite tests two-rank MPI point-to-point latency (8,192 bytes) and bandwidth
 - `results/`: raw ReFrame JSON and separate historical, calibration and validation CSVs.
 - `report/`: performance analysis, topology, compact evidence and figures.
 - `tests/test_local.sh`: Linux smoke tests (not a substitute for Slurm/MPI execution).
+- `index.html`: interactive 23-slide project presentation.
 
 ## Run the assignment configuration
 
@@ -40,7 +41,7 @@ Use `squeue -u $USER`, `sacct -j JOBID --format=JobID,State,ExitCode,Elapsed` an
 
 ### Known slow node on Iris (iris-078)
 
-If Slurm places a test on `iris-078`, failed tests there are the regression suite correctly detecting a known degraded node, not a suite error (see `report/iris_regression_proof.txt`). To confirm a clean pass on healthy nodes, exclude it:
+`iris-078` was independently caught twice: in the `inter_node` latency regression proof (5.27–5.39 µs vs. the 4.47 µs upper limit; see `report/iris_regression_proof.txt`) and in the December `iris_runrevised1` prebuilt `same_numa` failures below. If Slurm places a test on `iris-078`, failed tests there are the regression suite correctly detecting a known degraded node, not a suite error. To confirm a clean pass on healthy nodes, exclude it:
 
 ```bash
 RFM_EXTRA_OPTS="-J exclude=iris-078" sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris repro1
@@ -68,7 +69,7 @@ The `verify_affinity.sh` wrapper checks kernel CPU affinity and records rank, ho
 | Aion `foss4` | 9 | 9 pass, active references |
 | Iris `foss4b` | 9 | 7 pass, 2 skip, active references |
 
-The Iris failures were both prebuilt same-NUMA tests on `iris-078`. Prior prebuilt tests passed; the December full run remains a real failed regression run, not an all-green result. The initial CPU placement was correct; the cause is unresolved. The Iris `foss2` and `foss4` attempts were interrupted by controller time limits; the completed retries are `foss2b` and `foss4b`. Preserve failed and interrupted evidence separately.
+The Iris failures were both prebuilt same-NUMA tests on `iris-078`, reinforcing the earlier `inter_node` latency regression observed on the same node (`report/iris_regression_proof.txt`). Prior prebuilt tests passed; the December full run remains a real failed regression run, not an all-green result. The initial CPU placement was correct; the cause is unresolved. The Iris `foss2` and `foss4` attempts were interrupted by controller time limits; the completed retries are `foss2b` and `foss4b`. Preserve failed and interrupted evidence separately.
 
 ## Reference values and analysis
 
