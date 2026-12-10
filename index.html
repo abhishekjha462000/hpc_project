@@ -614,6 +614,91 @@
     }
 
     #laser-dot.visible { opacity: 1; }
+
+    /* Quick-Jump Slide Grid (G) */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 17, 26, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      padding: 28px 36px;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #overview-modal.open { display: flex; }
+
+    .overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    #overview-search {
+      flex: 1;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #overview-search:focus { border-color: #2dd4bf; }
+
+    #overview-grid {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      padding-right: 6px;
+    }
+
+    .ov-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      color: #e2e8f0;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ov-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #2dd4bf;
+    }
+
+    .ov-card.current-slide {
+      border-color: #2dd4bf;
+      background: rgba(19, 154, 147, 0.22);
+    }
+
+    .ov-num {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #2dd4bf;
+      margin-bottom: 4px;
+    }
+
+    .ov-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
   </style>
 </head>
 <body>
@@ -1348,6 +1433,16 @@
 <!-- Laser Pointer Dot -->
 <div id="laser-dot" aria-hidden="true"></div>
 
+<!-- Quick-Jump Slide Grid (Press G) -->
+<div id="overview-modal" role="dialog" aria-modal="true" aria-label="Slide Overview">
+  <div class="overview-header">
+    <h3 id="overview-heading" style="margin:0; font-size:20px; font-weight:700;">Slide Overview</h3>
+    <input id="overview-search" type="text" placeholder="Filter by slide title or number..." autocomplete="off" />
+    <button id="btn-close-overview" class="tb-btn" type="button" style="background:rgba(255,255,255,0.12);">Close (Esc)</button>
+  </div>
+  <div id="overview-grid"></div>
+</div>
+
 <!-- Floating Bottom Toolbar -->
 <nav id="toolbar" aria-label="Presentation Navigation">
   <button id="btn-prev" class="tb-btn" type="button" title="Previous (Left Arrow / Backspace)">
@@ -1371,6 +1466,10 @@
 
   <button id="btn-reveal" class="tb-btn" type="button" title="Reveal All / Reset Slide (R)">
     <span id="reveal-label">Replay (R)</span>
+  </button>
+
+  <button id="btn-overview" class="tb-btn" type="button" title="Slide Grid / Jump (G)" aria-label="Open Slide Overview Grid">
+    <span>Grid (G)</span>
   </button>
 
   <button id="btn-laser" class="tb-btn" type="button" title="Laser Pointer (L)">
@@ -3536,6 +3635,61 @@
         break;
     }
   });
+
+  // Quick-jump slide grid
+  const overviewModal = document.getElementById('overview-modal');
+  const overviewGrid = document.getElementById('overview-grid');
+  const overviewSearch = document.getElementById('overview-search');
+  let overviewOpen = false;
+
+  function buildOverview(filterText) {
+    const q = filterText.trim().toLowerCase();
+    document.getElementById('overview-heading').textContent = `Slide Overview (${totalSlides} Slides)`;
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const num = idx + 1;
+      const title = s.dataset.title || `Slide ${num}`;
+      if (q && !title.toLowerCase().includes(q) && !String(num).includes(q)) return;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card' + (idx === currentIndex ? ' current-slide' : '');
+      card.innerHTML = `<div class="ov-num">SLIDE ${num}</div><div class="ov-title"></div>`;
+      card.querySelector('.ov-title').textContent = title;
+      card.addEventListener('click', () => {
+        toggleOverview(false);
+        goToSlide(idx, slideMaxSteps[idx]);
+      });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function toggleOverview(open) {
+    overviewOpen = open;
+    overviewModal.classList.toggle('open', open);
+    if (open) {
+      overviewSearch.value = '';
+      buildOverview('');
+      setTimeout(() => overviewSearch.focus(), 40);
+    }
+  }
+
+  document.getElementById('btn-overview').addEventListener('click', () => toggleOverview(true));
+  document.getElementById('btn-close-overview').addEventListener('click', () => toggleOverview(false));
+  overviewSearch.addEventListener('input', (e) => buildOverview(e.target.value));
+
+  // Capture phase: while the grid is open, keys must not reach the slide shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (overviewOpen) {
+      e.stopPropagation();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        toggleOverview(false);
+      }
+    } else if ((e.key === 'g' || e.key === 'G') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      toggleOverview(true);
+    }
+  }, true);
 
   // Touch swipe navigation
   let touchStartX = 0, touchStartY = 0;
