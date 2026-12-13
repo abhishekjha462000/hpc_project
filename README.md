@@ -22,15 +22,15 @@ From the repository root on the appropriate access node, submit the controller. 
 ```bash
 mkdir -p results
 # Aion
-sbatch scripts/run_baselines.sbatch aion repro1
+sbatch scripts/run_baselines.sbatch aion "repro_$(date +%Y%m%d_%H%M%S)"
 # Iris (Broadwell only); longer controller allowance for queue delays
-sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris repro1
+sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris "repro_$(date +%Y%m%d_%H%M%S)"
 ```
 
 To reproduce the historical `gompi` EasyBuild build:
 
 ```bash
-OMB_EB_TOOLCHAIN=gompi sbatch scripts/run_baselines.sbatch aion gompi_repro1
+OMB_EB_TOOLCHAIN=gompi sbatch scripts/run_baselines.sbatch aion "gompi_repro_$(date +%Y%m%d_%H%M%S)"
 ```
 
 Expected on healthy nodes: Aion 26 passes (24 performance tests and 2 build fixtures); Iris 20 passes and 6 topology skips (18 performance tests and 2 fixtures). A genuine performance failure should not be suppressed. The full `foss`-selected suite is the intended reproduction command. Full runs with the default `foss` configuration were completed on December 8–9: Aion `results/aion_runrepro1.json` (26/26 passed) and Iris `results/iris_runrepro1.json` (19 passed, 6 skipped, 1 failure on `iris-103`; see below).
@@ -46,7 +46,7 @@ Use `squeue -u $USER`, `sacct -j JOBID --format=JobID,State,ExitCode,Elapsed` an
 `iris-103` was caught in the December 9 reproduction run (`results/iris_runrepro1.json`): `OsuGenericBuildTest` `diff_socket` `osu_bw` measured 7168.97 MB/s against a 16564 MB/s reference (-57%, below the 14,576 MB/s lower limit) and failed. Rerunning the same test on `iris-076` passed at 16391.49 MB/s (`results/iris_runrecheck1.json`), confirming a node-associated deviation rather than a suite or reference problem. To confirm a clean pass on healthy nodes, exclude both:
 
 ```bash
-RFM_EXTRA_OPTS="-J exclude=iris-078,iris-103" sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris repro1
+RFM_EXTRA_OPTS="-J exclude=iris-078,iris-103" sbatch -C broadwell --time=12:00:00 scripts/run_baselines.sbatch iris "repro_$(date +%Y%m%d_%H%M%S)"
 ```
 
 ## Placement and validation

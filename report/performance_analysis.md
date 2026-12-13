@@ -47,6 +47,17 @@ so this does not prove equivalence of the builds.
 
 ## References and stability
 
+The reference values are expected to remain reasonably stable
+under unchanged hardware, software versions, MPI transport
+settings, message sizes and process placement. This expectation
+is supported by repeated measurements, low variability in most
+configurations and independent validation runs. Changes to MPI
+libraries, compiler settings, firmware or network topology may
+legitimately shift expected performance and require
+recalibration. The current thresholds are preliminary empirical
+tolerances rather than guarantees of long-term stability.
+
+
 References are per cluster, benchmark, placement and binary source. The median of
 runs 1–3 is used (rounded) except for Aion inter-node latency: its 3.90 µs reference
 is anchored to observed same-leaf results (runs 1 and 4), with a 4.68 µs upper limit
@@ -126,7 +137,7 @@ All 14 held-out measurements meet the active thresholds. The largest absolute de
 - On Iris `revised1`, both prebuilt same-NUMA tests failed on `iris-078`: 4.68 µs versus 1.82 µs (+157.14%), and 7836.07 MB/s versus 16442 MB/s (−52.34%). Both ranks had expected initial CPU IDs 0/2, socket 0, NUMA 0 and distinct cores. This is a node-associated observation, not proof of hardware failure. Other tests on `iris-079` showed normal values. Retain the failed report and do not recalibrate from it. Controlled repeat measurements and MPI-internal binding/transport and frequency checks would be needed to isolate the cause.
 - Aion generic diff-NUMA bandwidth returned to 12042.4 MB/s in `revised3`; the historical unusually high values remain unexplained. In the new foss calibration, Aion cross-socket bandwidth ranged from 9364.70 to 11044.10 MB/s (sample CV about 9.58%). The held-out 10997.98 MB/s repeats the higher level but lies within the +25% guard. The observations are too few to establish a distribution or causal mechanism.
 - Iris controller 6485859 timed out after finishing `foss1` and starting `foss2`. Controller 6488606 also timed out while waiting for benchmark jobs. Separate calibration allocations succeeded; a 12-hour controller request for `foss4b` completed in 56 min 9 s. Controller duration includes Slurm queue delays and is not the benchmark runtime. Do not mix interrupted runs with calibration data.
-- The full gompi-selected suite and separate foss-selected EasyBuild checks establish coverage of the three acquisition methods on both clusters. A single full foss-selected invocation has not been demonstrated by these logs. A clean Iris full-suite pass is not claimed for `revised1`.
+- The full gompi-selected suite and separate foss-selected EasyBuild checks establish coverage of the three acquisition methods on both clusters. Full reproduction runs using the default EasyBuild foss/2025a configuration were completed on December 8–9, 2026. Aion (`repro1`) passed all 26 checks. Iris (`repro1`) passed 19 checks, skipped six inapplicable configurations and detected one performance regression on `iris-103`. The failed benchmark subsequently passed on `iris-076`. The original failed runs are retained as evidence. The exact root cause of the node-associated performance deviations remains unresolved.
 
 ### Conclusion
 
