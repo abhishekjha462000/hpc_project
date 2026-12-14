@@ -15,9 +15,17 @@ Set up the project and developed the initial implementation:
 - README documentation, including slow-node observations (iris-078, iris-103).
 - Presentation slides (index.html) and their GitHub Pages deployment.
 
-## Akash Chodishetty
+Key commits:
 
-- Presented the introductory part of the presentation (project overview, OSU Micro-Benchmarks, topology measurement and rank placements, and experimental scope), before the Aion results.
+- d12ecd5: initial project structure.
+- 11baf38: prebuilt, generic and EasyBuild checks verified on Aion.
+- 7977de4: Iris Broadwell support and PMIx workaround.
+- 0676093: per-source references and suite hardening.
+- f70e810: two-sided reference bounds and reproducible README.
+- cd0d555, 8b7af35: analysis script and report figures.
+- 7709516: presentation slides.
+- 0dfc54f: foss/2025a as the default EasyBuild toolchain.
+- 4f58138: full foss reproduction runs on Aion and Iris.
 
 ## Mukhamed (@magakishiev)
 
@@ -33,3 +41,7 @@ Extended and validated the team's original implementation:
 
 Original contribution: commit a46ec27.
 Integrated into main through Pull Request #1.
+
+## Akash Chodisetty (@AkashChodisetty26)
+
+- Presented the introductory part of the presentation (project overview, OSU Micro-Benchmarks, topology measurement and rank placements, and experimental scope), before the Aion results.
